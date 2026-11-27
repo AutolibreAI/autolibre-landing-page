@@ -259,6 +259,18 @@
   min-height: calc(100svh - var(--spacing-header));
 }
 
+/* ── Scroll sin barra visible ──
+   Carriles que se deslizan con el dedo (carrusel de aliados del Home): el
+   indicador son los puntos, no la barra. Sigue scrolleando con touch, rueda,
+   trackpad y teclado. Firefox/Chrome 121+ usan `scrollbar-width`; Safari, el
+   pseudo-elemento. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 
 /* ── Barra fija que entra al scrollear (`MobileActionBar revealOnScroll`) ──
    Home y `/pedido`: el módulo de pedido está arriba de todo y la barra repite
