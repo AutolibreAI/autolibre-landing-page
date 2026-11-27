@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HomeLogoLink } from "@/components/layout/home-logo-link";
 import { LAYOUT_IDS } from "@/components/layout/ids";
 import { Container } from "@/components/ui/container";
 import {
@@ -87,7 +88,7 @@ export function SiteFooter() {
             grilla de columnas desiguales. */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-3 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))] lg:gap-x-12">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <Link href="/" aria-label="AutoLibre, inicio" className="inline-flex">
+            <HomeLogoLink aria-label="AutoLibre, inicio" className="inline-flex">
               <Image
                 src="/brand/lockup-dark.png"
                 alt="AutoLibre.AI"
@@ -96,7 +97,7 @@ export function SiteFooter() {
                 sizes="143px"
                 className="h-7 w-auto"
               />
-            </Link>
+            </HomeLogoLink>
             <p className="mt-3.5 max-w-70 text-sm text-on-dark-muted">{tagline}</p>
           </div>
 

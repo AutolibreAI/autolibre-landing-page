@@ -8,6 +8,7 @@ import {
 } from "@/components/layout/header-account-menu";
 import { HeaderBusinessLink } from "@/components/layout/header-business-link";
 import { HeaderNavSubmenu } from "@/components/layout/header-nav-submenu";
+import { HomeLogoLink } from "@/components/layout/home-logo-link";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/ui/icon";
@@ -179,7 +180,9 @@ export function SiteHeader({ cta, currentPath }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-card-line bg-card">
       <Container size="wide" className="flex h-17 items-center gap-6">
-        <Link href="/" aria-label="AutoLibre, inicio" className="flex shrink-0">
+        {/* Isla client SOLO para el link: en el Home sube al tope (Next no
+            scrollea al navegar a la misma ruta). */}
+        <HomeLogoLink aria-label="AutoLibre, inicio" className="flex shrink-0">
           {/* No es el LCP de ninguna página (mide 26px de alto): `eager`
               porque siempre está arriba de todo, sin `preload` (en Next 16
               `priority` está deprecado y `preload` es solo para la LCP). */}
@@ -194,7 +197,7 @@ export function SiteHeader({ cta, currentPath }: SiteHeaderProps) {
             sizes="133px"
             className="h-6.5 w-auto"
           />
-        </Link>
+        </HomeLogoLink>
 
         <nav aria-label="Principal" className="hidden min-w-0 flex-1 pl-4 lg:block">
           <ul className="flex items-center gap-7">
