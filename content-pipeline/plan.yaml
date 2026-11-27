@@ -149,6 +149,7 @@ posts:
     status: published
     blockedBy: null
     hygraphId: cmusgmvexzlw307lh34pfos9g
+    updatedAt: 2026-11-27
 
   - slug: retencion-de-licencia-pba
     title: "Me retuvieron la licencia en un control en PBA: qué hacer"
