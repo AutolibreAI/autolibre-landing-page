@@ -11,6 +11,8 @@ import {
   Textarea,
 } from "@/components/ui/form-controls";
 import { FormError, FormSuccess } from "@/components/ui/form-feedback";
+import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
+import { track } from "@/lib/analytics/track";
 import { SUPPORT_SUBJECTS, supportCopy } from "@/lib/content/forms";
 
 type SubmitState =
@@ -76,6 +78,15 @@ export function SupportForm() {
       if (!response.ok) {
         const data = await response.json().catch(() => null);
         throw new Error(data?.error ?? `HTTP ${response.status}`);
+      }
+      // Solo con OK del backend. Nunca nombre, contacto ni mensaje: el motivo
+      // es de una lista cerrada y del contacto viaja sólo si lo dejó.
+      if ((SUPPORT_SUBJECTS as readonly string[]).includes(subject)) {
+        track(ANALYTICS_EVENTS.supportSubmitted, {
+          subject,
+          has_email: Boolean(email),
+          has_phone: Boolean(phone),
+        });
       }
       setSubmitState({ kind: "success" });
     } catch (error) {

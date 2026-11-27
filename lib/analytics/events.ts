@@ -171,6 +171,27 @@ export const ANALYTICS_EVENTS = {
    * (se reintenta en la próxima carga). Sólo PostHog. Nunca datos personales.
    */
   signupIntentSaved: "signup_intent_saved",
+  /**
+   * Click en un link de un aliado del carrusel "Beneficios" del Home
+   * (clickable, con `data-analytics-ally` y `data-analytics-placement`),
+   * incluido el banner pago ("Publicidad") de La Esquina del Neumático. Fase 0
+   * del plan SEO/conversión (2026-11-27). Sólo PostHog: es tráfico que se le
+   * manda a un tercero, no una conversión de la campaña. Los CTA de aliados
+   * del módulo de pedido siguen siendo `quote_partner_clicked`.
+   */
+  allyClicked: "ally_clicked",
+  /**
+   * El backend aceptó el formulario de `/support` (`/api/support` respondió
+   * OK). Sólo PostHog. `subject` es el motivo elegido de la lista cerrada
+   * `SUPPORT_SUBJECTS`; nunca nombre, contacto ni el mensaje.
+   */
+  supportSubmitted: "support_submitted",
+  /**
+   * El backend aceptó la solicitud de baja de cuenta de `/eliminar-cuenta`
+   * (`/api/account-deletion` respondió OK). Sólo PostHog. Nunca el email ni el
+   * motivo: sólo si escribió uno.
+   */
+  accountDeletionSubmitted: "account_deletion_submitted",
 } as const;
 
 export type AnalyticsEventName =
@@ -382,6 +403,37 @@ export const SIGNUP_INTENT_PLACEMENTS = {
 export type SignupIntentPlacement =
   (typeof SIGNUP_INTENT_PLACEMENTS)[keyof typeof SIGNUP_INTENT_PLACEMENTS];
 
+/**
+ * Aliados del carrusel "Beneficios" del Home. Viaja como `ally` de
+ * `ally_clicked`; el listener de `data-analytics-ally` descarta cualquier
+ * otro valor. Un aliado nuevo en el carrusel se suma acá primero.
+ */
+export const ALLIES = {
+  asistir24: "asistir24",
+  sinFotomultas: "sinfotomultas",
+  integrity: "integrity",
+  /** Banner pago ("Publicidad"). */
+  esquinaNeumatico: "esquina_neumatico",
+} as const;
+
+export type Ally = (typeof ALLIES)[keyof typeof ALLIES];
+
+/**
+ * Dónde está el link del aliado. Viaja como `placement` de `ally_clicked`.
+ * El banner de La Esquina del Neumático tiene dos piezas con su propio link
+ * (celular hasta 1440px, escritorio desde ahí): cada una con su placement.
+ */
+export const ALLY_PLACEMENTS = {
+  /** CTA de un banner armado con código (Asistir24, Sin Fotomultas, Intēgrity). */
+  homeAllies: "home_allies",
+  /** Pieza de celular del banner pago (hasta 1440px). */
+  homeAlliesMobile: "home_allies_mobile",
+  /** Pieza de escritorio del banner pago (desde 1440px). */
+  homeAlliesDesktop: "home_allies_desktop",
+} as const;
+
+export type AllyPlacement = (typeof ALLY_PLACEMENTS)[keyof typeof ALLY_PLACEMENTS];
+
 /** Props de cada evento. Tipados para que un typo no abra una columna nueva. */
 export type AnalyticsEventProps = {
   whatsapp_clicked: {
@@ -498,6 +550,22 @@ export type AnalyticsEventProps = {
   signup_intent_saved: {
     intent: "partner" | "customer";
     result: "saved" | "existing" | "rejected" | "failed";
+  };
+  ally_clicked: {
+    ally: Ally;
+    placement: AllyPlacement;
+  };
+  support_submitted: {
+    /** Motivo elegido (valor de `SUPPORT_SUBJECTS`), nunca texto libre. */
+    subject: string;
+    /** Dejó email. Sólo la presencia, nunca el dato. */
+    has_email: boolean;
+    /** Dejó teléfono. Sólo la presencia, nunca el dato. */
+    has_phone: boolean;
+  };
+  account_deletion_submitted: {
+    /** Escribió un motivo. Sólo la presencia, nunca el texto. */
+    has_reason: boolean;
   };
 };
 
@@ -692,6 +760,21 @@ export const ANALYTICS_CATALOG: Record<AnalyticsEventName, CatalogEntry> = {
     clickable: false,
   },
   signup_intent_saved: {
+    posthog: "client",
+    meta: () => null,
+    clickable: false,
+  },
+  ally_clicked: {
+    posthog: "client",
+    meta: () => null,
+    clickable: true,
+  },
+  support_submitted: {
+    posthog: "client",
+    meta: () => null,
+    clickable: false,
+  },
+  account_deletion_submitted: {
     posthog: "client",
     meta: () => null,
     clickable: false,

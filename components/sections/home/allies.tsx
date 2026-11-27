@@ -3,6 +3,13 @@ import { sectionTitle } from "@/components/marketing/styles";
 import { AlliesCarousel } from "@/components/sections/home/allies-carousel";
 import { Icon } from "@/components/ui/icon";
 import { Section } from "@/components/ui/section";
+import {
+  ALLIES,
+  ALLY_PLACEMENTS,
+  ANALYTICS_EVENTS,
+  type Ally,
+  type AllyPlacement,
+} from "@/lib/analytics/events";
 import { homeContent } from "@/lib/content/home";
 import { siteContent } from "@/lib/content/site";
 
@@ -72,6 +79,21 @@ export function AlliesSection() {
  */
 const DESKTOP_HEIGHT = "banner:min-h-[min(22vw,360px)]";
 
+/**
+ * Medición de un link de aliado (`ally_clicked`) con el listener delegado de
+ * `AnalyticsEvents`: los banners siguen siendo Server Components.
+ */
+function allyAnalytics(
+  ally: Ally,
+  placement: AllyPlacement = ALLY_PLACEMENTS.homeAllies,
+): Record<`data-${string}`, string> {
+  return {
+    "data-analytics-event": ANALYTICS_EVENTS.allyClicked,
+    "data-analytics-ally": ally,
+    "data-analytics-placement": placement,
+  };
+}
+
 /** Padding de los banners armados con código (antes lo daba un `Container`). */
 const SLIDE_PADDING = "px-6 sm:px-10 md:px-12 lg:px-16";
 
@@ -119,6 +141,7 @@ function Asistir24Slide({ slide }: { readonly slide: Asistir24SlideData }) {
           href={slide.badgeCta.href}
           target="_blank"
           rel="noopener noreferrer"
+          {...allyAnalytics(ALLIES.asistir24)}
           style={{ background: "#14102B" }}
           className="mt-1 inline-flex h-11 items-center gap-2.5 rounded-field px-5 font-display text-base font-bold whitespace-nowrap text-white transition hover:opacity-90 xl:h-12 xl:px-6 xl:text-lg"
         >
@@ -212,6 +235,7 @@ function SinFotomultasSlide({ slide }: { readonly slide: SinFotomultasSlideData 
               href={slide.cta.href}
               target="_blank"
               rel="noopener noreferrer"
+              {...allyAnalytics(ALLIES.sinFotomultas)}
               style={{ background: "#EFC91F", color: "#14171F" }}
               className="inline-flex h-11 items-center gap-2.5 rounded-field px-5 font-display text-base font-semibold transition hover:opacity-90"
             >
@@ -311,6 +335,7 @@ function IntegritySlide({ slide }: { readonly slide: IntegritySlideData }) {
               href={slide.cta.href}
               target="_blank"
               rel="noopener noreferrer"
+              {...allyAnalytics(ALLIES.integrity)}
               style={{ color: "#0A3A96" }}
               className="inline-flex h-11 items-center gap-2.5 rounded-field bg-white px-5 font-display text-base font-bold transition hover:opacity-90"
             >
@@ -360,12 +385,14 @@ function EsquinaNeumaticoSlide({ slide }: { readonly slide: EsquinaNeumaticoSlid
   const pieces = [
     {
       key: "mobile",
+      placement: ALLY_PLACEMENTS.homeAlliesMobile,
       piece: slide.mobile,
       link: "banner:hidden",
       image: "h-auto w-full sm:h-120 sm:w-auto",
     },
     {
       key: "desktop",
+      placement: ALLY_PLACEMENTS.homeAlliesDesktop,
       piece: slide.desktop,
       link: "hidden banner:flex",
       // Llena el banner: el alto es el de la pieza (ver `DESKTOP_HEIGHT`); solo
@@ -382,12 +409,13 @@ function EsquinaNeumaticoSlide({ slide }: { readonly slide: EsquinaNeumaticoSlid
       <h3 id="allies-esquina-title" className="sr-only">
         {slide.title}
       </h3>
-      {pieces.map(({ key, piece, link, image }) => (
+      {pieces.map(({ key, placement, piece, link, image }) => (
         <a
           key={key}
           href={piece.href}
           target="_blank"
           rel="sponsored noopener noreferrer"
+          {...allyAnalytics(ALLIES.esquinaNeumatico, placement)}
           className={`relative flex w-full flex-1 items-center justify-center overflow-hidden transition hover:opacity-95 ${link}`}
         >
           <Image

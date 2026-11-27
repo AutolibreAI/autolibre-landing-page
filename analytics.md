@@ -68,6 +68,11 @@ Desde la fase 2 del rediseño (2026-11-24) el header ya no tiene "Descargar la a
 | "Sumá tu negocio" del submenú de "Proveedores" (desde 2026-11-27: panel del header desde `lg`, lista del menú mobile debajo) | `partner_register_started` | `placement: "nav_submenu"`      | —                     | Click  |
 | "Sumá tu negocio" del menú de cuenta (o del menú mobile)         | `partner_register_started` | `placement: "account_menu"`     | —                     | Click  |
 | "Sumate como proveedor" del footer                               | `partner_register_started` | `placement: "footer"`           | —                     | Click  |
+| "App Store" / "Google Play" del footer (desde 2026-11-27)        | `app_store_clicked`        | `store`, `placement: "footer"`  | —                     | Click  |
+
+Las redes y el mail del footer no tienen evento (no hay uno en el catálogo).
+
+Desde el 2026-11-27 todo link a Google Play del sitio (`siteConfig.stores.playStore`) lleva el install referrer `referrer=utm_source%3Dautolibre_web%26utm_medium%3Dweb`: las instalaciones que vienen de la landing se ven en Play Console con esa fuente. App Store todavía no lleva atribución (`ct`/`pt`): falta el provider token (`pt`) de App Store Connect.
 
 "Ir a mi negocio" (proveedor) y el resto de las opciones del menú de cuenta no tienen evento propio: se ve el `$pageview` de destino. Ningún prop dice si la persona tiene sesión ni su rol.
 
@@ -82,6 +87,10 @@ Desde el 2026-11-24 (rediseño, fase 4a) el Home monta el módulo de pedido (`pl
 | Botones de tienda del panel de la app               | `app_store_clicked`        | `store`, `placement: "home_app"`       | —                     | Click  |
 | WhatsApp del texto de la FAQ                        | `whatsapp_clicked`         | `placement: "home_faq"`                | `Contact {placement}` | Click  |
 | "Sumate a AutoLibre" de la banda para negocios      | `partner_register_started` | `placement: "home_band"`               | —                     | Click  |
+| CTA de un aliado del carrusel "Beneficios" (Asistir24, Sin Fotomultas, Intēgrity) | `ally_clicked` | `ally: "asistir24"` / `"sinfotomultas"` / `"integrity"`, `placement: "home_allies"` | — | Click (desde 2026-11-27). Sale del sitio, al aliado. El CTA de Intēgrity solo mide si tiene URL (sin URL es un botón deshabilitado) |
+| Banner pago ("Publicidad") de La Esquina del Neumático | `ally_clicked`          | `ally: "esquina_neumatico"`, `placement: "home_allies_mobile"` (pieza de celular, hasta 1440px) / `"home_allies_desktop"` (pieza de escritorio, desde 1440px) | — | Click (desde 2026-11-27). Todo el banner es el link. Sirve para reportarle clicks al anunciante |
+
+`ally_clicked` usa valores cerrados (`ALLIES` y `ALLY_PLACEMENTS` en `lib/analytics/events.ts`); el listener descarta un `data-analytics-ally` que no esté en la lista. Los CTA de aliados dentro del módulo de pedido (pestañas Auxilio y Multas) siguen siendo `quote_partner_clicked`.
 
 ### 🪟 Modal de presupuesto (se abre desde la home), 4 pasos
 
@@ -219,6 +228,15 @@ Al crear una cuenta en `/cuenta`, la persona elige "Soy cliente" o "Tengo un tal
 | "Registrar mi negocio" / "Canjear mi código" del alta pendiente de proveedor (`/cuenta` sin taller, intent `partner`) | `partner_register_started` / `partner_claim_started` | `placement: "cuenta_onboarding_registrar"` / `"cuenta_onboarding_reclamar"` | — | Click |
 
 La pista de rol del header (`al_role`) también dice "proveedor" si la cuenta se registró como proveedor (`signupIntent = "partner"`), aunque todavía no tenga un taller aprobado: así el header muestra "Ir a mi negocio".
+
+### 🛟 `/support` y `/eliminar-cuenta` (desde 2026-11-27)
+
+Los dos formularios mandan su evento solo cuando el backend respondió OK (no en el intento ni en el error, y tampoco cuando el honeypot corta el envío). Ninguno lleva lo que escribe la persona.
+
+| Momento | Evento PostHog | Props | Meta | Cuándo |
+| --- | --- | --- | --- | --- |
+| Envío del formulario de soporte aceptado (`/api/support`) | `support_submitted` | `subject` (motivo de la lista cerrada `SUPPORT_SUBJECTS`: "Problema técnico", "Cuenta o acceso", "Facturación", "Sugerencia", "Otro"), `has_email`, `has_phone` (booleanos) | — | Con OK del backend. Nunca nombre, email, teléfono ni mensaje |
+| Solicitud de baja de cuenta aceptada (`/api/account-deletion`) | `account_deletion_submitted` | `has_reason` (booleano) | — | Con OK del backend. Nunca el email ni el motivo |
 
 ---
 

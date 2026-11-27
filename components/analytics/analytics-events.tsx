@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import {
+  ALLIES,
   APP_STORES,
   CLICKABLE_EVENTS,
   DOWNLOAD_SECTIONS,
@@ -27,6 +28,7 @@ const QUOTE_CTA_PLACEMENT_VALUES = new Set<string>(
 );
 const QUOTE_TAB_VALUES = new Set<string>(Object.values(QUOTE_TABS));
 const DOWNLOAD_SECTION_VALUES = new Set<string>(Object.values(DOWNLOAD_SECTIONS));
+const ALLY_VALUES = new Set<string>(Object.values(ALLIES));
 
 /**
  * Isla hoja de la medición. No renderiza nada: sólo engancha dos cosas que
@@ -66,6 +68,8 @@ const DOWNLOAD_SECTION_VALUES = new Set<string>(Object.values(DOWNLOAD_SECTIONS)
  *     sólo los valores de `QUOTE_TABS`).
  *   - `data-analytics-section="pedido_enviado"` → `section` (superficie de
  *     descarga; sólo los valores de `DOWNLOAD_SECTIONS`).
+ *   - `data-analytics-ally="asistir24"` → `ally` de `ally_clicked` (sólo los
+ *     valores de `ALLIES`).
  *   `data-analytics-event` acepta VARIOS nombres separados por espacio
  *   (`"app_store_clicked cta_download_click"`): cada uno sale con los mismos
  *   props. Se usa cuando un click nuevo no puede cortar la serie de uno que
@@ -124,6 +128,8 @@ export function AnalyticsEvents() {
       if (tab && QUOTE_TAB_VALUES.has(tab)) props.tab = tab;
       const section = el.dataset.analyticsSection;
       if (section && DOWNLOAD_SECTION_VALUES.has(section)) props.section = section;
+      const ally = el.dataset.analyticsAlly;
+      if (ally && ALLY_VALUES.has(ally)) props.ally = ally;
 
       for (const name of names) {
         trackUnchecked(

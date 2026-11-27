@@ -46,8 +46,21 @@ export const siteConfig = {
    * el lanzamiento: cualquier CTA de descarga sale de acá, no hardcodeado.
    */
   stores: {
+    // Atribución de App Store pendiente: necesita `pt` (provider token de App
+    // Store Connect, todavía no lo tenemos) + `ct` (campaign token). Sin `pt`,
+    // `ct` no se registra: no se agrega ninguno de los dos hasta tenerlo.
     appStore: "https://apps.apple.com/ar/app/autolibreai/id6777068403",
+    /**
+     * Link de los CTA de descarga: lleva el install referrer de Google Play
+     * (`referrer` = `utm_source=autolibre_web&utm_medium=web`, URL-encoded),
+     * así las instalaciones que vienen del sitio se atribuyen en Play Console.
+     * Para identificar la ficha (schema.org `sameAs`, `llms.txt`) usar
+     * `playStoreListing`, sin parámetros de campaña.
+     */
     playStore:
+      "https://play.google.com/store/apps/details?id=com.autolibreai&referrer=utm_source%3Dautolibre_web%26utm_medium%3Dweb",
+    /** URL canónica de la ficha de Google Play, sin atribución. */
+    playStoreListing:
       "https://play.google.com/store/apps/details?id=com.autolibreai",
     /** Bundle/package id — lo pide el schema y los deep links. */
     appStoreId: "6777068403",

@@ -10,6 +10,8 @@ import {
   Textarea,
 } from "@/components/ui/form-controls";
 import { FormError, FormSuccess } from "@/components/ui/form-feedback";
+import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
+import { track } from "@/lib/analytics/track";
 import { accountDeletionCopy } from "@/lib/content/forms";
 import { EMAIL_REGEX } from "@/lib/validation";
 
@@ -70,6 +72,8 @@ export function AccountDeletionForm() {
         const data = await response.json().catch(() => null);
         throw new Error(data?.error ?? `HTTP ${response.status}`);
       }
+      // Solo con OK del backend. Nunca el email ni el motivo: sólo si escribió uno.
+      track(ANALYTICS_EVENTS.accountDeletionSubmitted, { has_reason: Boolean(reason) });
       setSubmitState({ kind: "success" });
     } catch (error) {
       // El usuario ve un mensaje genérico; el motivo real queda en consola.

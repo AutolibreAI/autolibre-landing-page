@@ -4,6 +4,7 @@ import { LAYOUT_IDS } from "@/components/layout/ids";
 import { Container } from "@/components/ui/container";
 import {
   ANALYTICS_EVENTS,
+  APP_STORES,
   LAYOUT_PLACEMENTS,
   QUOTE_CTA_PLACEMENTS,
 } from "@/lib/analytics/events";
@@ -36,6 +37,15 @@ function analyticsFor(href: string): Record<`data-${string}`, string> {
       "data-analytics-placement": LAYOUT_PLACEMENTS.footer,
     };
   }
+  if (href === siteConfig.stores.appStore || href === siteConfig.stores.playStore) {
+    return {
+      "data-analytics-event": ANALYTICS_EVENTS.appStoreClicked,
+      "data-analytics-store":
+        href === siteConfig.stores.appStore ? APP_STORES.appStore : APP_STORES.playStore,
+      "data-analytics-placement": LAYOUT_PLACEMENTS.footer,
+    };
+  }
+  // Redes y mail: sin evento a propósito (no hay uno en el catálogo).
   return {};
 }
 
