@@ -186,6 +186,12 @@ export const siteContent = {
   },
 
   /**
+   * Link "Saltar al contenido": lo primero que se enfoca con Tab en todas las
+   * páginas; lleva al `<main>` (`LAYOUT_IDS.main`).
+   */
+  skipLink: "Saltar al contenido",
+
+  /**
    * Barra fija inferior en celular (home y directorio): "Hacé tu pedido" y,
    * como segunda opción, el WhatsApp de AutoLibre con un mensaje precargado.
    */

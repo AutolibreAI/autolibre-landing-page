@@ -1,3 +1,4 @@
+import { LAYOUT_IDS } from "@/components/layout/ids";
 import { MobileActionBar, type MobileActionBarProps } from "@/components/layout/mobile-action-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -54,7 +55,9 @@ export function PageShell({
     <>
       <div className="flex min-h-dvh flex-col">
         <SiteHeader cta={cta} currentPath={currentPath} />
-        <main className="flex-1">{children}</main>
+        <main id={LAYOUT_IDS.main} className="flex-1">
+          {children}
+        </main>
       </div>
       <SiteFooter />
       {actionBar ? (

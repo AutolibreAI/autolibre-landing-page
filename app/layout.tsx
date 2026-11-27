@@ -3,10 +3,12 @@ import { DM_Sans, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AnalyticsEvents } from "@/components/analytics/analytics-events";
+import { LAYOUT_IDS } from "@/components/layout/ids";
 import { WhatsappFab } from "@/components/layout/whatsapp-fab";
 import { REGISTRO_FLOW_SCRIPT } from "@/components/proveedores/registro/registro-flow-loading";
 import { GTM_SCRIPTS } from "@/lib/analytics/gtm";
 import { META_PIXEL_ID } from "@/lib/analytics/meta-pixel";
+import { siteContent } from "@/lib/content/site";
 import { siteConfig } from "@/lib/seo/config";
 import "./globals.css";
 
@@ -222,6 +224,16 @@ export default function RootLayout({
           cada `Section` pinta su propio fondo, así que el lienzo solo asoma
           donde una página no lo cubre. */}
       <body className="min-h-dvh bg-canvas text-ink">
+        {/* "Saltar al contenido": lo primero que se enfoca con Tab. Invisible
+            hasta recibir foco; lleva al `<main>` de la página, que en todas
+            las plantillas tiene `LAYOUT_IDS.main` (WCAG 2.4.1). Arriba del
+            header sticky (`z-50`). */}
+        <a
+          href={`#${LAYOUT_IDS.main}`}
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:bg-card focus:px-5 focus:text-control focus:font-semibold focus:border focus:border-card-line focus:text-fg"
+        >
+          {siteContent.skipLink}
+        </a>
         {children}
         {/* Una sola vez acá: queda en todas las páginas (home incluida). */}
         <WhatsappFab />

@@ -1,3 +1,4 @@
+import { LAYOUT_IDS } from "@/components/layout/ids";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -98,7 +99,7 @@ export default async function ProveedoresRegistroPage() {
           `REGISTRO_FLOW_SCRIPT` del `<head>` del layout raíz. */}
       <div className={landingClass}>
         <SiteHeader cta={false} currentPath={PATH} />
-        <main>
+        <main id={LAYOUT_IDS.main}>
           <SumateHero breadcrumbs={breadcrumbs} />
           <SumateBenefits />
           <SumateSteps />

@@ -1,3 +1,4 @@
+import { LAYOUT_IDS } from "@/components/layout/ids";
 import Image from "next/image";
 import Link from "next/link";
 import { SignInExitLink } from "@/components/auth/sign-in-exit-link";
@@ -166,7 +167,7 @@ export function SignInScreen({ intro, showJoin, exitHref, children }: SignInScre
           y, a diferencia de `items-center`, no le recorta la parte de arriba
           cuando desborda. En celular, `pt-16` deja libre la fila de la cruz
           (44px desde `top-4`) para que nunca pise el `<h1>`. */}
-      <main className="flex px-4 pt-16 pb-12 sm:px-8 lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:px-12 lg:py-8">
+      <main id={LAYOUT_IDS.main} className="flex px-4 pt-16 pb-12 sm:px-8 lg:col-span-7 lg:min-h-0 lg:overflow-y-auto lg:px-12 lg:py-8">
         {/* `absolute` contra la raíz (el `<main>` no está posicionado): no
             scrollea con la columna ni la recorta su `overflow`. Siempre
             está sobre `card`, en celular y desde `lg`. */}

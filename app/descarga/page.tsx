@@ -1,3 +1,4 @@
+import { LAYOUT_IDS } from "@/components/layout/ids";
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -113,7 +114,7 @@ export default function DescargaPage() {
         </Link>
       </header>
 
-      <main className="flex flex-1 items-center px-[6%] py-14">
+      <main id={LAYOUT_IDS.main} className="flex flex-1 items-center px-[6%] py-14">
         <div className="mx-auto w-full max-w-176 text-center">
           {/* `display-hero` (fluido) en celular: con "Todo para tu auto," la
               primera línea a 44px no entraba en 390 y el titular se partía

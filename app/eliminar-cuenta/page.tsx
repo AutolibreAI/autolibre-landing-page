@@ -17,6 +17,7 @@ const TITLE = "Eliminar cuenta";
 const DESCRIPTION =
   "Pedí la eliminación definitiva de tu cuenta de AutoLibre y de todos los datos asociados: vehículos, documentos, historial y diagnósticos.";
 const PATH = "/eliminar-cuenta";
+const HEADING_ID = "eliminar-cuenta-titulo";
 
 export const metadata: Metadata = createMetadata({
   title: TITLE,
@@ -37,10 +38,10 @@ export default function EliminarCuentaPage() {
   return (
     <>
       <PageShell>
-        <Section tone="muted" spacing="md" container="content">
+        <Section tone="muted" spacing="md" container="content" aria-labelledby={HEADING_ID}>
           <div className="mx-auto grid max-w-250 items-start gap-12 lg:grid-cols-2">
             <div>
-              <h1 className="font-display text-[2rem] font-bold text-ink md:text-[2.375rem]">
+              <h1 id={HEADING_ID} className="font-display text-[2rem] font-bold text-ink md:text-[2.375rem]">
                 {accountDeletionCopy.title}
               </h1>
               <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink/72">

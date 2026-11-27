@@ -5,4 +5,10 @@
  */
 export const LAYOUT_IDS = {
   footer: "pie-del-sitio",
+  /**
+   * El `<main>` de cada página: destino del link "Saltar al contenido" del
+   * layout raíz. Todo `<main>` del sitio lleva este id (hay uno solo por
+   * página).
+   */
+  main: "contenido",
 } as const;

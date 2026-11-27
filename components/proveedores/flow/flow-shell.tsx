@@ -1,3 +1,4 @@
+import { LAYOUT_IDS } from "@/components/layout/ids";
 import Image from "next/image";
 import Link from "next/link";
 import { FlowSteps, type FlowStep } from "@/components/proveedores/flow/flow-steps";
@@ -132,7 +133,7 @@ export function FlowShell({
           </div>
         ) : null}
       </Header>
-      <Main className="flex-1 bg-card">{children}</Main>
+      <Main id={landmarks ? LAYOUT_IDS.main : undefined} className="flex-1 bg-card">{children}</Main>
     </div>
   );
 }
