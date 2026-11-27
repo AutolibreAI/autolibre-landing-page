@@ -505,3 +505,48 @@
     }
   }
 }
+
+/* ── 404 (`app/not-found.tsx`, 2026-11-27) ──
+   Patente Mercosur argentina dibujada (SVG inline, decorativa) y la ruta
+   punteada que termina en un cartel de "calle sin salida".
+   - `signal-blue`: franja de la patente y fondo del cartel. Blanco encima:
+     9.4:1.
+   - `flag-celeste` y `flag-sun`: la banderita de la franja. Solo gráfico,
+     nunca texto.
+   El rojo del cartel reusa `danger`.
+   Animación: la ruta se dibuja UNA vez (máscara con `pathLength="1"`, de
+   `stroke-dashoffset: 1` a `0`) y después el cartel se planta. Arranca desde el
+   estado final visible para quien no la ve: solo corre con `motion-safe:`
+   y la regla global de `prefers-reduced-motion` la apaga igual. */
+@theme {
+  --color-signal-blue: #1f3f9a;
+  --color-flag-celeste: #74acdf;
+  --color-flag-sun: #f6b40e;
+
+  --animate-route-draw: route-draw 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  --animate-sign-drop: sign-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+
+  @keyframes route-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Sin `opacity`: el cartel se ve SIEMPRE, aunque la animación no corra o
+     quede congelada en el primer cuadro (captura, pestaña en segundo plano).
+     Solo se planta: arranca ladeado y vuelve a derecho con un rebote. */
+  @keyframes sign-drop {
+    0% {
+      transform: rotate(-9deg);
+    }
+    60% {
+      transform: rotate(2deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+}

@@ -239,6 +239,8 @@ export const QUOTE_CTA_PLACEMENTS = {
    */
   homeFaq: "home_faq",
   faqPage: "faq_page",
+  /** "Hacé tu pedido" de "Destinos sugeridos" del 404 (`app/not-found.tsx`). */
+  notFound: "not_found",
 } as const;
 
 export type QuoteCtaPlacement =
