@@ -64,14 +64,15 @@ Sin esto no se puede demostrar qué movió la aguja.
 
 - [ ] **S** · Deployar `development` a producción.
 - [ ] **S** · Reenviar el sitemap en Search Console y pedir inspección de algunos perfiles de proveedor.
-- [ ] **S** · Conseguir acceso a Search Console y exportar queries, CTR, posición y cobertura.
+- [x] **S** · Conseguir acceso a Search Console (MCP `gsc`, propiedad `sc-domain:autolibre.ai`).
 - [ ] **S** · Exportar de Vercel Analytics el desglose del bounce por página, referrer y dispositivo.
 - [ ] **S** · Armar en PostHog el tablero de conversión por página de entrada y por canal.
-- [ ] **S** · Trackear clicks a aliados del carrusel, incluido el banner de publicidad (`components/sections/home/allies.tsx:116`, `:209`, `:310`, `:387`; evento nuevo en `lib/analytics/events.ts`).
-- [ ] **S** · Trackear las tiendas del footer (`components/layout/site-footer.tsx:20-40`).
-- [ ] **S** · Trackear el envío de los formularios de soporte y de eliminar cuenta.
+- [x] **S** · Trackear clicks a aliados del carrusel, incluido el banner de publicidad (evento `ally_clicked`).
+- [x] **S** · Trackear las tiendas del footer (`app_store_clicked`, `placement: "footer"`).
+- [x] **S** · Trackear el envío de los formularios de soporte y de eliminar cuenta (`support_submitted`, `account_deletion_submitted`).
 - [ ] **S** · Mandar las conversiones también a Vercel (`lib/analytics/track.ts`). Confirmar antes que el plan de Vercel incluye eventos custom.
-- [ ] **S** · Atribución en los links de tiendas: `referrer=` en Play, `ct`/`pt` en App Store (`lib/seo/config.ts:49-51`).
+- [x] **S** · Atribución de instalación en Google Play (`referrer=` en `stores.playStore`; `stores.playStoreListing` sin referrer para el schema).
+- [ ] **S** · Atribución en App Store (`ct`/`pt`): falta el provider token de App Store Connect.
 - [ ] **S** · Pausar o revisar la campaña de Meta a `/proveedores/registro`.
 - [ ] **S** · Confirmar en Google Argentina qué aparece al buscar "AutoLibre" (homónimos franceses).
 
@@ -81,21 +82,25 @@ Sin esto no se puede demostrar qué movió la aguja.
 
 No dependen de decisiones de producto.
 
-- [ ] **S** · 404 global en español, con `PageShell` y links a `/`, `/pedido`, `/proveedores` y `/blog` (`app/not-found.tsx`, copy en `lib/content/site.ts`).
-- [ ] **S** · Título del perfil con rubro y localidad, con fallback (`app/proveedores/[slug]/page.tsx:99`).
-- [ ] **S** · Sacar la marca duplicada del título de `/proveedores/registro` (`lib/content/providers.ts:13`).
-- [ ] **S** · Reescribir los títulos genéricos: `/proveedores`, `/blog`, `/descarga`, `/support`.
-- [ ] **S** · Ajustar descriptions fuera de rango: largas en `/proveedores` (187) y `/preguntas-frecuentes` (176); cortas en `/terminos` (53), `/blog` (102), `/privacidad` (108), `/support` (110).
-- [ ] **M** · Self-canonical para `?pagina=N` del directorio y `noindex, follow` solo en `?q=`. Requiere separar `follow` de `index` en `lib/seo/metadata.ts:52-53`.
-- [ ] **S** · Sufijo "Página N" en título y description de la paginación del blog (`app/blog/page.tsx:51-56`, `app/blog/[category]/page.tsx:82-87`).
-- [ ] **S** · `websiteSchema()` en todos los grafos (hoy solo en el Home y el resto lo referencia).
-- [ ] **S** · `SoftwareApplication` con `@id` estable y un solo nodo compartido entre Home y `/descarga` (`lib/seo/schema.ts:141-166`).
-- [ ] **S** · Sacar el `BreadcrumbList` de un solo ítem del Home (`app/page.tsx:40`).
-- [ ] **M** · Schema del perfil con subtipo real, teléfono, horarios y localidad; sanear `sameAs`; no usar el CTA como `description` (el builder rico ya existe en `lib/seo/schema.ts:435-534`).
-- [ ] **S** · Redirect 308 de `/ruta/` a `/ruta`, probando que no rompa `/ingest/*` (`next.config.ts`).
+- [x] **S** · 404 global en español, con `PageShell` y links a `/`, `/pedido`, `/proveedores` y `/blog` (`app/not-found.tsx`, copy en `lib/content/site.ts`).
+- [x] **S** · Título del perfil con rubro y localidad, con fallback (`lib/content/partner-profile.ts`, `metaTitle`).
+- [x] **S** · Sacar la marca duplicada del título de `/proveedores/registro`.
+- [x] **S** · Reescribir los títulos genéricos: `/proveedores`, `/blog`, `/descarga`, `/support`.
+- [x] **S** · Ajustar descriptions fuera de rango: `/proveedores`, `/preguntas-frecuentes`, `/terminos`, `/blog`, `/privacidad`, `/support`.
+- [x] **M** · Self-canonical para `?pagina=N` del directorio y `noindex, follow` solo en `?q=` (opción `follow` en `createMetadata`, `directoryIndexing()` en `lib/proveedores/query.ts`).
+- [x] **S** · Sufijo "Página N" en título y description de la paginación del blog.
+- [x] **S** · `websiteSchema()` en todos los grafos (lo agrega `graph()`).
+- [x] **S** · `SoftwareApplication` con `@id` estable (`/#app`); `sameAs` con `stores.playStoreListing`.
+- [x] **S** · Sacar el `BreadcrumbList` de un solo ítem del Home.
+- [x] **M** · Schema del perfil con subtipo real, localidad, geo y `areaServed`; `sameAs` saneado; sin el CTA como `description`.
+- [ ] **S** · Schema del perfil: `telephone` y `openingHoursSpecification` (requiere extender `PartnerDetail` con contacto y horarios estructurados del backend).
+- [x] **S** · Redirect 308 de `/ruta/` a `/ruta`, sin afectar `/` ni `/ingest/*` (`next.config.ts`).
 - [ ] **S** · Decidir la URL canónica de descarga (`/descarga` o `/#descargar`) y enlazarla en consecuencia.
-- [ ] **S** · `aria-labelledby` e `id` en el `<h1>` de `/support` y `/eliminar-cuenta`.
-- [ ] **S** · Skip link "saltar al contenido" en el layout.
+- [x] **S** · `aria-labelledby` e `id` en el `<h1>` de `/support` y `/eliminar-cuenta`.
+- [x] **S** · Skip link "Saltar al contenido" en el layout (`LAYOUT_IDS.main = "contenido"`).
+- [ ] **S** · `@id` propio del `webPageSchema` en `/proveedores?pagina=N` (hoy sigue con `/proveedores#webpage`).
+- [ ] **S** · Mejorar el CTR del cluster "disposición 12/2026" (~700 impresiones en posición 3-7, CTR 2-10%): title y description de la nota. Cargado en Hygraph como borrador (2026-11-27, hash verificado); falta publicar y medir el CTR a 2-4 semanas.
+- [x] **M** · Extender `blog-to-hygraph` para actualizar posts ya publicados (`updatePost` con dry_run y roundtrip; `npm run blog:payload -- <draft> --update`).
 
 **Cómo se mide:** páginas indexadas e impresiones en Search Console, a 2-4 semanas del deploy.
 
@@ -188,3 +193,6 @@ Cada ítem L va con su propio SDD.
 | Fecha | Qué se hizo | Resultado medido |
 |---|---|---|
 | 2026-11-26 | Auditoría completa (solo lectura) | Línea de base de arriba |
+| 2026-11-27 | Línea de base de Search Console (2026-10-30 a 2026-11-27) | 316 clicks, 23.391 impresiones, CTR 1,35%, posición media 7,4. Marca ("autolibre", "autolibre ai", "auto libre"): 50 clicks |
+| 2026-11-27 | Fase 0 (tracking) y Fase 1 (SEO técnico) en código, sin deploy | Pendiente de medir tras el deploy |
+| 2026-11-27 | Nota Disposición 12/2026: title, description, PDF y alcance corregidos; publicada y con indexación solicitada | Base 30/10-27/11: 43 clics, 824 impresiones, CTR 5,2%. **Revisar el 2026-12-27** comparando 28/11-27/12 contra la base (`compare_search_periods`, dimensión query, filtrando la página) |
