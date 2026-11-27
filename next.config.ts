@@ -71,6 +71,19 @@ const nextConfig: NextConfig = {
         destination: "/proveedores/registro",
         statusCode: 301,
       },
+      /**
+       * Barra final: `/descarga/` → `/descarga` (308). Next lo hacía solo,
+       * pero `skipTrailingSlashRedirect` (abajo, para PostHog) lo apaga y
+       * cada página respondía 200 en dos URLs. Excluye `/ingest` y todo lo
+       * que cuelga de ahí (PostHog llama a `/ingest/e/`, `/ingest/flags/`).
+       * `.+` exige al menos un carácter: la raíz `/` no matchea. La query
+       * pasa sola al destino.
+       */
+      {
+        source: "/:path((?!ingest/|ingest$).+)/",
+        destination: "/:path",
+        permanent: true,
+      },
     ];
   },
   /**

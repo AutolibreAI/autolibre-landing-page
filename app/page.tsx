@@ -12,13 +12,11 @@ import { ServicesSection } from "@/components/sections/home/services";
 import { homeContent } from "@/lib/content/home";
 import { createMetadata } from "@/lib/seo/metadata";
 import {
-  breadcrumbSchema,
   faqPageSchema,
   graph,
   organizationSchema,
   softwareApplicationSchema,
   webPageSchema,
-  websiteSchema,
 } from "@/lib/seo/schema";
 
 const { meta } = homeContent;
@@ -33,11 +31,14 @@ export const metadata: Metadata = createMetadata({
   path: "/",
 });
 
+/**
+ * El `WebSite` lo suma `graph()` (va en todas las páginas). Sin
+ * `BreadcrumbList`: en el Home la ruta sería un solo elemento, el mismo Home,
+ * y una miga de un solo paso no le dice nada a Google.
+ */
 const schema = graph(
   organizationSchema(),
-  websiteSchema(),
   webPageSchema({ name: meta.title, description: meta.description, path: "/" }),
-  breadcrumbSchema([{ name: meta.breadcrumb, path: "/" }]),
   softwareApplicationSchema(),
   faqPageSchema(homeFaqItems),
 );

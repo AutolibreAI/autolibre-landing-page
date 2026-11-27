@@ -9,11 +9,9 @@ import { createMetadata } from "@/lib/seo/metadata";
 const { title, description } = providersDirectoryContent.meta;
 
 /**
- * Canonical `/proveedores` para la base y para TODAS las variantes con
- * filtros (que sirve `app/proveedores-filtros`): son recortes del mismo
- * directorio, no páginas con tema propio. Indexables a propósito: un
- * `noindex` con canonical a otra URL son dos señales que se contradicen, y
- * `createMetadata` ata `follow` a `index`.
+ * La base, sin filtros. Las variantes (`?pagina=`, `?q=`, `?rubro=`,
+ * `?zona=`) las sirve `app/proveedores-filtros`, con su propia metadata (ver
+ * `directoryIndexing`).
  */
 export const metadata: Metadata = createMetadata({ title, description, path: PROVEEDORES_PATH });
 

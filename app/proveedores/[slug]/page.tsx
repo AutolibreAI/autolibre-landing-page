@@ -23,7 +23,7 @@ import {
   breadcrumbSchema,
   faqPageSchema,
   graph,
-  partnerLocalBusinessSchema,
+  localBusinessSchema,
   organizationSchema,
   webPageSchema,
 } from "@/lib/seo/schema";
@@ -94,9 +94,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { partner } = lookup;
   const families = partnerFamilies(partner, catalog).map((family) => family.name);
   const logoUrl = safeHttpUrl(partner.logoUrl);
+  // Rubro principal: el primero de `categories` (el backend manda primero el
+  // principal). Zona: la primera localidad, la misma que usa el mapa.
+  const mainFamily = catalog.find((family) => family.slug === partner.categories[0])?.name ?? null;
+  const zone = partner.coverageZone.split(",")[0]?.trim() || null;
 
   return createMetadata({
-    title: partner.name,
+    title: partnerProfileContent.metaTitle({ name: partner.name, family: mainFamily, zone }),
     description: profileDescription(partner, families),
     path: partnerPath(partner.slug),
     // TODOS los perfiles encontrados se indexan (decisión de producto del
@@ -160,16 +164,9 @@ export default async function PartnerProfilePage({ params }: PageProps) {
     organizationSchema(),
     webPageSchema({ name: partner.name, description, path }),
     breadcrumbSchema(crumbs),
-    partnerLocalBusinessSchema({
-      name: partner.name,
-      path,
-      description: partner.description ?? description,
-      address: partner.address,
-      areaServed: partner.coverageZone,
-      sameAs: partner.links.map((link) => link.url),
-      logoUrl: safeHttpUrl(partner.logoUrl),
-      geo: partner.geo,
-    }),
+    // Sin descripción propia del negocio, el nodo va sin `description`: la
+    // meta description es un CTA nuestro, no un dato del negocio.
+    localBusinessSchema({ partner, path }),
     ...(faqs.length > 0 ? [faqPageSchema(faqs)] : []),
   );
 

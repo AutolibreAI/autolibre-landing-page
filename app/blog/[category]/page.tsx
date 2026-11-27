@@ -78,10 +78,12 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   if (!category) return { title: "Categoría no encontrada", robots: { index: false } };
 
   const { q, page } = parseBlogFilters(rawSearch);
+  // `?page=2` en adelante: sufijo "— Página N" para no repetir los de la 1.
+  const suffix = blogContent.pageSuffix(page);
 
   return createMetadata({
-    title: category.seo.title || blogContent.category.heading(category.name),
-    description: category.seo.description || categoryDescription(category),
+    title: `${category.seo.title || blogContent.category.heading(category.name)}${suffix}`,
+    description: `${category.seo.description || categoryDescription(category)}${suffix}`,
     path: blogHref({ category: category.slug, page }),
     index: BLOG_PUBLIC && q === "",
   });

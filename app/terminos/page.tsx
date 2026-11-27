@@ -10,7 +10,8 @@ import {
 } from "@/lib/seo/schema";
 
 const TITLE = "Términos y Condiciones";
-const DESCRIPTION = "Términos y condiciones de uso del servicio AutoLibre.";
+const DESCRIPTION =
+  "Términos y condiciones de uso de AutoLibre y de este sitio: aceptación, limitación de responsabilidad, propiedad intelectual, modificaciones y ley aplicable.";
 const PATH = "/terminos";
 
 export const metadata: Metadata = createMetadata({

@@ -52,6 +52,34 @@ function joinList(items: readonly string[]): string {
 export const partnerProfileContent = {
   breadcrumb: { label: "Migas de pan", home: "Inicio", proveedores: "Proveedores" },
 
+  /**
+   * `<title>` del perfil: "{nombre}: {rubro principal} en {zona}". Degrada a
+   * "{nombre}: {rubro}" y al nombre solo, según los datos que haya y el largo:
+   * con el " · AutoLibre" del template, el título completo queda en ~60
+   * caracteres (`maxLength` es sin la marca). Un nombre que solo ya no entra
+   * se recorta con "…".
+   */
+  metaTitle: ({
+    name,
+    family,
+    zone,
+    maxLength = 48,
+  }: {
+    name: string;
+    family: string | null;
+    zone: string | null;
+    maxLength?: number;
+  }) => {
+    const candidates = [
+      family && zone ? `${name}: ${family} en ${zone}` : null,
+      family ? `${name}: ${family}` : null,
+      name,
+    ].filter((candidate): candidate is string => candidate !== null);
+    const fit = candidates.find((candidate) => candidate.length <= maxLength);
+    if (fit) return fit;
+    return `${name.slice(0, maxLength - 1).trimEnd()}…`;
+  },
+
   /** Meta description: solo con campos reales, distinta en cada negocio. */
   metaDescription: ({
     name,

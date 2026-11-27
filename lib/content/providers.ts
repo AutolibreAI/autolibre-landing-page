@@ -10,7 +10,8 @@
  */
 export const providersContent = {
   meta: {
-    title: "Sumá tu taller a AutoLibre",
+    /** Sin la marca: el template del layout ya agrega " · AutoLibre". */
+    title: "Sumá tu taller o servicio gratis y recibí pedidos",
     description:
       "Recibí consultas con la información del vehículo y el servicio solicitado. Registrá gratis tu taller o servicio en AutoLibre y respondé los pedidos por WhatsApp.",
   },

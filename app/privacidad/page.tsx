@@ -12,7 +12,7 @@ import {
 
 const TITLE = "Política de Privacidad";
 const DESCRIPTION =
-  "Política de privacidad de AutoLibre conforme a la Ley 25.326 de Protección de Datos Personales de Argentina.";
+  "Política de privacidad de AutoLibre según la Ley 25.326 de Argentina: qué datos piden los formularios del sitio, para qué se usan, tus derechos y la analítica.";
 const PATH = "/privacidad";
 
 const { posthog, thirdParty, gtm, gtmThirdParty } = privacidadContent;

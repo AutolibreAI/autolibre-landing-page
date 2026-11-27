@@ -4,13 +4,24 @@
  */
 export const blogContent = {
   index: {
-    title: "Blog",
+    /** `<title>`: nombra los temas reales de las categorías del blog. */
+    title: "Blog: guías de trámites, VTV, seguros y GNC",
     /** Eyebrow: un `<p>`, no un heading. */
     eyebrow: "Blog de AutoLibre",
     heading: "Guías claras para tener tu auto en regla.",
+    /** Bajada visible del listado. */
     description:
       "Vencimientos, papeles, mantenimiento y diagnóstico, explicados sin vueltas por el equipo de AutoLibre.",
+    /** Meta description (y la del JSON-LD): la bajada con el titular, en 120-160. */
+    metaDescription:
+      "Guías claras para tener tu auto en regla: vencimientos, papeles, mantenimiento y diagnóstico, explicados sin vueltas por el equipo de AutoLibre.",
   },
+
+  /**
+   * Sufijo de `?page=N` (N > 1) en title y description del listado y de cada
+   * categoría: cada página es su propia URL canónica.
+   */
+  pageSuffix: (page: number) => (page > 1 ? ` — Página ${page}` : ""),
 
   category: {
     /** "Guías de Mantenimiento". */

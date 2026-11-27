@@ -13,9 +13,14 @@ import {
  */
 export const providersDirectoryContent = {
   meta: {
-    title: "Proveedores",
+    title: "Talleres y servicios para tu auto: directorio",
     description:
-      "Directorio de los talleres, aseguradoras, estudios para multas y casas de repuestos que forman parte de AutoLibre en todo el país. Buscá por nombre, zona o rubro y pedí propuestas gratis.",
+      "Directorio de talleres, aseguradoras, estudios para multas y casas de repuestos de la red de AutoLibre. Buscá por nombre, zona o rubro y pedí propuestas.",
+    /**
+     * Sufijo de `?pagina=N` (N > 1) en title y description: cada página del
+     * listado es su propia URL canónica y necesita title/description únicos.
+     */
+    pageSuffix: (page: number) => ` — Página ${page}`,
   },
 
   breadcrumb: { label: "Migas de pan", home: "Inicio", proveedores: "Proveedores" },

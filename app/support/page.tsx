@@ -13,9 +13,10 @@ import {
   webPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "Soporte";
+const TITLE = "Soporte: contacto por problemas con la app";
 const DESCRIPTION =
-  "¿Tenés un problema con AutoLibre? Escribinos desde acá y te respondemos por email. Un humano lee cada mensaje.";
+  "¿Tenés un problema con AutoLibre? Escribinos desde este formulario y te respondemos en menos de 24 h hábiles. Un humano lee cada mensaje, no un bot.";
+const HEADING_ID = "soporte-titulo";
 const PATH = "/support";
 
 export const metadata: Metadata = createMetadata({
@@ -37,10 +38,10 @@ export default function SupportPage() {
   return (
     <>
       <PageShell currentPath={PATH}>
-        <Section tone="muted" spacing="md" container="content">
+        <Section tone="muted" spacing="md" container="content" aria-labelledby={HEADING_ID}>
           <div className="mx-auto grid max-w-250 items-start gap-12 lg:grid-cols-2">
             <div>
-              <h1 className="font-display text-[2rem] font-bold text-ink md:text-[2.375rem]">
+              <h1 id={HEADING_ID} className="font-display text-[2rem] font-bold text-ink md:text-[2.375rem]">
                 {supportCopy.title}
               </h1>
               <p className="mt-5 text-[1.0625rem] leading-relaxed text-ink/72">

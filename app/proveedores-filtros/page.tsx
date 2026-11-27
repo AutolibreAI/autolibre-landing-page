@@ -3,22 +3,39 @@ import { notFound } from "next/navigation";
 import { ProveedoresPageView } from "@/components/proveedores/proveedores-page";
 import { providersDirectoryContent } from "@/lib/content/providers-directory";
 import { loadDirectory } from "@/lib/proveedores/directory";
-import { PROVEEDORES_PATH } from "@/lib/proveedores/query";
+import { PROVEEDORES_PATH, directoryIndexing } from "@/lib/proveedores/query";
 import { createMetadata } from "@/lib/seo/metadata";
 
-const { title, description } = providersDirectoryContent.meta;
-
-/**
- * Misma metadata que `/proveedores` (canonical incluido): esta ruta es la
- * MISMA página con filtros. Nadie la enlaza con este nombre: la URL visible es
- * siempre `/proveedores?…` (rewrite de `next.config.ts`) y `robots.ts` la
- * excluye por si alguien la pide directo.
- */
-export const metadata: Metadata = createMetadata({ title, description, path: PROVEEDORES_PATH });
+const { title, description, pageSuffix } = providersDirectoryContent.meta;
 
 type PageProps = {
   readonly searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
+
+/**
+ * Esta ruta es `/proveedores` con filtros o paginado. Nadie la enlaza con este
+ * nombre: la URL visible es siempre `/proveedores?…` (rewrite de
+ * `next.config.ts`) y `robots.ts` la excluye por si alguien la pide directo.
+ * Qué se indexa y con qué canonical lo decide `directoryIndexing`: la página
+ * N sola es indexable con canonical propio, una búsqueda (`?q=`) es
+ * `noindex, follow`, y un recorte por rubro o zona apunta a `/proveedores`.
+ */
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const indexing = directoryIndexing(await searchParams);
+
+  if (indexing.kind === "page") {
+    const suffix = pageSuffix(indexing.pagina);
+    return createMetadata({
+      title: `${title}${suffix}`,
+      description: `${description}${suffix}`,
+      path: indexing.path,
+    });
+  }
+  if (indexing.kind === "search") {
+    return createMetadata({ title, description, path: indexing.path, index: false, follow: true });
+  }
+  return createMetadata({ title, description, path: PROVEEDORES_PATH });
+}
 
 /**
  * `/proveedores?rubro=…&zona=…&q=…&pagina=…`: el directorio con filtros o

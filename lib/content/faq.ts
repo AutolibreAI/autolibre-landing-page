@@ -259,7 +259,7 @@ export const faqContent = {
     meta: {
       title: "Preguntas frecuentes",
       description:
-        "Respuestas sobre AutoLibre: cómo pedir propuestas a proveedores de tu zona, qué hace la app, el diagnóstico con IA, el adaptador OBD2, los talleres y la documentación del auto.",
+        "Respuestas sobre AutoLibre: cómo pedir propuestas a proveedores de tu zona, la app, el diagnóstico con IA, el adaptador OBD2 y la documentación del auto.",
       breadcrumb: "Preguntas frecuentes",
       homeBreadcrumb: "Inicio",
     },

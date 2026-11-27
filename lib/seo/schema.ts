@@ -1,14 +1,8 @@
 import { siteConfig } from "@/lib/seo/config";
+import type { PartnerDetail } from "@/lib/autolibre-api";
 import { allFaqItems } from "@/lib/content/faq";
 import { businessTypeFor } from "@/lib/provider-profile/business-type";
-import { providerPath } from "@/lib/provider-profile/routes";
-import {
-  absoluteUrl,
-  safeExternalUrl,
-  trimDescription,
-  VISIBLE_REVIEWS,
-} from "@/lib/provider-profile/present";
-import type { PartnerProfile, ProfileImage } from "@/lib/provider-profile/types";
+import { trimDescription } from "@/lib/provider-profile/present";
 
 /**
  * Builders de structured data. Devuelven objetos planos; el renderizado
@@ -138,9 +132,14 @@ export function websiteSchema() {
   };
 }
 
+/**
+ * La app. `@id` estable porque sale en más de una página (Home y `/descarga`):
+ * así Google une los dos nodos en una sola entidad.
+ */
 export function softwareApplicationSchema() {
   return {
     "@type": "SoftwareApplication",
+    "@id": `${siteConfig.url}/#app`,
     name: siteConfig.name,
     description: siteConfig.description,
     applicationCategory: "AutomotiveApplication",
@@ -155,7 +154,9 @@ export function softwareApplicationSchema() {
      */
     downloadUrl: [siteConfig.stores.appStore, siteConfig.stores.playStore],
     installUrl: [siteConfig.stores.appStore, siteConfig.stores.playStore],
-    sameAs: [siteConfig.stores.appStore, siteConfig.stores.playStore],
+    // `sameAs` identifica la entidad: la ficha canónica, sin el referrer de
+    // instalación que llevan `downloadUrl`/`installUrl`.
+    sameAs: [siteConfig.stores.appStore, siteConfig.stores.playStoreListing],
     offers: {
       "@type": "Offer",
       price: "0",
@@ -324,57 +325,62 @@ export function itemListSchema({
   };
 }
 
+/** Solo `http(s)`: lo mismo que `safeHttpUrl` hace con el logo en el perfil. */
+function httpUrl(url: string | null): string | null {
+  return url && /^https?:\/\//i.test(url.trim()) ? url.trim() : null;
+}
+
 /**
- * Un negocio de la red (`/proveedores/[slug]`) como `LocalBusiness`. Solo campos
- * reales del backend, cada uno si existe: dirección (`streetAddress`, el
- * texto tal como está cargado), zona (`areaServed`), redes (`sameAs`), logo y
- * coordenadas. Sin `aggregateRating` ni `review`: no hay datos reales de eso.
- * `memberOf` lo ata a la organización: es parte de la red de AutoLibre.
+ * Un negocio de la red (`/proveedores/[slug]`). El `@type` es el subtipo real
+ * de schema.org según su rubro principal (`AutoRepair`, `TireShop`,
+ * `AutoBodyShop`, `AutoPartsStore`…, ver `businessTypeFor`); el principal es
+ * el primero de `categories` (el backend lo manda primero).
+ *
+ * Solo campos reales de `PartnerDetail`, cada uno si existe y tal como lo
+ * muestra la página: descripción PROPIA del negocio (nunca la meta
+ * description, que es un CTA nuestro), logo, dirección, coordenadas, zona de
+ * cobertura y redes (`sameAs`, solo `http(s)`). Sin `telephone` ni
+ * `openingHoursSpecification`: el perfil público no expone el teléfono y los
+ * horarios llegan como texto armado, no estructurados. Sin `aggregateRating`
+ * ni `review`: no hay reseñas reales. `memberOf` lo ata a la organización.
  */
-export function partnerLocalBusinessSchema({
-  name,
-  path,
-  description,
-  address,
-  areaServed,
-  sameAs = [],
-  logoUrl,
-  geo,
-}: {
-  name: string;
-  path: string;
-  description?: string;
-  address?: string | null;
-  areaServed?: string;
-  sameAs?: readonly string[];
-  logoUrl?: string | null;
-  geo?: { latitude: number; longitude: number } | null;
-}) {
+export function localBusinessSchema({ partner, path }: { partner: PartnerDetail; path: string }) {
   const url = `${siteConfig.url}${path}`;
+  const logoUrl = httpUrl(partner.logoUrl);
+  const description = partner.description?.trim() ?? "";
+  const sameAs = partner.links
+    .map((link) => httpUrl(link.url))
+    .filter((link): link is string => link !== null);
 
   return {
-    "@type": "LocalBusiness",
+    "@type": businessTypeFor(partner.categories[0]),
     "@id": `${url}#business`,
-    name,
+    name: partner.name,
     url,
     mainEntityOfPage: { "@id": `${url}#webpage` },
     memberOf: { "@id": ORGANIZATION_ID },
-    ...(description ? { description } : {}),
-    ...(address
+    ...(description ? { description: trimDescription(description, 500) } : {}),
+    ...(logoUrl ? { logo: logoUrl, image: logoUrl } : {}),
+    ...(partner.address
       ? {
           address: {
             "@type": "PostalAddress",
-            streetAddress: address,
+            streetAddress: partner.address,
             addressCountry: "AR",
           },
         }
       : {}),
-    ...(areaServed ? { areaServed } : {}),
-    ...(sameAs.length > 0 ? { sameAs: [...sameAs] } : {}),
-    ...(logoUrl ? { logo: logoUrl, image: logoUrl } : {}),
-    ...(geo
-      ? { geo: { "@type": "GeoCoordinates", latitude: geo.latitude, longitude: geo.longitude } }
+    ...(partner.geo
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: partner.geo.latitude,
+            longitude: partner.geo.longitude,
+          },
+        }
       : {}),
+    ...(partner.coverageZone ? { areaServed: partner.coverageZone } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 }
 
@@ -413,129 +419,20 @@ export function providerPricingOfferCatalogSchema(
   };
 }
 
-/** Envuelve varios nodos en un único `@graph`, que es lo que Google prefiere. */
+/**
+ * Envuelve varios nodos en un único `@graph`, que es lo que Google prefiere.
+ *
+ * Suma SIEMPRE el nodo `WebSite`: todo `webPageSchema` lo referencia con
+ * `isPartOf`, y un `@id` que no está en el grafo de la página queda colgando.
+ * Si la página ya lo pasó, no se repite.
+ */
 export function graph(...nodes: object[]) {
+  const hasWebsite = nodes.some(
+    (node) => "@id" in node && (node as { "@id"?: unknown })["@id"] === WEBSITE_ID,
+  );
+
   return {
     "@context": "https://schema.org",
-    "@graph": nodes,
-  };
-}
-
-const SCHEMA_DAY_OF_WEEK = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-] as const;
-
-/**
- * Negocio local de un perfil de proveedor (`/proveedor/<slug>`). SOLO se emite para
- * perfiles indexables: no se declara un negocio que la página no muestra
- * bien (FR-036). Cada dato sale del mismo objeto que lo pinta la página:
- * `geo` solo con coordenadas, `address` solo con local, `areaServed` para
- * `mobile`/`both`, `aggregateRating` y `review` solo con reseñas visibles, y
- * nunca `priceRange` ni `email`.
- */
-export function localBusinessSchema(profile: PartnerProfile) {
-  const url = `${siteConfig.url}${providerPath(profile.slug)}`;
-  const image = (value: ProfileImage) => ({
-    "@type": "ImageObject",
-    url: absoluteUrl(value.url, siteConfig.url),
-    width: value.width,
-    height: value.height,
-  });
-
-  const hasAddress = profile.locationMode !== "mobile" && profile.address !== null;
-  const hasCoordinates =
-    hasAddress &&
-    profile.address?.latitude !== null &&
-    profile.address?.longitude !== null;
-  const localities = (profile.serviceArea?.localities ?? []).map((l) => l.name);
-  const hasArea =
-    (profile.locationMode === "mobile" || profile.locationMode === "both") &&
-    localities.length > 0;
-
-  const opening = (profile.businessHours ?? []).flatMap((day) =>
-    day.ranges.map((range) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: SCHEMA_DAY_OF_WEEK[day.weekday - 1],
-      opens: range.opensAt,
-      closes: range.closesAt,
-    })),
-  );
-
-  const reviews = profile.reviews;
-  const showReviews = reviews !== null && reviews.count > 0;
-  const sameAs = profile.links.map((link) => safeExternalUrl(link.url)).filter(Boolean);
-  const images = [profile.cover, profile.logo].filter(
-    (value): value is ProfileImage => value !== null,
-  );
-
-  return {
-    "@type": businessTypeFor(profile.primaryCategory?.slug),
-    "@id": `${url}#business`,
-    name: profile.name,
-    url,
-    ...(profile.description ? { description: trimDescription(profile.description, 500) } : {}),
-    ...(profile.logo ? { logo: image(profile.logo) } : {}),
-    ...(images.length > 0 ? { image: images.map(image) } : {}),
-    ...(profile.contact.phoneE164 ? { telephone: profile.contact.phoneE164 } : {}),
-    ...(hasAddress && profile.address
-      ? {
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: profile.address.full,
-            ...(profile.locality ? { addressLocality: profile.locality } : {}),
-            ...(profile.province ? { addressRegion: profile.province } : {}),
-            addressCountry: "AR",
-          },
-        }
-      : {}),
-    ...(hasCoordinates && profile.address
-      ? {
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: profile.address.latitude,
-            longitude: profile.address.longitude,
-          },
-        }
-      : {}),
-    ...(hasArea
-      ? {
-          areaServed: localities.map((name) => ({
-            "@type": "AdministrativeArea",
-            name,
-          })),
-        }
-      : {}),
-    ...(opening.length > 0 ? { openingHoursSpecification: opening } : {}),
-    ...(showReviews && reviews
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: reviews.average.toFixed(1),
-            reviewCount: reviews.count,
-            bestRating: 5,
-            worstRating: 1,
-          },
-          review: reviews.items.slice(0, VISIBLE_REVIEWS).map((review) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: review.displayName },
-            datePublished: review.date,
-            reviewBody: review.text,
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: review.stars,
-              bestRating: 5,
-              worstRating: 1,
-            },
-          })),
-        }
-      : {}),
-    ...(sameAs.length > 0 ? { sameAs } : {}),
-    mainEntityOfPage: { "@id": `${url}#webpage` },
+    "@graph": hasWebsite ? nodes : [...nodes, websiteSchema()],
   };
 }

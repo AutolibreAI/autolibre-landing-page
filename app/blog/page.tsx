@@ -30,7 +30,10 @@ import {
 } from "@/lib/seo/schema";
 
 const { title: TITLE, heading: HEADING, eyebrow: EYEBROW } = blogContent.index;
+/** Bajada visible del listado. */
 const DESCRIPTION = blogContent.index.description;
+/** Meta description y la del JSON-LD (más larga que la bajada). */
+const META_DESCRIPTION = blogContent.index.metaDescription;
 const PATH = "/blog";
 /** Notas mostradas en la columna lateral junto a la destacada. */
 const LATEST_COUNT = 4;
@@ -47,10 +50,13 @@ type PageProps = {
  */
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
   const { q, page } = parseBlogFilters(await searchParams);
+  // `?page=2` en adelante: mismo listado, otras notas. Sin el sufijo, todas
+  // las páginas repetirían el title y la description de la primera.
+  const suffix = blogContent.pageSuffix(page);
 
   return createMetadata({
-    title: TITLE,
-    description: DESCRIPTION,
+    title: `${TITLE}${suffix}`,
+    description: `${META_DESCRIPTION}${suffix}`,
     path: blogHref({ page }),
     index: BLOG_PUBLIC && q === "",
   });
@@ -58,7 +64,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
 const schema = graph(
   organizationSchema(),
-  webPageSchema({ name: TITLE, description: DESCRIPTION, path: PATH, type: "CollectionPage" }),
+  webPageSchema({ name: TITLE, description: META_DESCRIPTION, path: PATH, type: "CollectionPage" }),
   breadcrumbSchema([
     { name: blogContent.breadcrumb.home, path: "/" },
     { name: blogContent.breadcrumb.blog, path: PATH },

@@ -145,6 +145,35 @@ export function parseProveedoresFilters(
   return { rubro, zona, q, pagina };
 }
 
+/**
+ * Cómo se indexa una variante de `/proveedores`, leída de la query CRUDA (sin
+ * validar contra el catálogo: `generateMetadata` no pide nada al backend).
+ *
+ * - `search`: hay `?q=`. `noindex, follow`, con canonical a sí misma (un
+ *   `noindex` con canonical a otra URL son dos señales que se contradicen).
+ * - `page`: solo `?pagina=N` (N > 1), sin otros filtros. Canonical propio
+ *   `/proveedores?pagina=N` y title/description con "— Página N".
+ * - `base`: la base, o un recorte por `?rubro=`/`?zona=`: canonical a
+ *   `/proveedores`. Las landings por rubro o zona son una decisión de
+ *   producto pendiente.
+ */
+export type DirectoryIndexing =
+  | { readonly kind: "search"; readonly path: string }
+  | { readonly kind: "page"; readonly path: string; readonly pagina: number }
+  | { readonly kind: "base"; readonly path: string };
+
+export function directoryIndexing(searchParams: SearchParams): DirectoryIndexing {
+  const { q, pagina } = parseProveedoresFilters(searchParams, new Set());
+  const rubro = firstValue(searchParams.rubro)?.trim() ?? "";
+  const zona = firstValue(searchParams.zona)?.trim() ?? "";
+
+  if (q) return { kind: "search", path: proveedoresHref({ rubro, zona, q, pagina }) };
+  if (pagina > 1 && !rubro && !zona) {
+    return { kind: "page", path: proveedoresHref({ pagina }), pagina };
+  }
+  return { kind: "base", path: PROVEEDORES_PATH };
+}
+
 /** Hay algún filtro puesto (la página no cuenta: no recorta el resultado). */
 export function hasActiveFilters({ rubro, zona, q }: ProveedoresFilters): boolean {
   return rubro !== "" || zona !== "" || q !== "";

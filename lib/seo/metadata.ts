@@ -11,6 +11,12 @@ type CreateMetadataInput = {
   path: string;
   /** `false` en páginas que no deben indexarse (ej. utilitarias). */
   index?: boolean;
+  /**
+   * Si los buscadores siguen los links de la página. Por defecto, igual que
+   * `index`. `index: false, follow: true` es `noindex, follow`: la página no
+   * se indexa pero sus links sí se rastrean (ej. búsquedas del directorio).
+   */
+  follow?: boolean;
   /** Override de la imagen OG; por defecto usa la del sitio. */
   image?: { url: string; width: number; height: number; alt: string };
   /**
@@ -30,6 +36,7 @@ export function createMetadata({
   description,
   path,
   index = true,
+  follow = index,
   image = siteConfig.ogImage,
   article,
 }: CreateMetadataInput): Metadata {
@@ -49,8 +56,8 @@ export function createMetadata({
     },
     robots: {
       index,
-      follow: index,
-      googleBot: { index, follow: index, "max-image-preview": "large" },
+      follow,
+      googleBot: { index, follow, "max-image-preview": "large" },
     },
     openGraph: {
       ...(article

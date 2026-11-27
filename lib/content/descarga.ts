@@ -12,7 +12,7 @@
 
 export const descargaContent = {
   meta: {
-    title: "Descargá la app",
+    title: "Descargá la app gratis para iPhone y Android",
     description:
       "Documentación, vencimientos, historial, diagnóstico con IA y talleres cerca tuyo, en una sola app. Gratis para iPhone y Android.",
   },
