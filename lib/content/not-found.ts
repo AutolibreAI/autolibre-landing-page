@@ -1,13 +1,13 @@
 import { BLOG_PUBLIC } from "@/lib/blog/visibility";
+import type { IconName, NavLink } from "@/lib/content/types";
 import { siteContent } from "@/lib/content/site";
 import { PROVEEDORES_PATH } from "@/lib/proveedores/query";
 
-/** Un destino de "Destinos sugeridos": un cartel de ruta con su bajada. */
-export type NotFoundDestination = {
+/** Un destino de "Destinos sugeridos": un cartel con forma de flecha en el poste. */
+export type NotFoundDestination = NavLink & {
   readonly id: string;
-  readonly label: string;
-  readonly href: string;
-  readonly description: string;
+  /** Ícono chico del cartel (decorativo; clave de `components/ui/icon.tsx`). */
+  readonly icon: IconName;
 };
 
 /**
@@ -15,20 +15,20 @@ export type NotFoundDestination = {
  * en el sitio.
  *
  * Tono de ruta: la patente dice "AB 404 NF", el titular es un cartel de calle
- * sin salida y el GPS recalcula hacia los destinos. El chiste va en el
- * envoltorio; lo que pasó y qué hacer se dice claro y en la primera lectura.
+ * sin salida y el GPS recalcula hacia los destinos, que son carteles con
+ * forma de flecha en un poste al costado del camino. El chiste va en el envoltorio; lo que pasó y qué hacer
+ * se dice claro y en la primera lectura. Todo entra en la primera pantalla:
+ * en un 404 nadie scrollea.
  *
  * Nada de esto se indexa (Next suma `noindex` a todo 404), así que no va al
- * sitemap ni a `llms.txt`. Las bajadas de los destinos repiten textos que ya
- * están en el sitio (directorio, descarga): nada nuevo que verificar contra
- * `PRODUCT.md`.
+ * sitemap ni a `llms.txt`.
  */
 export const notFoundContent = {
   meta: { title: "Página no encontrada" },
 
   /**
-   * Patente Mercosur del gráfico. El texto de la patente es dibujo
-   * (`aria-hidden` dentro del SVG); el SVG entero se anuncia con `plateLabel`.
+   * Patente Mercosur arriba del `<h1>`. El texto de la patente es dibujo; el
+   * SVG entero se anuncia con `plateLabel`.
    */
   plate: {
     country: "REPÚBLICA ARGENTINA",
@@ -40,45 +40,23 @@ export const notFoundContent = {
   body: "La página que buscás no existe o cambió de dirección. Puede que el link esté mal escrito o que sea viejo.",
   homeCta: { label: "Volver al inicio", href: "/" },
 
-  /** La voz del GPS: abre la lista de destinos. */
+  /** `<h2>` de la lista de destinos (solo para lectores de pantalla). */
+  destinationsTitle: "Destinos sugeridos",
+  /** La voz del GPS: abre el camino de destinos. */
   gps: {
     lead: "Recalculando ruta…",
     text: "En 200 metros, doblá hacia donde sí hay algo.",
   },
-  destinationsTitle: "Destinos sugeridos",
+  /**
+   * En el orden del poste, de arriba abajo; las flechas alternan izquierda y
+   * derecha. Etiquetas cortas a propósito: cada cartel mide 3/5 del ancho y en
+   * 390px "Proveedores de la red" no entra en una línea junto al ícono.
+   */
   destinations: [
-    {
-      id: "pedido",
-      ...siteContent.nav.quoteLink,
-      description: "Contanos qué le pasa a tu auto y te responden proveedores de tu zona.",
-    },
-    {
-      id: "proveedores",
-      label: "Proveedores de la red",
-      href: PROVEEDORES_PATH,
-      description: "Talleres, aseguradoras, estudios para multas y casas de repuestos.",
-    },
-    {
-      id: "descarga",
-      label: "Descargá la app",
-      href: "/descarga",
-      description: "Gratis, para iPhone y Android.",
-    },
-    ...(BLOG_PUBLIC
-      ? [
-          {
-            id: "blog",
-            label: "Blog",
-            href: "/blog",
-            description: "Guías que responden preguntas concretas sobre tu auto.",
-          },
-        ]
-      : []),
-    {
-      id: "soporte",
-      label: "Soporte",
-      href: "/support",
-      description: "¿Algo no anda? Escribinos y te respondemos lo antes posible.",
-    },
+    { id: "pedido", ...siteContent.nav.quoteLink, icon: "wrench" },
+    { id: "proveedores", label: "Proveedores", href: PROVEEDORES_PATH, icon: "pin" },
+    { id: "descarga", label: "Descargá la app", href: "/descarga", icon: "smartphone" },
+    ...(BLOG_PUBLIC ? [{ id: "blog", label: "Blog", href: "/blog", icon: "document" as const }] : []),
+    { id: "soporte", label: "Soporte", href: "/support", icon: "chat" },
   ] satisfies readonly NotFoundDestination[],
 } as const;

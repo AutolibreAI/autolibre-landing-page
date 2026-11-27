@@ -507,43 +507,46 @@
 }
 
 /* ── 404 (`app/not-found.tsx`, 2026-11-27) ──
-   Patente Mercosur argentina dibujada (SVG inline, decorativa) y la ruta
-   punteada que termina en un cartel de "calle sin salida".
-   - `signal-blue`: franja de la patente y fondo del cartel. Blanco encima:
-     9.4:1.
+   Patente Mercosur argentina dibujada (SVG inline, decorativa) arriba del
+   `<h1>` y un poste indicador con carteles en forma de flecha (los links),
+   plantado al costado de un camino con la ruta del GPS punteada.
+   - `signal-blue`: franja de la patente. Blanco encima: 9.4:1.
    - `flag-celeste` y `flag-sun`: la banderita de la franja. Solo gráfico,
      nunca texto.
-   El rojo del cartel reusa `danger`.
-   Animación: la ruta se dibuja UNA vez (máscara con `pathLength="1"`, de
-   `stroke-dashoffset: 1` a `0`) y después el cartel se planta. Arranca desde el
-   estado final visible para quien no la ve: solo corre con `motion-safe:`
-   y la regla global de `prefers-reduced-motion` la apaga igual. */
+   Animación (solo con `motion-safe:`): la ruta fuerte se revela de izquierda
+   a derecha sobre la suave, que se ve siempre, y los carteles se plantan
+   escalonados. NINGÚN estado inicial esconde nada: sin `opacity: 0` ni
+   recortes del contenido, así una captura o una pestaña en segundo plano
+   (animación congelada en el primer cuadro) igual muestran todo.
+   `sign-plant` va con `backwards` y no `both`: al terminar suelta el
+   `transform`, y el hover del cartel (que usa `translate`/`rotate`/`scale`)
+   no compite con el último cuadro. La regla global de
+   `prefers-reduced-motion` apaga todo igual. */
 @theme {
   --color-signal-blue: #1f3f9a;
   --color-flag-celeste: #74acdf;
   --color-flag-sun: #f6b40e;
 
-  --animate-route-draw: route-draw 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-  --animate-sign-drop: sign-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+  --animate-route-reveal: route-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  --animate-sign-plant: sign-plant 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 
-  @keyframes route-draw {
+  /* Solo la capa FUERTE de la ruta: debajo está la suave, siempre visible. */
+  @keyframes route-reveal {
     from {
-      stroke-dashoffset: 1;
+      clip-path: inset(0 100% 0 0);
     }
     to {
-      stroke-dashoffset: 0;
+      clip-path: inset(0);
     }
   }
 
-  /* Sin `opacity`: el cartel se ve SIEMPRE, aunque la animación no corra o
-     quede congelada en el primer cuadro (captura, pestaña en segundo plano).
-     Solo se planta: arranca ladeado y vuelve a derecho con un rebote. */
-  @keyframes sign-drop {
+  /* El cartel arranca apenas ladeado sobre el poste y vuelve a derecho con un rebote. */
+  @keyframes sign-plant {
     0% {
-      transform: rotate(-9deg);
+      transform: rotate(-3deg) scale(0.97);
     }
     60% {
-      transform: rotate(2deg);
+      transform: rotate(1deg);
     }
     100% {
       transform: none;
