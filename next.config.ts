@@ -72,6 +72,21 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       /**
+       * Contratación de planes de suscripción cerrada (decisión del dueño,
+       * 2026-11-27): ya no se venden planes y todas las suscripciones viejas
+       * están canceladas. Quien llegue con un link viejo (`?plan=plus`) ve los
+       * precios y packs vigentes. TEMPORAL (307) a propósito: la lógica del
+       * checkout, `/proveedores/contratar/resultado` y el backend quedan por si
+       * se reactiva; volver atrás es borrar esta regla. Corre antes que
+       * `proxy.ts`, así que no pide login. Solo la ruta exacta: no toca
+       * `/resultado`.
+       */
+      {
+        source: "/proveedores/contratar",
+        destination: "/proveedores/planes",
+        permanent: false,
+      },
+      /**
        * Barra final: `/descarga/` → `/descarga` (308). Next lo hacía solo,
        * pero `skipTrailingSlashRedirect` (abajo, para PostHog) lo apaga y
        * cada página respondía 200 en dos URLs. Excluye `/ingest` y todo lo
