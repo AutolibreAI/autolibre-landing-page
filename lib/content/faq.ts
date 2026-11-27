@@ -1,8 +1,83 @@
 import type { FaqCategory, FaqItem } from "@/lib/content/types";
+import { productFacts } from "@/lib/content/product-facts";
 import { siteConfig } from "@/lib/seo/config";
 
 /** Página con todas las preguntas frecuentes. */
 export const FAQ_PATH = "/preguntas-frecuentes";
+
+/**
+ * Pregunta del pedido. `link` convierte un tramo de la respuesta en link
+ * interno (`FaqAccordion`); el texto completo sigue en `answer`, que es lo
+ * que va al `FAQPage`.
+ */
+export type PedidoFaqItem = FaqItem & {
+  readonly link?: { readonly text: string; readonly href: string };
+};
+
+/**
+ * Preguntas del pedido de propuestas: la ÚNICA fuente para el Home
+ * (`homeContent.faq.items`), `/pedido` y el grupo "Tu pedido" de
+ * `/preguntas-frecuentes`. Cada pregunta y cada respuesta nombran el sujeto
+ * y se entienden solas (un LLM las cita sueltas). Los hechos salen de
+ * `productFacts`.
+ */
+export const pedidoFaqItems = [
+  {
+    id: "home-faq-costo",
+    question: "¿Cuánto cuesta pedir propuestas en AutoLibre?",
+    answer:
+      "Pedir propuestas en AutoLibre es gratis. Solo le pagás al taller o proveedor que elijas, si decidís hacer el trabajo.",
+  },
+  {
+    id: "pedido-faq-gratis",
+    question: "¿Por qué AutoLibre es gratis?",
+    answer: productFacts.whyFree,
+  },
+  {
+    id: "home-faq-llamadas",
+    question: "¿Me van a llamar los proveedores si hago un pedido en AutoLibre?",
+    answer:
+      "No. Hasta que elijas un proveedor, hablás solo con AutoLibre por WhatsApp: a los proveedores les pasamos los datos de tu vehículo y lo que necesita, no tu contacto. Cuando elegís uno, le escribís vos.",
+  },
+  {
+    id: "home-faq-app",
+    question: "¿Tengo que bajar la app para pedir propuestas en AutoLibre?",
+    answer: `No. Podés hacer tu pedido ${productFacts.channels}. La app es gratis y además guarda los papeles, avisa los vencimientos y registra el historial de tu vehículo.`,
+    link: { text: "La app es gratis", href: "/descarga" },
+  },
+  {
+    id: "home-faq-datos",
+    question: "¿Qué datos necesita AutoLibre para un pedido?",
+    answer:
+      "Para un pedido, AutoLibre necesita saber qué le pasa a tu vehículo, tu zona y tu WhatsApp. La patente es opcional: con ella ya sabemos marca, modelo y año, y te respondemos más rápido.",
+  },
+  {
+    id: "home-faq-zona",
+    question: "¿Dónde funciona AutoLibre?",
+    answer: productFacts.coverage.answer,
+  },
+  {
+    id: "pedido-faq-respuesta",
+    question: "¿Cuándo me responde AutoLibre?",
+    answer: productFacts.response.answer,
+  },
+  {
+    id: "pedido-faq-vehiculos",
+    question: "¿AutoLibre atiende motos, camionetas y utilitarios?",
+    answer: productFacts.vehicles.answer,
+  },
+] as const satisfies readonly PedidoFaqItem[];
+
+type PedidoFaqId = (typeof pedidoFaqItems)[number]["id"];
+
+/** Preguntas del pedido por `id`, en el orden pedido. */
+export function pickPedidoFaqItems(ids: readonly PedidoFaqId[]): readonly PedidoFaqItem[] {
+  return ids.map((id) => {
+    const item = pedidoFaqItems.find((candidate) => candidate.id === id);
+    if (!item) throw new Error(`[faq] no existe la pregunta del pedido "${id}"`);
+    return item;
+  });
+}
 
 /**
  * FAQ de la app agrupada por categoría. Es la fuente de las preguntas que se
@@ -11,10 +86,10 @@ export const FAQ_PATH = "/preguntas-frecuentes";
  * (`homeContent.faq.appGroups`). Una sola fuente = imposible que el
  * structured data se desincronice de lo que ve el usuario.
  *
- * Combina las preguntas del diseño nuevo con las de la landing anterior
- * (que traían el contenido largo de OBD-II, escáneres y compatibilidad).
- * El adaptador tiene su propia categoría para que "Diagnóstico" no quede
- * con 13 preguntas.
+ * Los hechos de producto (definición, cobertura, seguros, recomendaciones,
+ * funciones de la app) salen de `productFacts`: no se escriben dos veces.
+ * El adaptador OBD2 tiene su propia categoría para que "Diagnóstico" no
+ * quede con 13 preguntas.
  */
 export const faqCategories: readonly FaqCategory[] = [
   {
@@ -24,44 +99,42 @@ export const faqCategories: readonly FaqCategory[] = [
       {
         id: "faq-que-es",
         question: "¿Qué es AutoLibre?",
-        answer:
-          "AutoLibre es el asistente inteligente que entiende lo que le pasa a tu auto. Podés describir cualquier síntoma —un ruido raro, una luz en el tablero, algo que no se siente bien— y la IA te explica qué puede estar pasando y si necesitás ir a un taller. Si además conectás un escáner OBD-II, accede directamente a los datos del vehículo para un diagnóstico aún más preciso. También te ayuda a gestionar todos tus trámites obligatorios —VTV, seguro, patente y servicios— para que nunca más tengas que adivinar cuándo actuar.",
+        answer: productFacts.definition,
       },
       {
         id: "faq-como-empiezo",
-        question: "¿Cómo empiezo?",
+        question: "¿Cómo empiezo a usar la app de AutoLibre?",
         answer:
-          "Descargá la app desde la App Store o Google Play y creá tu cuenta. Al entrar, ponés la patente y tu auto queda cargado con todos sus datos.",
+          "Descargá la app de AutoLibre desde la App Store o Google Play y creá tu cuenta. Al entrar, cargás la patente y tu vehículo queda cargado con sus datos.",
       },
       {
         id: "faq-cuando-usar",
-        question: "¿Dónde descargo la app?",
+        question: "¿Dónde descargo la app de AutoLibre?",
         answer:
-          "Ya está disponible y es gratis. La bajás desde la App Store si tenés iPhone, o desde Google Play si tenés Android.",
+          "La app de AutoLibre ya está disponible y es gratis. La bajás desde la App Store si tenés iPhone, o desde Google Play si tenés Android.",
       },
       {
         id: "faq-costo",
-        question: "¿Tiene costo usar la app?",
+        question: "¿Tiene costo usar la app de AutoLibre?",
         answer:
-          "No, usar AutoLibre para guardar documentación, vencimientos e historial es gratis. El adaptador de diagnóstico es opcional y tiene un costo aparte.",
+          "No. Usar la app de AutoLibre para guardar los papeles, recibir los avisos de vencimientos y llevar el historial es gratis. El adaptador OBD2 para el diagnóstico es opcional y se compra aparte.",
       },
       {
         id: "faq-varios-autos",
-        question: "¿Puedo cargar más de un auto?",
+        question: "¿Puedo cargar más de un vehículo en AutoLibre?",
         answer:
-          "Sí, podés sumar todos los autos que quieras a la misma cuenta, sean tuyos o de tu familia.",
+          "Sí. En la misma cuenta de AutoLibre podés sumar todos los vehículos que quieras, sean tuyos o de tu familia.",
       },
       {
         id: "faq-tipo-usuario",
-        question: "¿Para qué tipo de usuario está pensado?",
+        question: "¿Para qué tipo de usuario está pensado AutoLibre?",
         answer:
-          "Para dos perfiles principales: el dueño de un auto que alguna vez no supo qué le pasaba, cuanto salía o donde llevarlo, y quién gestiona una pequeña flota familiar o empresarial y necesita mantener el control de vencimientos y estado de varios vehículos.",
+          "Para dos perfiles principales: el dueño de un vehículo que alguna vez no supo qué le pasaba, cuánto salía arreglarlo o dónde llevarlo, y quien gestiona una pequeña flota familiar o de una empresa y necesita controlar los vencimientos y el estado de varios vehículos.",
       },
       {
         id: "faq-soporte",
-        question: "¿Tienen soporte si tengo un problema?",
-        answer:
-          "Sí. Podés contactar a contact@autolibre.ai para cualquier consulta.",
+        question: "¿AutoLibre tiene soporte si tengo un problema?",
+        answer: `Sí. Escribinos por WhatsApp al ${siteConfig.contact.phone}, a ${siteConfig.contact.email} o desde el formulario de autolibre.ai/support.`,
       },
     ],
   },
@@ -71,39 +144,39 @@ export const faqCategories: readonly FaqCategory[] = [
     items: [
       {
         id: "faq-diagnostica-sola",
-        question: "¿La app diagnostica fallas por mi cuenta?",
+        question: "¿La app de AutoLibre diagnostica fallas por su cuenta?",
         answer:
-          "No. La IA te orienta sobre qué puede estar pasando según lo que le contás, pero el diagnóstico final siempre lo confirma un mecánico.",
+          "No. La IA de AutoLibre te orienta sobre qué puede estar pasando según lo que le contás, pero el diagnóstico final siempre lo confirma un mecánico.",
       },
       {
         id: "faq-adaptador-obligatorio",
-        question: "¿Necesito el adaptador para usar el diagnóstico?",
+        question: "¿Necesito el adaptador OBD2 para usar el diagnóstico?",
         answer:
-          "No es obligatorio. Podés contarle los síntomas igual. El adaptador suma la lectura del motor para un panorama más completo.",
+          "No es obligatorio. Podés contarle los síntomas a la IA igual. El adaptador OBD2 suma la lectura del motor para un panorama más completo.",
       },
       {
         id: "faq-diferencia",
-        question: "¿Por qué es diferente a otras apps de diagnóstico?",
+        question: "¿En qué se diferencia AutoLibre de otras apps de diagnóstico?",
         answer:
-          "AutoLibre va varios pasos más: diagnóstico por síntomas (sin necesitar ningún dispositivo), diagnóstico por OBD-II con explicación en lenguaje claro, y gestión de trámites centralizada con recordatorios automáticos.",
+          "AutoLibre junta en una sola app el diagnóstico por síntomas, sin ningún dispositivo; la lectura de códigos de falla con un adaptador OBD2, explicada en lenguaje claro; y los papeles y vencimientos del vehículo, con avisos automáticos. Además, desde la app pedís propuestas a proveedores de tu zona.",
       },
       {
         id: "faq-tipo-fallas",
-        question: "¿Qué tipo de fallas puede detectar?",
+        question: "¿Qué tipo de fallas puede detectar la app de AutoLibre?",
         answer:
-          "Detecta fallas basadas en códigos de error OBD-II (DTC), desde problemas de emisiones y sensores hasta fallos del motor. Cada código se traduce a lenguaje claro con una indicación de urgencia.",
+          "Con un adaptador OBD2, la app lee los códigos de falla del motor (DTC), desde problemas de emisiones y sensores hasta fallas del motor. Cada código se traduce a lenguaje claro con una indicación de urgencia.",
       },
       {
         id: "faq-reparaciones-costosas",
-        question: "¿La IA puede ayudarme a evitar reparaciones costosas?",
+        question: "¿AutoLibre me ayuda a evitar reparaciones costosas?",
         answer:
-          "Sí. AutoLibre está orientado al mantenimiento preventivo: la IA analiza los datos del vehículo y alerta ante señales tempranas de falla. Detectar un problema a tiempo suele costar diez veces menos que repararlo tarde.",
+          "Puede ayudarte. AutoLibre está pensado para el mantenimiento preventivo: te avisa cuándo toca el service y los vencimientos, y la IA te orienta sobre síntomas y códigos de falla para que consultes a un mecánico antes de que el problema crezca.",
       },
       {
         id: "faq-sin-senal",
-        question: "¿La app funciona sin señal en la ruta?",
+        question: "¿La app de AutoLibre funciona sin señal en la ruta?",
         answer:
-          "Sí. La conexión entre el escáner y el celular es por Bluetooth y no requiere internet. Los datos se ven en tiempo real aunque no haya señal. Las funciones de IA y los reportes se sincronizan automáticamente al recuperar conexión.",
+          "Sí. La conexión entre el adaptador OBD2 y el celular es por Bluetooth y no necesita internet: los datos se ven en tiempo real aunque no haya señal. Las funciones de IA y los reportes se sincronizan solos cuando vuelve la conexión.",
       },
     ],
   },
@@ -113,44 +186,42 @@ export const faqCategories: readonly FaqCategory[] = [
     items: [
       {
         id: "faq-que-es-obd",
-        question: "¿Qué es el puerto OBD-II?",
+        question: "¿Qué es el puerto OBD2?",
         answer:
-          "Es una conexión estándar que todos los autos fabricados desde 1996 tienen por ley. Fue creada principalmente por razones ambientales, para estandarizar el diagnóstico de fallas y garantizar que los vehículos cumplieran con las normativas de emisiones contaminantes a largo plazo. AutoLibre te da esa información en lenguaje claro, para que por primera vez seas vos quien toma las decisiones sobre tu vehículo.",
+          "El puerto OBD2 es el conector de diagnóstico estándar que trae la mayoría de los autos, generalmente debajo del volante. Se creó para estandarizar el diagnóstico de fallas y el control de las emisiones contaminantes. AutoLibre te da esa información en lenguaje claro, para que seas vos quien toma las decisiones sobre tu vehículo.",
       },
       {
         id: "faq-que-adaptador",
-        question: "¿Qué adaptador necesito y dónde lo consigo?",
-        answer:
-          "Un adaptador OBD2 con bluetooth, desde $10.000. Cuando entres, te llevamos directo a dónde comprarlo.",
+        question: "¿Qué adaptador OBD2 necesito y dónde lo consigo?",
+        answer: `Necesitás un adaptador OBD2 Bluetooth. ${productFacts.obd2.price} Escribinos por WhatsApp y te decimos dónde comprarlo.`,
       },
       {
         id: "faq-que-escaner",
-        question: "¿Qué escáner recomiendan usar?",
+        question: "¿Qué adaptador OBD2 recomienda AutoLibre?",
         answer:
-          'La recomendación principal es el Vgate iCar Pro: bajo consumo de batería, compatibilidad garantizada y estabilidad de conexión probada. También son compatibles el Konnwei KW906 y el ELM327 v1.5. Atención con el ELM327: existen versiones que no son compatibles con iPhone. Aseguráte de que diga "BLE" o "Bluetooth 4.0" en la descripción antes de comprarlo.',
+          'La recomendación principal es el Vgate iCar Pro: bajo consumo de batería y una conexión estable, probada con la app. También son compatibles el Konnwei KW906 y el ELM327 v1.5. Atención con el ELM327: hay versiones que no funcionan con iPhone. Antes de comprarlo, asegurate de que diga "BLE" o "Bluetooth 4.0" en la descripción.',
       },
       {
         id: "faq-autos-compatibles",
-        question: "¿Qué autos son compatibles con el adaptador?",
-        answer: `La mayoría de los autos con conector de diagnóstico bajo el volante. Escribinos a ${siteConfig.contact.email} o por WhatsApp con marca, modelo y año y te confirmamos si el tuyo funciona.`,
+        question: "¿Qué autos son compatibles con el adaptador OBD2?",
+        answer: `La mayoría de los autos con conector de diagnóstico debajo del volante. Escribinos a ${siteConfig.contact.email} o por WhatsApp con marca, modelo y año y te confirmamos si el tuyo funciona.`,
       },
       {
         id: "faq-cualquier-auto",
-        question: "¿Funciona con cualquier auto?",
-        answer:
-          "La app funciona con cualquier auto. El diagnóstico por OBD-II requiere un escáner y un auto de 1996 o más nuevo — que es la gran mayoría. ¿Tenés dudas sobre tu modelo? Preguntale al chat.",
+        question: "¿AutoLibre funciona con cualquier vehículo?",
+        answer: `Sí. La app de AutoLibre funciona con ${productFacts.vehicles.list}. Lo único que depende del modelo es el diagnóstico con adaptador OBD2: necesita un auto con conector de diagnóstico, que tiene la gran mayoría. Si tenés dudas sobre el tuyo, escribinos por WhatsApp con marca, modelo y año.`,
       },
       {
         id: "faq-como-conecta",
-        question: "¿Cómo se conecta la app con mi auto?",
+        question: "¿Cómo se conecta la app de AutoLibre con mi auto?",
         answer:
-          "Se utiliza un pequeño dispositivo llamado escáner OBD-II que se enchufa en el puerto de diagnóstico del vehículo (generalmente debajo del volante). La app se comunica con él de forma inalámbrica por Bluetooth.",
+          "Con un adaptador OBD2: un dispositivo chico que enchufás en el puerto de diagnóstico del auto, generalmente debajo del volante. La app de AutoLibre se comunica con él por Bluetooth, sin cables.",
       },
       {
         id: "faq-ios-android",
-        question: "¿Es compatible con iPhone y Android?",
+        question: "¿El adaptador OBD2 funciona con iPhone y Android?",
         answer:
-          "Sí. Gracias al uso de Bluetooth Low Energy (BLE), se garantiza conexión estable en iOS y Android. Si se usa ELM327, verificar que la versión sea BLE-compatible antes de usarlo con iPhone.",
+          "Sí, si usa Bluetooth Low Energy (BLE): con esos adaptadores la conexión es estable en iPhone y en Android. Si usás un ELM327, fijate que la versión sea BLE antes de usarlo con iPhone.",
       },
     ],
   },
@@ -160,21 +231,34 @@ export const faqCategories: readonly FaqCategory[] = [
     items: [
       {
         id: "faq-pedir-servicio",
-        question: "¿Cómo pido un servicio?",
-        answer:
-          "Contás qué necesitás desde la app y talleres cerca tuyo te responden, ya con los datos de tu auto cargados.",
+        question: "¿Cómo pido un servicio para mi vehículo en AutoLibre?",
+        answer: `Podés pedirlo ${productFacts.channels}: contás qué necesita tu vehículo y te mandamos propuestas de proveedores de tu zona, que reciben el pedido con los datos del vehículo ya cargados.`,
       },
       {
         id: "faq-zonas",
         question: "¿En qué zonas hay talleres disponibles?",
-        answer:
-          "Hoy operamos en AMBA y estamos ampliando a otras zonas del país.",
+        answer: productFacts.coverage.answer,
       },
       {
         id: "faq-elegir-taller",
         question: "¿Puedo elegir con qué taller trabajar?",
         answer:
-          "Sí, vos elegís entre las respuestas que recibís. Nada se confirma sin que lo decidas.",
+          "Sí. Vos elegís entre las propuestas que te mandamos: nada se confirma sin que lo decidas.",
+      },
+      {
+        id: "faq-recomendaciones",
+        question: "¿Cómo elige AutoLibre qué proveedores recomendar?",
+        answer: productFacts.recommendations.answer,
+      },
+      {
+        id: "faq-conocen-proveedores",
+        question: "¿Cómo conoce AutoLibre a los proveedores de su red?",
+        answer: productFacts.vetting.answer,
+      },
+      {
+        id: "faq-seguros",
+        question: "¿AutoLibre vende seguros?",
+        answer: productFacts.insurance.answer,
       },
     ],
   },
@@ -184,33 +268,27 @@ export const faqCategories: readonly FaqCategory[] = [
     items: [
       {
         id: "faq-documentos",
-        question: "¿Qué documentos puedo guardar?",
+        question: "¿Qué documentos puedo guardar en AutoLibre?",
         answer:
-          "Cédula, título, póliza de seguro, licencia de conducir y cualquier comprobante de service o reparación.",
+          "Cédula, título, póliza del seguro, licencia de conducir y cualquier comprobante de service o reparación.",
       },
       {
         id: "faq-servicios-previos",
-        question: "¿Qué pasa con los servicios que hice antes de usar la app?",
+        question: "¿Qué pasa con los services que hice antes de usar AutoLibre?",
         answer:
-          "Los podés cargar vos mismo con fecha, taller y comprobante, para tener el historial completo.",
+          "Los podés cargar vos con fecha, taller y comprobante, para tener el historial de mantenimiento completo.",
       },
       {
         id: "faq-tramites",
-        question: "¿Qué trámites puedo gestionar desde la app?",
+        question: "¿Qué trámites puedo gestionar desde la app de AutoLibre?",
         answer:
-          "Podés configurar recordatorios automáticos para el vencimiento de la VTV/RTO, la renovación del seguro, el pago de patentes y los servicios de mantenimiento programado. Todo en un solo lugar.",
+          "La app de AutoLibre te avisa antes de que venzan la VTV, el seguro, el impuesto de patente y el service, y si cargás tu licencia de conducir, te avisa antes de que venza. También incluye la consulta de deuda del impuesto de patente y los turnos para la VTV.",
       },
       {
         id: "faq-vender-auto",
-        question: "¿El historial sirve para vender el auto?",
+        question: "¿El historial de AutoLibre sirve para vender el auto?",
         answer:
-          "Sí, un historial ordenado con comprobantes es un respaldo fuerte a la hora de vender.",
-      },
-      {
-        id: "faq-comprar-vender-usado",
-        question: "¿Puedo usar AutoLibre para comprar o vender un auto usado?",
-        answer:
-          "Sí, y es una de las funciones más esperadas —próxima a lanzarse. Si estás comprando, AutoLibre detecta fallas ocultas e identifica si se borraron errores recientemente. Si estás vendiendo, podés generar un certificado de inspección para mostrarle al comprador.",
+          "Sí. Un historial de mantenimiento ordenado y con comprobantes es un buen respaldo a la hora de vender.",
       },
     ],
   },
@@ -236,7 +314,7 @@ export function pickFaqItems(ids: readonly string[]): readonly FaqItem[] {
 
 /**
  * Copy compartido de la FAQ (Home y `/preguntas-frecuentes`) y de su página.
- * Las preguntas del pedido viven en `homeContent.faq.items`.
+ * Las preguntas del pedido viven en `pedidoFaqItems`.
  */
 export const faqContent = {
   /** Primer grupo, en el Home y en la página: las preguntas del pedido. */
@@ -252,7 +330,8 @@ export const faqContent = {
     title: "¿Seguís con dudas?",
     body: "Escribinos por WhatsApp y te ayudamos. Si ya sabés qué necesitás, pedí propuestas a proveedores de tu zona.",
     whatsapp: "Escribinos por WhatsApp",
-    pedido: "Contanos qué le pasa a tu auto",
+    /** Link a `/pedido`: la etiqueta única del sitio (`siteContent.nav.quoteLink`). */
+    pedido: "Hacé tu pedido",
   },
 
   page: {
@@ -264,7 +343,7 @@ export const faqContent = {
       homeBreadcrumb: "Inicio",
     },
     title: "Preguntas frecuentes",
-    lead: "Todo lo que nos preguntan sobre el pedido de propuestas, la app, el diagnóstico, el adaptador OBD2, los talleres y la documentación del auto.",
+    lead: "Todo lo que nos preguntan sobre el pedido de propuestas, la app, el diagnóstico, el adaptador OBD2, los proveedores, los seguros y la documentación del vehículo.",
     /** Rótulo del índice de categorías (`<nav>`). */
     indexLabel: "Categorías",
   },

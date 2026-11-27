@@ -43,7 +43,7 @@ const tones: Record<SectionTone, string> = {
   canvas: "bg-canvas text-fg",
   /** Banda verde suave (`brand-50`): cabecera del perfil de proveedor. */
   mint: "bg-brand-50 text-fg",
-  /** Banda oscura (`action`): "Sumate a AutoLibre" del perfil. */
+  /** Banda oscura (`action`): "Sumá tu negocio" del perfil. */
   action: "bg-action text-white",
 };
 

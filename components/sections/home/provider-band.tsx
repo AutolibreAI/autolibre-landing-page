@@ -6,7 +6,7 @@ import { homeContent } from "@/lib/content/home";
 /**
  * Banda oscura "¿Tenés un taller o prestás un servicio?" al pie del perfil de
  * un proveedor (rediseño 2026-11): fondo `action`, texto `on-dark` (11:1) y
- * "Sumate a AutoLibre" en `accent`. El alta carga Clerk: sin prefetch.
+ * "Sumá tu negocio" en `accent`. El alta carga Clerk: sin prefetch.
  */
 export function ProviderBandSection({ placement }: { readonly placement: string }) {
   const { title, subtitle, register: cta } = homeContent.providerBand;

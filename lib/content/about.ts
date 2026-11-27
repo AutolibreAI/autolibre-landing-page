@@ -16,6 +16,8 @@
  * la ficha muestra las iniciales en un marco del mismo tamaño.
  */
 
+import { productFacts } from "@/lib/content/product-facts";
+
 /** Retrato de una persona del equipo. `width`/`height` son los del archivo real. */
 export type AboutPhoto = {
   readonly src: string;
@@ -185,7 +187,7 @@ export const aboutContent = {
     /** Sin la marca: el template del layout la agrega. */
     title: "Sobre nosotros",
     description:
-      "AutoLibre nació en Buenos Aires en febrero de 2026. Conocé la misión, la historia y a los cinco cofundadores de la app de gestión de autos y motos.",
+      "AutoLibre nació en Buenos Aires en febrero de 2026. Conocé la misión, la historia y a los cinco cofundadores del servicio y la app para tu vehículo.",
   },
 
   breadcrumb: {
@@ -205,8 +207,8 @@ export const aboutContent = {
     },
     /** El `h1` de la página. */
     title: "Todo para tu auto en un solo lugar",
-    /** Definición canónica de 25 palabras: va textual, no se reescribe. */
-    lead: "AutoLibre es una app argentina de gestión de autos y motos: papeles, vencimientos, diagnóstico con IA, historial clínico y un marketplace de servicios automotores.",
+    /** Definición canónica (`productFacts.definition`): va textual, no se reescribe. */
+    lead: productFacts.definition,
     /**
      * Ficha de datos bajo la bajada (`<dl>`). Fecha, cofundadores y cifras
      * se derivan de sus fuentes: no se escriben dos veces.
@@ -248,8 +250,8 @@ export const aboutContent = {
      */
     paragraphs: [
       "AutoLibre nació en febrero de 2026 como una idea entre dos amigos de Buenos Aires, Nicolás y Ramiro, que querían llevar el mantenimiento de sus autos en un lugar cómodo. Probaron las apps que había y ninguna los convenció.",
-      "La primera pregunta difícil la hizo Ramiro: lo complicado no es guardar datos, es lograr que la gente los cargue. Con eso en mente empezamos a probar. Primero usamos visión artificial para detectar daños de chapa y pintura. Después conectamos un escáner OBD2 barato con inteligencia artificial: en su primera prueba, en el auto de Nicolás, marcó lo mismo que su mecánico ya le había dicho.",
-      "Con research y muchas charlas vimos que el diagnóstico con escáner le interesaba a pocos. El dolor real estaba en comparar talleres, recibir propuestas y no perder tiempo ni plata con los papeles y los vencimientos. Así llegamos a la app que hoy está en App Store, Google Play y web. El escáner quedó como opcional, y el centro pasó a ser la gestión completa del vehículo y el marketplace de servicios.",
+      "La primera pregunta difícil la hizo Ramiro: lo complicado no es guardar datos, es lograr que la gente los cargue. Con eso en mente empezamos a probar. Primero usamos visión artificial para detectar daños de chapa y pintura. Después conectamos un adaptador OBD2 barato con inteligencia artificial: en su primera prueba, en el auto de Nicolás, marcó lo mismo que su mecánico ya le había dicho.",
+      "Con research y muchas charlas vimos que el diagnóstico con adaptador OBD2 le interesaba a pocos. El dolor real estaba en comparar talleres, recibir propuestas y no perder tiempo ni plata con los papeles y los vencimientos. Así llegamos a la app que hoy está en App Store, Google Play y web. El adaptador quedó como opcional, y el centro pasó a ser la gestión completa del vehículo y el marketplace de servicios.",
     ],
     /**
      * Lo que dejó esa primera prueba, destacado junto al `h2`. Es nuestra
@@ -310,7 +312,7 @@ export const aboutContent = {
         dateLabel: "27 feb 2026",
         title: "El primer diagnóstico real",
         description:
-          "Un escáner OBD2 y una IA leen el auto de Nicolás y coinciden con su mecánico.",
+          "Un adaptador OBD2 y una IA leen el auto de Nicolás y coinciden con su mecánico.",
         status: "done",
       },
       {
@@ -336,7 +338,7 @@ export const aboutContent = {
         dateLabel: "Jun 2026",
         title: "El giro",
         description:
-          "El escáner pasa a ser opcional; el foco, a papeles, mantenimiento y marketplace.",
+          "El adaptador OBD2 pasa a ser opcional; el foco, a papeles, mantenimiento y marketplace.",
         status: "done",
       },
       {

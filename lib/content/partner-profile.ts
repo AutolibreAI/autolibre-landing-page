@@ -176,7 +176,8 @@ export const partnerProfileContent = {
     title: "Este negocio ya no está en la red",
     body: "Puede que el link sea viejo o que el negocio haya dejado AutoLibre. En la red hay otros que pueden ayudarte.",
     primaryCta: { label: "Ver todos los proveedores", href: PROVEEDORES_PATH },
-    secondaryCta: { label: "Pedir propuestas", href: "/pedido" },
+    /** Link a `/pedido`: la etiqueta única del sitio (`siteContent.nav.quoteLink`). */
+    secondaryCta: { label: "Hacé tu pedido", href: "/pedido" },
     meta: { title: "Negocio no encontrado" },
   },
 

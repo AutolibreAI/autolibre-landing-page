@@ -1,3 +1,5 @@
+import { pickPedidoFaqItems } from "@/lib/content/faq";
+import { productFacts } from "@/lib/content/product-facts";
 import type { IconName } from "@/lib/content/types";
 
 /**
@@ -16,14 +18,6 @@ type IconRow = {
  * módulo de pedido y la barra fija ("Pedir propuestas", DECISIONES 24-11).
  */
 const PEDIDO_WHATSAPP_TEXT = "¡Hola! Quiero pedir propuestas para mi auto.";
-
-/** Pregunta frecuente de `/pedido`. `link` convierte un tramo de la respuesta en link. */
-type PedidoFaqItem = {
-  readonly question: string;
-  /** Texto plano completo: es lo que ve la persona y lo que va al `FAQPage`. */
-  readonly answer: string;
-  readonly link?: { readonly text: string; readonly href: string };
-};
 
 // Errores del WhatsApp: viven en `whatsapp-errors.ts` (ver ahí por qué).
 export { whatsappErrorMessage } from "./whatsapp-errors";
@@ -90,8 +84,7 @@ export const presupuestoContent = {
 
     success: {
       title: "¡Listo! Tu pedido ya está en camino.",
-      description:
-        "Te escribimos por WhatsApp en el día con las primeras respuestas.",
+      description: productFacts.response.short,
       closeLabel: "Cerrar",
       whatsappFallback: "¿Preferís avisarnos por WhatsApp directamente?",
       whatsappLinkLabel: "Escribinos por WhatsApp",
@@ -117,8 +110,7 @@ export const presupuestoContent = {
   /** Éxito del layout `page` de `QuoteFlow` (ver `page` arriba). */
   successPage: {
     title: "¡Listo! Tu pedido ya está en camino.",
-    description:
-      "Te escribimos por WhatsApp en el día con las primeras respuestas.",
+    description: productFacts.response.short,
     timelineTitle: "Qué pasa ahora",
     timeline: [
       {
@@ -155,14 +147,14 @@ export const presupuestoContent = {
    * Vocabulario: "Pedir propuestas" en botones y migas. "Presupuesto" queda
    * solo en el H1 y el title, por SEO (DECISIONES 24-11). "Proveedores", no
    * "talleres" (la red incluye servicios que no son talleres). Nada de
-   * métricas ni testimonios: solo lo que hoy es verdad (gratis, AMBA,
-   * respuesta en el día).
+   * métricas ni testimonios: solo lo que hoy es verdad (gratis, todo el
+   * país, respuesta de AutoLibre en el día; ver `productFacts`).
    */
   pedidoPage: {
     meta: {
       title: "Presupuestos gratis para tu auto, por WhatsApp",
       description:
-        "Contanos qué le pasa a tu auto y recibí presupuestos de proveedores de tu zona en AMBA por WhatsApp. Te respondemos en el día, gratis y sin compromiso.",
+        "Contanos qué le pasa a tu vehículo y recibí por WhatsApp presupuestos de proveedores de tu zona, en todo el país. Te respondemos en el día, gratis.",
       breadcrumb: "Pedir propuestas",
       homeBreadcrumb: "Inicio",
       breadcrumbLabel: "Migas de pan",
@@ -175,7 +167,7 @@ export const presupuestoContent = {
     },
 
     hero: {
-      badge: "Gratis · Proveedores en AMBA",
+      badge: `Gratis · ${productFacts.coverage.label}`,
       title: "Presupuestos para tu auto, de proveedores en tu zona.",
       subtitle:
         "Contanos qué le pasa a tu auto y te respondemos en el día. Gratis y sin compromiso.",
@@ -321,29 +313,17 @@ export const presupuestoContent = {
 
     faq: {
       title: "Preguntas frecuentes",
-      items: [
-        {
-          question: "¿Cuánto cuesta?",
-          answer:
-            "Nada. Solo le pagás al proveedor si decidís hacer el trabajo.",
-        },
-        {
-          question: "¿Me van a llamar los proveedores?",
-          answer:
-            "No. Hablás con nosotros hasta que elijas un proveedor. Vos le escribís a ellos.",
-        },
-        {
-          question: "¿Qué datos necesitan?",
-          answer:
-            "Qué le pasa al auto, tu zona y tu WhatsApp. La patente es opcional, pero con ella ya sabemos marca, modelo y año, y te respondemos más rápido.",
-        },
-        {
-          question: "¿Tengo que bajar una app?",
-          answer:
-            "No. Todo pasa por acá o por WhatsApp. Pero si querés centralizar todo, es gratis.",
-          link: { text: "es gratis", href: "/descarga" },
-        },
-      ] as const satisfies readonly PedidoFaqItem[],
+      /** De `pedidoFaqItems` (`faq.ts`): la misma fuente que el Home y `/preguntas-frecuentes`. */
+      items: pickPedidoFaqItems([
+        "home-faq-costo",
+        "home-faq-llamadas",
+        "home-faq-datos",
+        "home-faq-app",
+        "pedido-faq-respuesta",
+        "home-faq-zona",
+        "pedido-faq-vehiculos",
+        "pedido-faq-gratis",
+      ]),
     },
 
     /**

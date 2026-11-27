@@ -403,7 +403,8 @@ export const moduloPedidoContent = {
        * nunca se inventa un número.
        */
       code: { before: "Tu pedido es el ", prefix: "#", after: ". " },
-      body: "Te escribimos por WhatsApp en el día con las propuestas.",
+      // "En el día" es la respuesta de AutoLibre, no las propuestas (`productFacts.response`).
+      body: "Te escribimos por WhatsApp en el día.",
     },
 
     /**

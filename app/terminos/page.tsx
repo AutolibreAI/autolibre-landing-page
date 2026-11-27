@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage } from "@/components/layout/legal-page";
 import { JsonLd } from "@/components/seo/json-ld";
+import { terminosContent } from "@/lib/content/terminos";
+import { siteConfig } from "@/lib/seo/config";
 import { createMetadata } from "@/lib/seo/metadata";
 import {
   breadcrumbSchema,
@@ -9,9 +12,10 @@ import {
   webPageSchema,
 } from "@/lib/seo/schema";
 
-const TITLE = "Términos y Condiciones";
-const DESCRIPTION =
-  "Términos y condiciones de uso de AutoLibre y de este sitio: aceptación, limitación de responsabilidad, propiedad intelectual, modificaciones y ley aplicable.";
+// Texto pendiente de revisión legal y de los datos de la SAS (en formación):
+// ver el comentario de `lib/content/terminos.ts`.
+const { title: TITLE, description: DESCRIPTION, breadcrumb, updatedAt } = terminosContent;
+const { acceptance, service, liability, ip, changes, law, contact } = terminosContent;
 const PATH = "/terminos";
 
 export const metadata: Metadata = createMetadata({
@@ -24,69 +28,46 @@ const schema = graph(
   organizationSchema(),
   webPageSchema({ name: TITLE, description: DESCRIPTION, path: PATH }),
   breadcrumbSchema([
-    { name: "Inicio", path: "/" },
-    { name: "Términos y condiciones", path: PATH },
+    { name: breadcrumb.home, path: "/" },
+    { name: breadcrumb.current, path: PATH },
   ]),
 );
 
 export default function TerminosPage() {
+  const email = siteConfig.contact.email;
+
   return (
     <>
-      <LegalPage title={TITLE} updatedAt="junio 2026">
-        <h2>1. Aceptación</h2>
+      <LegalPage title={TITLE} updatedAt={updatedAt}>
+        <h2>{acceptance.title}</h2>
+        <p>{acceptance.body}</p>
+
+        <h2>{service.title}</h2>
+        {service.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
         <p>
-          Al acceder a este sitio web o registrarte en la lista de Early Access
-          de AutoLibre, aceptás estos Términos y Condiciones en su totalidad.
+          {service.providers.before}
+          <Link href={service.providers.link.href}>{service.providers.link.label}</Link>
+          {service.providers.after}
         </p>
 
-        <h2>2. Descripción del servicio</h2>
-        <p>
-          AutoLibre es una aplicación en desarrollo que permite a los usuarios
-          conectar dispositivos OBD-II a sus vehículos para obtener diagnósticos
-          asistidos por inteligencia artificial y gestionar trámites
-          automotrices. El servicio está actualmente en etapa de Early Access.
-        </p>
+        <h2>{liability.title}</h2>
+        <p>{liability.body}</p>
 
-        <h2>3. Lista de espera</h2>
-        <p>
-          Al registrarte en la lista de Early Access, aceptás recibir
-          comunicaciones de AutoLibre relacionadas con el lanzamiento del
-          producto. Podés darte de baja en cualquier momento escribiendo a{" "}
-          <a href="mailto:contact@autolibre.ai">contact@autolibre.ai</a>.
-        </p>
+        <h2>{ip.title}</h2>
+        <p>{ip.body}</p>
 
-        <h2>4. Limitación de responsabilidad</h2>
-        <p>
-          Los diagnósticos generados por AutoLibre son orientativos y no
-          reemplazan la revisión de un mecánico profesional. AutoLibre no se
-          responsabiliza por daños derivados de decisiones tomadas con base
-          exclusiva en los resultados de la aplicación.
-        </p>
+        <h2>{changes.title}</h2>
+        <p>{changes.body}</p>
 
-        <h2>5. Propiedad intelectual</h2>
-        <p>
-          Todo el contenido de este sitio (textos, imágenes, diseño y código) es
-          propiedad de AutoLibre. Queda prohibida su reproducción sin
-          autorización expresa.
-        </p>
+        <h2>{law.title}</h2>
+        <p>{law.body}</p>
 
-        <h2>6. Modificaciones</h2>
+        <h2>{contact.title}</h2>
         <p>
-          Nos reservamos el derecho de modificar estos términos. Los cambios
-          relevantes serán comunicados por email a los usuarios registrados.
-        </p>
-
-        <h2>7. Ley aplicable</h2>
-        <p>
-          Estos términos se rigen por las leyes de la República Argentina. Ante
-          cualquier disputa, las partes se someten a la jurisdicción de los
-          tribunales ordinarios de la Ciudad Autónoma de Buenos Aires.
-        </p>
-
-        <h2>8. Contacto</h2>
-        <p>
-          Para consultas escribí a{" "}
-          <a href="mailto:contact@autolibre.ai">contact@autolibre.ai</a>.
+          {contact.before}
+          <a href={`mailto:${email}`}>{email}</a>.
         </p>
       </LegalPage>
       <JsonLd schema={schema} />

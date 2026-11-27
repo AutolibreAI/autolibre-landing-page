@@ -1,4 +1,6 @@
 import { MARKETING_PROVIDERS_COUNT } from "@/lib/content/about";
+import { pickPedidoFaqItems } from "@/lib/content/faq";
+import { productFacts } from "@/lib/content/product-facts";
 import {
   PROVEEDORES_PATH,
   PROVEEDORES_PLANES_PATH,
@@ -38,7 +40,7 @@ export const homeContent = {
    */
   meta: {
     title: "AutoLibre · Pedí propuestas de talleres cerca tuyo, gratis",
-    description: `Contá qué le pasa a tu auto y recibí propuestas de talleres y proveedores de tu zona por WhatsApp, en el día. Gratis y sin compromiso. ${MARKETING_PROVIDERS_COUNT} proveedores en AMBA.`,
+    description: `Contá qué necesita tu auto o moto y recibí por WhatsApp propuestas de talleres de tu zona. Te respondemos en el día, gratis. ${MARKETING_PROVIDERS_COUNT} proveedores.`,
     breadcrumb: "Inicio",
   },
 
@@ -58,14 +60,16 @@ export const homeContent = {
       /** En minúscula: las mayúsculas son de CSS (`uppercase`), no del copy. */
       rotatingWords: ["auto", "moto"],
     },
+    /** Nombra los vehículos que se atienden (`productFacts.vehicles`, 2026-11-27). */
     subtitle:
-      "Hacé tu pedido y recibí propuestas de talleres y proveedores cerca tuyo. Gratis y sin compromiso.",
+      "Hacé tu pedido y recibí propuestas de talleres y proveedores cerca tuyo para tu auto, moto, camioneta o utilitario. Gratis y sin compromiso.",
   },
 
   /** "Todo lo que podés pedir": cada servicio lleva a `/pedido`. */
   services: {
     title: "Todo lo que podés pedir",
-    subtitle: "Hoy operamos en AMBA y estamos ampliando.",
+    /** Sin expandir AMBA: lo expande la FAQ "¿Dónde funciona AutoLibre?" de esta página. */
+    subtitle: productFacts.coverage.sentence,
     items: [
       { id: "mecanica", label: "Mecánica", icon: serviceIcon("mecanica") },
       { id: "service", label: "Service", icon: serviceIcon("service") },
@@ -116,7 +120,7 @@ export const homeContent = {
         id: "cf-02",
         number: "02",
         title: "Te llegan propuestas",
-        body: "De proveedores que trabajan en tu zona. Te las mandamos por WhatsApp, en el día.",
+        body: "De proveedores que trabajan en tu zona, por WhatsApp. Te respondemos en el día.",
       },
       {
         id: "cf-03",
@@ -230,7 +234,7 @@ export const homeContent = {
       {
         id: "app-vencimientos",
         title: "Vencimientos y papeles",
-        body: "VTV, seguro, patente y licencia, avisados a tiempo.",
+        body: "VTV, seguro, impuesto de patente y licencia, avisados a tiempo. Y la deuda de patente y los turnos de VTV.",
       },
       {
         id: "app-historial",
@@ -286,34 +290,14 @@ export const homeContent = {
     title: "Lo que más nos preguntan",
     lead: "Cómo funciona el pedido de propuestas y qué hace la app, en respuestas cortas.",
     allLink: "Ver todas las preguntas",
-    items: [
-      {
-        id: "home-faq-costo",
-        question: "¿Cuánto cuesta?",
-        answer: "Nada. Solo le pagás al proveedor si decidís hacer el trabajo.",
-      },
-      {
-        id: "home-faq-llamadas",
-        question: "¿Me van a llamar los proveedores?",
-        answer: "No. Hablás con nosotros hasta que elijas un proveedor. Vos le escribís a ellos.",
-      },
-      {
-        id: "home-faq-app",
-        question: "¿Tengo que bajar la app?",
-        answer: "No. Todo se resuelve acá o por WhatsApp. Pero si querés centralizar todo, es gratis.",
-      },
-      {
-        id: "home-faq-datos",
-        question: "¿Qué datos necesitan?",
-        answer:
-          "Qué le pasa al auto, tu zona y tu WhatsApp. La patente es opcional, pero con ella ya sabemos marca, modelo y año, y te respondemos más rápido.",
-      },
-      {
-        id: "home-faq-zona",
-        question: "¿Dónde funciona?",
-        answer: "Hoy operamos en AMBA y estamos ampliando a otras zonas del país.",
-      },
-    ],
+    /** Cinco de `pedidoFaqItems` (`faq.ts`): la misma fuente que `/pedido` y `/preguntas-frecuentes`. */
+    items: pickPedidoFaqItems([
+      "home-faq-costo",
+      "home-faq-llamadas",
+      "home-faq-app",
+      "home-faq-datos",
+      "home-faq-zona",
+    ]),
     /** Grupos de la app del Home: máximo tres preguntas cada uno. */
     appGroups: [
       {
@@ -342,7 +326,8 @@ export const homeContent = {
     title: "¿Tenés un taller o prestás un servicio?",
     subtitle:
       "Recibí pedidos de servicio de gente que ya sabe qué necesita, con los datos del vehículo incluidos.",
-    register: { label: "Sumate a AutoLibre", href: PROVEEDORES_REGISTRO_PATH },
+    /** La etiqueta única del alta de negocios (la de `siteContent.nav.businessLink.join`). */
+    register: { label: "Sumá tu negocio", href: PROVEEDORES_REGISTRO_PATH },
     plans: { label: "Ver precios", href: PROVEEDORES_PLANES_PATH },
     network: { label: "Ver la red", href: PROVEEDORES_PATH },
   },

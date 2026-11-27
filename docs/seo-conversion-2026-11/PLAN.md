@@ -41,6 +41,8 @@ Otros datos de base:
 
 ## Preguntas abiertas (bloquean la Fase 2)
 
+> Respondidas por el owner el 2026-11-27: todo el país con foco en AMBA y corredor norte; se atiende todo tipo de vehículo; SAS en formación (sin razón social todavía); AutoLibre responde 24/7, siempre en el día; no vende seguros, deriva a Intēgrity (único aliado de seguros); recomendaciones con algoritmo determinístico (distancia, rubros, especialidades, precios, horarios y disponibilidad, puntuación); la app ya tiene deuda de patente, turnos VTV y aviso de vencimiento de licencia; OBD2 "desde $10.000" vigente; proveedores conocidos por WhatsApp, teléfono y visitas. Modelo de negocio (aclarado el mismo día, ya reflejado en `lib/content/providers-plans.ts` y `PRODUCT.md`): no hay planes de suscripción; el registro es gratis, el primer trabajo también, y desde el segundo AutoLibre cobra ARS 20.000 por trabajo (mecánica), o un pack de 3 trabajos por ARS 50.000. `/proveedores/planes` queda: es la página de precios y packs. Los banners de los proveedores se publican gratis, con el mismo fee si traen un cliente. Pagar no cambia el lugar en las recomendaciones. Las recomendaciones salen del algoritmo y también del asistente con IA de la app.
+
 - [ ] ¿Los pedidos funcionan solo en AMBA? ¿Los +150 proveedores están todos ahí?
 - [ ] ¿Se atienden motos por el pedido web? ¿Y camionetas o utilitarios?
 - [ ] ¿Cuál es la razón social real (con CUIT y domicilio) para Términos, Privacidad y schema?
@@ -107,6 +109,8 @@ No dependen de decisiones de producto.
 ---
 
 ## Fase 2: un solo mensaje
+
+> 2026-11-27, sin commitear: hechas la fuente única (`lib/content/product-facts.ts`), la definición única, la cobertura, los Términos sin "Early Access" (`lib/content/terminos.ts`, falta revisión legal y datos de la SAS), la limpieza de la FAQ, el glosario, las etiquetas (salvo el link del footer), `llms.txt` y `PRODUCT.md`. Pendientes: `<h1>` del Home y de `/descarga` y `/sobre-nosotros`, vocabulario, footer en dos columnas, generador de `llms.txt`.
 
 Lo que más pesa para GEO. Bloqueada por las preguntas abiertas.
 
@@ -180,8 +184,10 @@ Cada ítem L va con su propio SDD.
 - [ ] **M** · Página que explique la app, para búsquedas como "app vencimiento VTV".
 - [ ] **M** · Categoría de mecánica y mantenimiento en el blog, con link a `/pedido`. Continuo.
 - [ ] **S** · Reforzar la entidad `Organization`: `address`, fichas de tienda en `sameAs`, `foundingDate` y `founder` en todas las páginas.
+- [ ] **S** · `aggregateRating` en el `LocalBusiness` del perfil cuando un negocio tenga reseñas reales visibles en su página (los usuarios ya pueden dejarlas desde 2026-11; hoy son pocas).
 - [ ] **S** · `BlogPosting` con `articleSection`, `wordCount` e `image` como `ImageObject`.
 - [ ] **S** · Evaluar renombrar `/support` a `/soporte` con 301, manteniendo la URL declarada en las tiendas.
+- [x] **S** · Cerrar la entrada a la contratación de planes: `/proveedores/contratar` → `/proveedores/planes` con 307 temporal (2026-11-27). Checkout, `/resultado` y backend se mantienen por si se reactiva.
 - [ ] **S** · Borrar el código muerto de `lib/provider-profile/*` y `components/sections/provider-profile/*` que arma links a `/proveedor/<slug>`.
 
 **Cómo se mide:** impresiones y clicks orgánicos no de marca en Search Console.

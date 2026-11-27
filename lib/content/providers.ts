@@ -8,6 +8,9 @@
  * Los servicios son la excepción y ya no viven acá: los define el catálogo del
  * backend. Ver el comentario más abajo, donde estaban.
  */
+import { MARKETING_PROVIDERS_COUNT } from "@/lib/content/about";
+import { productFacts } from "@/lib/content/product-facts";
+
 export const providersContent = {
   meta: {
     /** Sin la marca: el template del layout ya agrega " · AutoLibre". */
@@ -30,7 +33,8 @@ export const providersContent = {
       title: "Sumá tu taller o servicio a AutoLibre",
       lead: "Recibí consultas con la información del vehículo y el servicio que te piden. El registro es gratis.",
       checks: [
-        "Aparecés en el directorio y en las recomendaciones de la IA",
+        // Las dos vías de recomendación (`productFacts.recommendations`, 2026-11-27).
+        "Aparecés en el directorio y en las recomendaciones de AutoLibre: en las propuestas que mandamos y en el asistente con IA de la app",
         "El primer trabajo que te acercamos es gratis",
         "Todo por WhatsApp: recibís y respondés los pedidos desde tu chat",
       ],
@@ -75,7 +79,7 @@ export const providersContent = {
     /** "¿Ya aparecés?": buscar en el directorio antes de registrarse dos veces. */
     listed: {
       title: "¿Tu negocio ya aparece en AutoLibre?",
-      body: "Ya hay más de 150 negocios en la red. Si el tuyo está, no lo registres de nuevo: buscalo y pedí administrarlo.",
+      body: `Ya hay ${MARKETING_PROVIDERS_COUNT} negocios en la red. Si el tuyo está, no lo registres de nuevo: buscalo y pedí administrarlo.`,
       searchLabel: "Nombre de tu negocio",
       searchPlaceholder: "Nombre de tu negocio",
       searchSubmit: "Buscar",
@@ -124,7 +128,7 @@ export const providersContent = {
     },
     plans: {
       title: "El primer trabajo es gratis. Desde el segundo, pagás por trabajo.",
-      lead: "Precio fijo por trabajo, no un porcentaje. Pagar no influye en la recomendación de la IA.",
+      lead: `Precio fijo por trabajo, no un porcentaje. ${productFacts.recommendations.noPaidRanking}`,
       cta: "Ver los precios",
     },
     faq: {
@@ -150,7 +154,8 @@ export const providersContent = {
         },
         {
           question: "¿Pagar me hace aparecer primero?",
-          answer: "No. Lo que pagás no influye en la recomendación de la IA: el usuario siempre elige libremente.",
+          answer:
+            "No. Lo que pagás no cambia tu lugar en las recomendaciones de AutoLibre, ni en las propuestas que mandamos ni en el asistente con IA de la app: el usuario siempre elige libremente.",
         },
       ],
     },

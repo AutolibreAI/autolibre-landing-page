@@ -55,7 +55,8 @@ export const providersDirectoryContent = {
   partnerCard: {
     title: "¿Tenés un taller o prestás un servicio?",
     body: "Registrarte es gratis y aparecés en este directorio. Recibí pedidos de gente que ya sabe qué necesita.",
-    register: { label: "Sumar mi negocio", href: PROVEEDORES_REGISTRO_PATH },
+    /** La etiqueta única del alta de negocios (`siteContent.nav.businessLink.join`). */
+    register: { label: "Sumá tu negocio", href: PROVEEDORES_REGISTRO_PATH },
     plans: { label: "Ver precios", href: PROVEEDORES_PLANES_PATH },
   },
 
@@ -136,7 +137,8 @@ export const providersDirectoryContent = {
           .filter(Boolean)
           .join(" "),
       body: "Igual podés hacer tu pedido: lo derivamos a quien pueda ayudarte.",
-      primaryCta: { label: "Pedir propuestas", href: "/pedido" },
+      /** Link a `/pedido`: la etiqueta única del sitio (`siteContent.nav.quoteLink`). */
+      primaryCta: { label: "Hacé tu pedido", href: "/pedido" },
       secondaryCta: { label: "Ver todos los rubros", href: PROVEEDORES_PATH },
       clearFilters: { label: "Quitar filtros", href: PROVEEDORES_PATH },
     },

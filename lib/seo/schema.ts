@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/seo/config";
 import type { PartnerDetail } from "@/lib/autolibre-api";
 import { allFaqItems } from "@/lib/content/faq";
+import { productFacts } from "@/lib/content/product-facts";
 import { businessTypeFor } from "@/lib/provider-profile/business-type";
 import { trimDescription } from "@/lib/provider-profile/present";
 
@@ -49,7 +50,8 @@ export function organizationSchema({
     name: siteConfig.legalName,
     alternateName: siteConfig.name,
     url: siteConfig.url,
-    description: siteConfig.description,
+    // Definición canónica completa (`productFacts`): la misma de la FAQ y de `llms.txt`.
+    description: productFacts.definitionNeutral,
     /**
      * Google pide el logo como `ImageObject` con dimensiones declaradas: sin
      * width/height tiene que descargar la imagen para saber si cumple el
@@ -126,7 +128,7 @@ export function websiteSchema() {
      */
     name: siteConfig.name,
     alternateName: siteConfig.legalName,
-    description: siteConfig.description,
+    description: productFacts.definitionNeutral,
     inLanguage: siteConfig.lang,
     publisher: { "@id": ORGANIZATION_ID },
   };
@@ -141,7 +143,7 @@ export function softwareApplicationSchema() {
     "@type": "SoftwareApplication",
     "@id": `${siteConfig.url}/#app`,
     name: siteConfig.name,
-    description: siteConfig.description,
+    description: productFacts.app.description,
     applicationCategory: "AutomotiveApplication",
     operatingSystem: "iOS, Android",
     url: siteConfig.url,

@@ -6,8 +6,7 @@ import { eyebrow, sectionLead } from "@/components/marketing/styles";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Section } from "@/components/ui/section";
 import { QUOTE_CTA_PLACEMENTS } from "@/lib/analytics/events";
-import { FAQ_PATH, faqCategories, faqContent } from "@/lib/content/faq";
-import { homeContent } from "@/lib/content/home";
+import { FAQ_PATH, faqCategories, faqContent, pedidoFaqItems } from "@/lib/content/faq";
 import { siteContent } from "@/lib/content/site";
 import { createMetadata } from "@/lib/seo/metadata";
 import {
@@ -32,7 +31,7 @@ export const metadata: Metadata = createMetadata({
  * categorías de la app, sin las que repiten una del pedido.
  */
 const groups = [
-  { id: pedidoGroup.id, name: pedidoGroup.name, items: homeContent.faq.items },
+  { id: pedidoGroup.id, name: pedidoGroup.name, items: pedidoFaqItems },
   ...faqCategories.map((category) => ({
     id: category.id,
     name: category.name,

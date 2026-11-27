@@ -1,3 +1,5 @@
+import { productFacts } from "@/lib/content/product-facts";
+
 /**
  * Configuración SEO global. Todo lo que se repite entre páginas
  * (URL canónica base, nombre del sitio, OG por defecto) vive acá.
@@ -14,8 +16,12 @@ export const siteConfig = {
   locale: "es_AR",
   lang: "es-AR",
   title: "AutoLibre · Todo para tu auto, en un solo lugar",
-  description:
-    "Documentación, vencimientos, historial, diagnóstico con IA y talleres cerca tuyo. Toda la información de tu auto ordenada en una sola app. Descargala gratis para iPhone y Android.",
+  /**
+   * Meta description por defecto y del manifest. Sale de `productFacts`
+   * (versión corta de la definición canónica); el structured data usa la
+   * definición completa (`lib/seo/schema.ts`).
+   */
+  description: productFacts.metaDescription,
   keywords: [
     "app para autos",
     "historial de vehículo",

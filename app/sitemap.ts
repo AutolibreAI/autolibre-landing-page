@@ -42,7 +42,7 @@ const routes = [
   },
   {
     path: FAQ_PATH,
-    lastModified: "2026-11-26",
+    lastModified: "2026-11-27",
     changeFrequency: "monthly",
     priority: 0.7,
   },
@@ -66,7 +66,7 @@ const routes = [
   },
   {
     path: PROVEEDORES_PATH,
-    lastModified: "2026-11-26",
+    lastModified: "2026-11-27",
     changeFrequency: "weekly",
     priority: 0.7,
   },
@@ -96,7 +96,7 @@ const routes = [
   },
   {
     path: "/terminos",
-    lastModified: "2026-06-01",
+    lastModified: "2026-11-27",
     changeFrequency: "yearly",
     priority: 0.2,
   },

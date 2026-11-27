@@ -8,8 +8,12 @@ web
 
 ## Users
 
-Dueños de auto particulares en Argentina, hoy con operación real en AMBA
-(`homeContent.marketplace.coverage`: "Hoy operamos en AMBA y estamos ampliando").
+Dueños de autos, motos, camionetas y utilitarios en Argentina. Actualizado el
+2026-11-27 (dueño del producto): AutoLibre funciona en todo el país y atiende
+pedidos de cualquier zona; hoy el foco (y la red de proveedores más grande)
+está en AMBA y el corredor norte, para concentrar la demanda y ser más
+efectivos con los proveedores. Ya no vale "Hoy operamos en AMBA y estamos
+ampliando". Fuente única: `productFacts` en `lib/content/product-facts.ts`.
 
 La escena que importa para esta superficie: la persona **no** está navegando el
 sitio. Recibe un link suelto — por WhatsApp, por redes, por la bio de un perfil —
@@ -22,9 +26,43 @@ llevar la cuenta a mano de papeles, vencimientos y arreglos.
 
 ## Product Purpose
 
-AutoLibre es una app gratuita (iOS y Android) que junta en un solo lugar todo lo
-que hoy vive disperso sobre un auto: documentación, vencimientos, historial de
-mantenimiento, diagnóstico y contacto con talleres.
+Definición canónica (2026-11-27, `productFacts.definition`, textual en la FAQ,
+`/sobre-nosotros`, el schema y `llms.txt`): "AutoLibre es un servicio argentino
+gratuito para dueños de autos, motos, camionetas y utilitarios: contás qué
+necesita tu vehículo y te mandamos por WhatsApp propuestas de talleres y otros
+proveedores de tu zona. También tiene una app gratis para iPhone y Android que
+guarda los papeles, avisa los vencimientos y registra el historial de
+mantenimiento."
+
+Hechos confirmados por el dueño del producto el 2026-11-27 (Fase 2 del plan
+SEO/GEO; viven en `lib/content/product-facts.ts`):
+
+- Vehículos: autos, motos, camionetas y utilitarios. La palabra que rota en el
+  `<h1>` del Home (AUTO/MOTO) es verdad.
+- Respuesta: AutoLibre atiende 24/7 y siempre responde en el día. "En el día"
+  es la respuesta de AutoLibre, no las propuestas de los proveedores.
+- Seguros: AutoLibre no vende seguros; deriva a aseguradoras con las que
+  trabaja. Hoy su única aliada de seguros es Intēgrity, que vende la póliza.
+  El directorio puede listar aseguradoras.
+- Recomendaciones: de dos formas. Las propuestas salen de un algoritmo de
+  reglas fijas (distancia, rubros, especialidades, precios, horarios y
+  disponibilidad, puntuación de los usuarios) y el asistente con IA de la app
+  también recomienda proveedores según lo que se necesita. Lo que un negocio
+  paga (precio por trabajo o pack) no cambia su lugar en las recomendaciones.
+- Proveedores: el equipo habla con cada negocio por WhatsApp y por teléfono, y
+  cuando puede visita el taller y conoce al dueño. No es una "verificación".
+- Entidad legal: SAS en formación, sin razón social ni CUIT todavía. No se
+  publica una entidad legal.
+- La app ya tiene consulta de deuda del impuesto de patente y turnos de VTV; si
+  se carga la licencia, avisa por push antes de que venza.
+- El adaptador OBD2 "desde $10.000" sigue vigente ("un adaptador OBD2
+  Bluetooth cuesta desde $10.000", para que no se confunda con un precio de
+  AutoLibre).
+
+Antes (hasta el 2026-11-27) se describía como una app gratuita (iOS y Android)
+que junta en un solo lugar todo lo que hoy vive disperso sobre un auto:
+documentación, vencimientos, historial de mantenimiento, diagnóstico y contacto
+con talleres. Sigue siendo cierto, pero la definición pública es la de arriba.
 
 Frase de marca vigente en el sitio: *"Todo para tu auto, en un solo lugar."*
 Cierre del home: *"Tu auto siempre supo qué tenía. Ahora vos también."*
@@ -71,7 +109,8 @@ diagnóstico encuentra. Todos los autos de una persona en una sola cuenta.
 Capacidades confirmadas (`homeContent.features`, `lib/content/faq.ts`):
 
 - Documentación — cédula, título, póliza y licencia siempre a mano.
-- Vencimientos — VTV, seguro, patente y service, avisados a tiempo.
+- Vencimientos — VTV, seguro, impuesto de patente y service, avisados a
+  tiempo; licencia de conducir con aviso push si se carga (2026-11-27).
 - Historial — todo lo que se le hizo al auto, registrado.
 - Diagnóstico — qué le pasa al auto, explicado (IA sobre lectura OBD2).
 - Talleres y servicios — a quién llamar, cerca tuyo.
@@ -103,7 +142,9 @@ Decisiones explícitamente NO tomadas (2026-09-17), a no inventar:
 
 ## Brand Commitments
 
-- Nombre AutoLibre; razón social AutoLibre.AI; `autolibre.ai`.
+- Nombre AutoLibre; marca AutoLibre.AI (`siteConfig.legalName`); `autolibre.ai`.
+  No hay razón social todavía (SAS en formación, 2026-11-27): no se publica una
+  entidad legal en Términos, Privacidad ni schema.
 - Idioma es-AR, voseo, tono directo y sin vueltas. Nada de hype.
 - Verde de marca `#2a8c3a`; tinta verde-negra `#1c2b1c`; superficies `#ffffff`,
   `#eaf3ec`, `#f7faf8`. Tokens en `app/globals.css` — única fuente de verdad.
@@ -140,7 +181,8 @@ junto a `traction` y re-exportada desde `home.ts`; reemplaza al "100+" en el
 hero y el hito "Tracción" de `/sobre-nosotros`, con corte Nov 2026 desde el 2026-11-26);
 el directorio muestra el conteo real. Seguros no se ofrecen por ahora como
 pedido desde la web (el módulo de pedido no tiene pestaña Seguro); el beneficio
-del aliado Intēgrity sigue en el Home.
+del aliado Intēgrity sigue en el Home. (2026-11-27: AutoLibre no vende
+seguros, deriva a Intēgrity; ver Product Purpose.)
 
 Ajustes de copy del 2026-11-26 (pedido del dueño del producto): "Seguros" se
 suma a las listas de lo que se puede pedir (`homeContent.services.also` y
@@ -195,14 +237,18 @@ publicable es esto:
   nuevo.
 - Los precios se actualizan cada tres meses. No hay topes de pedidos ni de
   propuestas por mes: todo negocio registrado recibe pedidos y responde.
-- Pagar no influye en la recomendación de la IA.
+- Pagar no influye en la recomendación de la IA. (2026-11-27: las
+  recomendaciones salen de un algoritmo de reglas fijas Y del asistente con IA
+  de la app; pagar no cambia el lugar del negocio en ninguna de las dos.)
 
 No se publica nada más: ni IVA o facturación, ni cómo se paga el pack (medio
 de pago, transferencia, comprobante), ni el vencimiento del pack (decisión del
 dueño, 2026-11-26: no se habla de vigencia, tampoco para decir que no vence),
 ni reglas sobre revisiones (muchas veces no se cobran: depende del taller), ni
 períodos de prueba, ni
-métricas de conversión o de clics, ni reseñas o "verificado" (no existen), ni
+métricas de conversión o de clics, ni reseñas (existen: desde noviembre de
+2026 los usuarios pueden dejarlas, aunque todavía son pocas; no son tema de
+esta página) ni "verificado" (no existe), ni
 cómo se confirma el trabajo más allá de "te consultamos a vos y al usuario por
 WhatsApp". Vocabulario: "trabajo", "trabajo confirmado", "pack de 3 trabajos",
 "precios"; se evitan "plan", "suscripción", "fee" y "comisión" (salvo para

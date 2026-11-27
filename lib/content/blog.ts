@@ -120,7 +120,7 @@ export const blogContent = {
     titleByCategory: {
       seguros: "¿Chocaste o te chocaron? Pedí propuestas para el arreglo.",
     } as Readonly<Record<string, string>>,
-    text: "Contanos qué le pasa y te responden proveedores de tu zona, en el día. Gratis y sin compromiso.",
+    text: "Contanos qué le pasa y te mandamos propuestas de proveedores de tu zona. Te respondemos en el día, gratis y sin compromiso.",
     cta: "Hacé tu pedido",
   },
 
