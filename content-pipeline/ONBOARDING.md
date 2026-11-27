@@ -245,6 +245,15 @@ Si tu rol no tiene permiso de publicar, avisale a Ramiro con el slug y el `hygra
 Después de publicar, actualizá `plan.yaml`: ese post pasa a `status: published` (podés pedírselo a Claude: "marcá
 `<slug>` como published en plan.yaml"). Importa: los links internos de otros posts solo pueden apuntar a posts `published`.
 
+### B6b. Actualizar un post ya publicado
+
+Para refrescar un post `published` (por ejemplo, cambió un dato o se reescribe el título por CTR), pedile a Claude
+"actualizá `<slug>` en Hygraph". Edita el draft, lo valida y fact-checkea (GATE 2) y sigue el flujo "Actualizar un post
+publicado" de la skill `blog-to-hygraph`: lee el post actual, te muestra el diff contra lo publicado y, con tu "sí",
+deja los cambios en el **DRAFT del mismo post** (solo título, excerpt, fecha de revisión, fuentes, SEO y contenido; nunca
+slug, fecha, categoría, tags ni cover). Lo publicado no cambia hasta que alguien publique en Hygraph (B6). En `plan.yaml`
+el post sigue `published` y suma `updatedAt: <fecha>`.
+
 ### B7. Guardar en git
 
 Se versionan `plan.yaml`, `briefs/<slug>.yaml` y `drafts/<slug>.md`. Las imágenes (`images/`) y los payloads (`out/`)
@@ -308,4 +317,4 @@ Un post nuevo es una entrada más en `plan.yaml`. Antes de agregarla:
 
 - La fuente de verdad no está versionada: cada uno tiene su copia. Si Ramiro la actualiza, hay que pasarle la nueva al co-founder antes de seguir escribiendo.
 - `execute_graphql` está permitido sin prompt y puede correr cualquier mutation de GraphQL. Las skills prohíben publicar,
-  borrar y actualizar, pero la protección real es que el rol de Hygraph no tenga permisos de más.
+  borrar y actualizar (salvo `updatePost` por el flujo de B6b), pero la protección real es que el rol de Hygraph no tenga permisos de más.

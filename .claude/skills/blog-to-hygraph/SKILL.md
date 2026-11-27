@@ -3,7 +3,9 @@ name: blog-to-hygraph
 description: >
   Sube un post validado y fact-checkeado del blog a Hygraph como DRAFT: resuelve IDs, crea el Asset de la cover
   (upload presignado a S3), arma el payload con build-payload, dry_run → escritura real con el mismo payload y
-  roundtrip por hash. Nunca publica. Trigger: último paso de /blog-post, o cuando se pide "subir / cargar el post a Hygraph".
+  roundtrip por hash. También actualiza un post YA publicado (updatePost al DRAFT del mismo entry, solo campos de
+  contenido). Nunca publica. Trigger: último paso de /blog-post, o cuando se pide "subir / cargar el post a Hygraph"
+  o "actualizar / refrescar un post publicado en Hygraph".
 license: Apache-2.0
 metadata:
   author: gentleman-programming
@@ -14,12 +16,16 @@ metadata:
 
 - Tool: `mcp__claude_ai_Hygraph_MCP__execute_graphql` con `project: "cmtyo12sl01cp07w0ym4p6a5a"`, `environment: "master"` en CADA llamada.
 - Payload: `content-pipeline/out/<slug>.json` (`mutation`, `variables`, `hash`, `contentHash`, `faqCount`), lo genera `scripts/blog/build-payload.ts`.
+  El de update de un post publicado va aparte: `content-pipeline/out/<slug>.update.json` (ver "Actualizar un post publicado").
 - Cover: el archivo local `content-pipeline/images/<slug>-cover.webp` (1200×630) aprobado en el GATE 3. No hace falta URL pública.
 
 ## Prohibido (sin excepción)
 
 - `publish_entry`, `publishPost`, `publishAsset` o cualquier mutation `publish*`. Publica el humano, en Hygraph.
-- `update_entry`/`update*` sobre posts existentes, `delete*`, `create_entry` (usamos `execute_graphql` para paridad dry_run/real).
+- `updatePost` **solo** a través del flujo "Actualizar un post publicado" (abajo; aprobado por el owner el 2026-11-27),
+  con el payload de `npm run blog:payload -- … --update`. Cualquier otro `update*` (Asset, Category, Tag, o un
+  `updatePost` armado a mano), `update_entry`, `delete*`, `create_entry`, `upsert*`: prohibido (usamos
+  `execute_graphql` para paridad dry_run/real).
 - Sobrescribir un slug existente. Varias mutations o aliases en una misma llamada (Hygraph devuelve 429
   "concurrent operations limit exceeded"): **una mutation por llamada, de a una**.
 - Editar el JSON de `out/` a mano. Si algo está mal, se corrige el draft y se regenera.
@@ -97,6 +103,72 @@ resultado del dry run del Asset, y que el Post va a quedar en DRAFT. STOP. Sin u
       (headings, párrafos, listas, tablas, FAQ). Reportalo explícitamente como **"roundtrip no automatizado"**.
     - Difieren → avisá con el diff relevante y dejá el DRAFT sin tocar (no se "arregla" con update).
 11. plan.yaml: `status: hygraph-draft`, `hygraphId: <post id>` (solo esos campos).
+
+## Actualizar un post publicado
+
+Para refrescar un post que ya está `published` (p. ej. reescritura por CTR o un dato que cambió). Escribe en el stage
+**DRAFT** del MISMO entry: lo publicado sigue online sin cambios hasta que el humano publique. No es un post nuevo:
+no hay Asset, ni `createPost`, ni GATE 3.
+
+- **Toca solo**: `title`, `excerpt`, `reviewedAt`, `sourceIds`, `seo` (metaTitle/metaDescription) y `content`.
+- **No toca nunca**: `slug`, `date`, `category`, `tags`, `coverImage`, `author`, stage. Si hay que cambiar alguno de
+  esos, no es este flujo: STOP y avisale al humano.
+- Payload: `content-pipeline/out/<slug>.update.json` (`mode: "update"`, `id`, `seoId`, `hash`, `contentHash`, `faqCount`,
+  `pending`, `mutation`, `variables: {id, data}`). Mismo esquema de hash que el create (sha256 del JSON canónico de
+  `data` y de `content`). No pisa `out/<slug>.json` (el del create original).
+- `Seo` es un **componente**: el existente se modifica con `seo: { update: { where: { id: <seoId> }, data } }` y ese
+  `where` es obligatorio, por eso hay que LEER el id antes de armar el payload. Si el post no tiene Seo → `create`.
+- `pending` no vacío (p. ej. `["seoId"]`, el id quedó como `__PENDIENTE_LEER_SEO_ID_DE_HYGRAPH__`) → ese payload
+  **no se manda**, ni en dry_run. El CLI sale con 3.
+
+**A. Precondiciones (sin tocar Hygraph)**
+
+1. plan.yaml: `status: published`, `hygraphId` con el id del entry, sin `blockedBy`.
+2. El draft `content-pipeline/drafts/<slug>.md` actualizado, con `npm run blog:validate -- content-pipeline/drafts/<slug>.md`
+   en exit 0 y el fact-check aprobado en el GATE 2 (mismo loop que un post nuevo).
+
+**B. Lectura del estado actual (solo lectura)**
+
+3. `execute_graphql` (sin `dry_run`, es una query) con `variables: {id: <hygraphId>}` y la query `CURRENT_POST_QUERY`
+   de `scripts/blog/lib/update.ts` (copiala de ahí, no la reescribas):
+   ```graphql
+   query CurrentPost($id: ID!) {
+     published: post(where: { id: $id }, stage: PUBLISHED) {
+       id slug stage updatedAt publishedAt title excerpt reviewedAt sourceIds
+       seo { id metaTitle metaDescription } content { raw }
+     }
+     draft: post(where: { id: $id }, stage: DRAFT) { id slug stage updatedAt seo { id } content { raw } }
+   }
+   ```
+4. Guardá la respuesta TAL CUAL (sin reformatear valores) en `content-pipeline/out/<slug>.current.json`.
+5. `npm run blog:payload -- content-pipeline/drafts/<slug>.md --update --current content-pipeline/out/<slug>.current.json`
+   - Toma el id de `hygraphId` y el `seoId` del DRAFT leído. **STOP (exit 1)** si: no hay versión PUBLISHED, el id o el
+     **slug** de Hygraph no coinciden con el draft, o el DRAFT ya tiene cambios sin publicar (updatedAt del DRAFT
+     posterior al de PUBLISHED, o content distinto): no se pisan cambios ajenos; que el humano los publique o descarte.
+   - Exit 0 → imprime `hash`, `contentHash`, `seoId` y el **diff campo por campo contra lo publicado** (+ bloques del
+     content que cambian).
+
+**C. 🛑 GATE 4 (update)** — Mostrá: id, slug (igual en Hygraph y en el draft), seoId, la mutation exacta
+(`out.mutation`) y el diff completo. Aclarale que queda como cambios sin publicar en el DRAFT del mismo entry.
+Sin un "sí" explícito no se escribe NADA.
+
+**D. Escritura (después del sí)**
+
+6. `execute_graphql` con `query = out.mutation`, `variables = out.variables` del `.update.json`, `dry_run: true`.
+   Error → STOP con el error GraphQL.
+7. La MISMA llamada con `dry_run: false`. Un único reintento solo ante 429/5xx, y antes de reintentar repetí el paso 3
+   para confirmar que nada cambió. Verificá en la respuesta: `id` = hygraphId, `slug` igual, `stage: "DRAFT"`,
+   `seo.id` = seoId.
+8. **Roundtrip del DRAFT**:
+   - Con `HYGRAPH_TOKEN`: `npm run blog:roundtrip -- <slug> --id <hygraphId> --update`.
+   - Sin token: `execute_graphql` con `ROUNDTRIP_QUERY` (`scripts/blog/lib/roundtrip.ts`, lee `stage: DRAFT`) y
+     `variables: {id}`; guardá la respuesta tal cual en `content-pipeline/out/<slug>.update.roundtrip.json` y corré
+     `npm run blog:roundtrip -- <slug> --id <hygraphId> --update --response content-pipeline/out/<slug>.update.roundtrip.json`.
+   - Exit 0 = el `content.raw` del DRAFT coincide con `contentHash`. Difieren → reportá el diff y no "arregles" con otro update.
+9. plan.yaml: queda `status: published` y el mismo `hygraphId` (no lo bajes de estado: rompe la validación de los posts
+   que linkean a este). Agregá `updatedAt: <YYYY-MM-DD>` (fecha del update a DRAFT; el validador lo acepta).
+10. **Nunca publiques.** Avisale al owner: el entry `<hygraphId>` tiene cambios sin publicar en DRAFT; que los
+    previsualice (1 `<h1>`, FAQPage, metaTitle/metaDescription nuevos) y publique el Post en Hygraph. La cover no cambió.
 
 ## Reporte final
 

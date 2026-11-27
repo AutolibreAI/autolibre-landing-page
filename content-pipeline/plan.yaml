@@ -6,6 +6,8 @@
 # sourceIds: IDs de la fuente de verdad (BLOG_SOURCE_OF_TRUTH). Solo se citan con [src:ID] los ✅;
 #            los marcados abajo como ⚠️/🔍 NO son citables hasta que la fuente los resuelva
 #            (validate.ts los rechaza igual).
+# updatedAt: opcional, YYYY-MM-DD del último updatePost a DRAFT de un post ya `published`
+#            (flujo "Actualizar un post publicado" de blog-to-hygraph); el status queda `published`.
 # batch:     1 = primer batch aprobado (decisión 2026-09-30); 2 = resto P1/P2; 3 = P3.
 # Categorías: slugs existentes en Hygraph. Tags: propuestos en el explore; hoy en Hygraph solo
 #            existe `vencimientos` (los demás hay que crearlos antes de blog-to-hygraph).

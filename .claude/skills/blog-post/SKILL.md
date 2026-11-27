@@ -29,7 +29,7 @@ Nunca `publish_entry` ni ninguna mutation `publish*`: el post termina en DRAFT y
 | `drafted` / `validated` | 3. validate + fact-check |
 | `fact-checked` | 4. imágenes |
 | `images-ready` | 5. Hygraph |
-| `hygraph-draft` / `published` | Nada: informá el `hygraphId` y terminá. |
+| `hygraph-draft` / `published` | Nada: informá el `hygraphId` y terminá. Excepción: si el humano pide **actualizar** un post `published`, editá el draft, validá + fact-check (paso 3, GATE 2) y seguí con "Actualizar un post publicado" de `blog-to-hygraph` (sin imágenes; el status queda `published`). |
 
 ## Pasos
 

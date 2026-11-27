@@ -34,6 +34,11 @@ export interface PlanPost {
   readonly status: PlanStatus;
   readonly blockedBy: string | null;
   readonly hygraphId: string | null;
+  /**
+   * Fecha (YYYY-MM-DD) del último `updatePost` a DRAFT de un post ya publicado
+   * (flujo "Actualizar un post publicado" de blog-to-hygraph). Opcional.
+   */
+  readonly updatedAt: string | null;
 }
 
 export interface Plan {
@@ -47,6 +52,13 @@ export interface PlanResult {
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** YAML parsea `2026-11-27` sin comillas como Date: lo devolvemos como YYYY-MM-DD. */
+function isoDate(value: unknown): string | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString().slice(0, 10);
+  return typeof value === "string" && ISO_DATE_RE.test(value.trim()) ? value.trim() : null;
+}
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((v) => typeof v === "string");
@@ -112,6 +124,10 @@ export function parsePlan(source: string): PlanResult {
       errors.push(`${label}: \`batch\` tiene que ser un entero`);
     }
 
+    if (p.updatedAt !== undefined && p.updatedAt !== null && isoDate(p.updatedAt) === null) {
+      errors.push(`${label}: \`updatedAt\` tiene que ser una fecha YYYY-MM-DD`);
+    }
+
     posts.push({
       slug,
       title: typeof p.title === "string" ? p.title.trim() : "",
@@ -123,6 +139,7 @@ export function parsePlan(source: string): PlanResult {
       status,
       blockedBy: optionalText(p.blockedBy),
       hygraphId: optionalText(p.hygraphId),
+      updatedAt: isoDate(p.updatedAt),
     });
   });
 
