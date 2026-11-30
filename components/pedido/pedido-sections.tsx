@@ -71,10 +71,6 @@ export function PedidoHero() {
       </nav>
 
       <div className="mt-3 flex flex-col items-center text-center md:mt-6">
-        <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-canvas px-3.5 py-1.5 text-label font-semibold text-action">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-          {hero.badge}
-        </p>
         <h1
           id="pedido-titulo"
           className="max-w-205 font-display text-display-xs font-bold tracking-tight text-balance text-fg xs:text-display-sm sm:text-display-md"

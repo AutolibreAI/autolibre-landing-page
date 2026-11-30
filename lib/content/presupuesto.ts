@@ -167,7 +167,6 @@ export const presupuestoContent = {
     },
 
     hero: {
-      badge: `Gratis · ${productFacts.coverage.label}`,
       title: "Presupuestos para tu auto, de proveedores en tu zona.",
       subtitle:
         "Contanos qué le pasa a tu auto y te respondemos en el día. Gratis y sin compromiso.",
