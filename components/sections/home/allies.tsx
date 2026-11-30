@@ -397,6 +397,9 @@ function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; r
       piece: slide.mobile,
       link: "banner:hidden",
       image: "h-auto w-full sm:h-120 sm:w-auto",
+      // Abajo de `sm`, el ancho de la tarjeta (`Container` wide: 88vw);
+      // desde `sm`, 480px de alto a 780:1200 = 312px de ancho.
+      sizes: "(min-width: 640px) 312px, 88vw",
     },
     {
       key: "desktop",
@@ -406,6 +409,8 @@ function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; r
       // Llena el banner: el alto es el de la pieza (ver `DESKTOP_HEIGHT`); solo
       // más de 1920px (techo de 480px) recorta unos px arriba y abajo.
       image: "absolute inset-0 size-full object-cover",
+      // Solo desde 1440px: la tarjeta es el `Container` wide (88vw, tope 1440px).
+      sizes: "min(88vw, 1440px)",
     },
   ] as const;
 
@@ -417,7 +422,7 @@ function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; r
       <h3 id={headingId} className="sr-only">
         {slide.title}
       </h3>
-      {pieces.map(({ key, placement, piece, link, image }) => (
+      {pieces.map(({ key, placement, piece, link, image, sizes }) => (
         <a
           key={key}
           href={piece.href}
@@ -431,9 +436,13 @@ function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; r
             width={piece.width}
             height={piece.height}
             alt={`${slide.alt} ${externalHint}`}
-            // Original, sin recomprimir: la pieza ya viene comprimida y a 75 de
-            // calidad (el default de Next) el texto perdía nitidez.
-            unoptimized
+            // Optimizada por Next (WebP al tamaño que se muestra) y no el
+            // original: la pieza de celular pesaba 224 KB y en computadora se
+            // ve a 312×480 (PageSpeed, 2026-11-30). Calidad 90 y no la de 75
+            // por defecto: a 75 el texto de la pieza perdía nitidez
+            // (habilitada en `images.qualities` de `next.config.ts`).
+            sizes={sizes}
+            quality={90}
             className={image}
           />
         </a>

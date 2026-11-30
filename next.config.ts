@@ -22,6 +22,13 @@ const PROVIDER_IMAGE_HOST = process.env.PROVIDER_IMAGE_HOST?.trim();
 
 const nextConfig: NextConfig = {
   images: {
+    /**
+     * 75 es el default de Next. 90 lo usan los banners de imagen de los
+     * aliados (`ImageAllySlide` en `components/sections/home/allies.tsx`):
+     * traen texto chico dentro de la pieza y a 75 perdía nitidez. Desde Next
+     * 16 toda calidad que se use tiene que estar en esta lista.
+     */
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",
