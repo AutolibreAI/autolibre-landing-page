@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
@@ -32,13 +33,25 @@ import { parseArWhatsapp } from "@/lib/phone";
 import { isValidPlate } from "@/lib/plate";
 import type { QuoteDetails } from "@/lib/quote-details";
 import { cn } from "@/lib/utils";
-import {
-  RequestFlowOverlay,
-  type ContactField,
-  type RequestFlowCloseReason,
-  type RequestFlowSubmitResult,
+import type {
+  ContactField,
+  RequestFlowCloseReason,
+  RequestFlowSubmitResult,
 } from "./request-flow-overlay";
 import { useRotatingPlaceholder } from "./use-rotating-placeholder";
+
+/**
+ * La pantalla limpia (`RequestFlowOverlay`, ~15 KB, el componente más pesado
+ * del módulo) solo se monta después de "Pedir presupuestos": va en su propio
+ * chunk y no se descarga ni se evalúa al cargar la página (PageSpeed, JS sin
+ * usar, 2026-11-30). `markStarted` la precarga con la primera interacción,
+ * así al abrirla ya está en el navegador. `ssr: false`: nunca está en el HTML
+ * del server (es un portal que aparece por acción de la persona), así que no
+ * se pierde nada indexable.
+ */
+const loadRequestFlowOverlay = () =>
+  import("./request-flow-overlay").then((mod) => mod.RequestFlowOverlay);
+const RequestFlowOverlay = dynamic(loadRequestFlowOverlay, { ssr: false });
 
 type TallerContent = (typeof moduloPedidoContent)["taller"];
 
@@ -250,6 +263,8 @@ export function ModuloForm({
   function markStarted() {
     if (startedRef.current) return;
     startedRef.current = true;
+    // Precarga de la pantalla limpia: el chunk baja mientras completa la barra.
+    void loadRequestFlowOverlay().catch(() => {});
     track(ANALYTICS_EVENTS.quoteStarted, { flow: QUOTE_FLOWS.page, ...moduleProps });
   }
 
