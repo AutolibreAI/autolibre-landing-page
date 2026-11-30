@@ -28,7 +28,8 @@ import { ANALYTICS_APP, type AnalyticsProps } from "./events";
  * Nunca se llama a `identify`: todo es anónimo (`person_profiles:
  * "identified_only"` no crea perfiles). Grabación de sesiones, heatmaps,
  * dead clicks, logs de consola, web vitals y errores de JS los prende o
- * apaga la config REMOTA del proyecto: acá no se pisan. El replay enmascara
+ * apaga la config REMOTA del proyecto: acá no se pisan. La grabación, además,
+ * espera a la primera interacción (`RECORDING_START_EVENTS`). El replay enmascara
  * los inputs; el texto libre que la persona cargó y se muestra fuera de un
  * input lleva `ph-no-capture` (ver `hidePlacesDropdownFromReplay` y la
  * confirmación de `/pedido`). Si cambia algo de esto, actualizar
@@ -56,7 +57,42 @@ type QueuedEvent = { event: string; props?: AnalyticsProps; timestamp: Date };
 let client: PostHog | null = null;
 let loading: Promise<PostHog | null> | null = null;
 let scheduled = false;
+let interacted = false;
+let recordingStarted = false;
 const queue: QueuedEvent[] = [];
+
+/**
+ * Primera interacción que prende la grabación de sesiones: el mismo
+ * criterio que el loader diferido de GTM en `app/layout.tsx`. Hasta entonces
+ * no se descarga el grabador (PageSpeed, 2026-11-30: se cargaba apenas abría
+ * la página y sumaba TBT). No se pierde nada útil: rrweb toma una foto
+ * completa del DOM al arrancar, y antes de interactuar no hubo nada que ver.
+ * Una visita que se va sin tocar, teclear ni scrollear queda sin grabación,
+ * pero sus eventos (pageview, pageleave) se mandan igual.
+ */
+const RECORDING_START_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+
+/**
+ * `startSessionRecording()` SIN argumentos: respeta la config remota (si el
+ * replay está apagado en el proyecto, sigue apagado) y solo levanta el
+ * `disable_session_recording` del `init`.
+ */
+function startRecordingOnce(posthog: PostHog) {
+  if (recordingStarted) return;
+  recordingStarted = true;
+  try {
+    posthog.startSessionRecording();
+  } catch {
+    // La medición nunca rompe la página.
+  }
+}
+
+function onFirstInteraction() {
+  if (interacted) return;
+  interacted = true;
+  for (const name of RECORDING_START_EVENTS) window.removeEventListener(name, onFirstInteraction);
+  if (client) startRecordingOnce(client);
+}
 
 function flushQueue(posthog: PostHog) {
   for (const { event, props, timestamp } of queue.splice(0)) {
@@ -100,6 +136,10 @@ function loadPostHog(): Promise<PostHog | null> {
           disable_surveys: true,
           disable_product_tours: true,
           disable_conversations: true,
+          // El grabador (posthog-recorder + rrweb, ~66 KB) NO arranca con el
+          // `init`: lo prende `startRecordingOnce` con la primera
+          // interacción (ver `RECORDING_START_EVENTS`).
+          disable_session_recording: true,
           debug: process.env.NODE_ENV === "development",
         });
         // Super property: la llevan todos los eventos, incluido el pageview
@@ -108,6 +148,9 @@ function loadPostHog(): Promise<PostHog | null> {
       }
       client = posthog;
       flushQueue(posthog);
+      // Si la persona ya interactuó mientras PostHog cargaba, la grabación
+      // arranca ahora.
+      if (interacted) startRecordingOnce(posthog);
       return posthog;
     })
     .catch(() => {
@@ -127,6 +170,11 @@ function loadPostHog(): Promise<PostHog | null> {
 export function schedulePostHogLoad(): void {
   if (!POSTHOG_TOKEN || typeof window === "undefined" || scheduled) return;
   scheduled = true;
+
+  // Pasivos: escuchar la primera interacción no frena el scroll ni el toque.
+  for (const name of RECORDING_START_EVENTS) {
+    window.addEventListener(name, onFirstInteraction, { passive: true });
+  }
 
   const whenIdle = () => {
     if (typeof window.requestIdleCallback === "function") {
