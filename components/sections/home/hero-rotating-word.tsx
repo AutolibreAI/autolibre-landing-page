@@ -1,10 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Cada cuánto cae la palabra siguiente. */
 const INTERVAL_MS = 2800;
+
+/**
+ * Espera desde el `load` hasta el primer cambio. Antes rotaba a los 2,8 s de
+ * hidratar, dentro de la ventana que mide Lighthouse: la página nunca se
+ * "terminaba de pintar" y el Speed Index subía (PageSpeed mobile, 4,6 s,
+ * 2026-11-30). Así el primer pintado queda estable y el efecto se ve igual.
+ */
+const START_DELAY_MS = 3500;
 
 /**
  * Fase del cambio. Las dos palabras NUNCA se ven a la vez:
@@ -48,8 +56,10 @@ type HeroRotatingWordProps = {
  *   a los acentos y descendentes sin cambiar el alto de la línea, y
  *    `align-bottom` mantiene la base alineada con el resto (un `inline-grid`
  *   con overflow toma como base su borde de abajo).
- * - No rota con `prefers-reduced-motion` (se consulta en vivo) ni con la
- *   pestaña oculta (`visibilitychange`): el intervalo se frena.
+ * - Arranca recién `START_DELAY_MS` después del `load` (Speed Index).
+ * - No rota con `prefers-reduced-motion` (se consulta en vivo), con la
+ *   pestaña oculta (`visibilitychange`) ni con la palabra fuera de pantalla
+ *   (`IntersectionObserver`): el intervalo se frena y retoma al volver.
  * - Loop infinito y SIN control de pausa: excepción aprobada por producto
  *   (2026-11-26). WCAG 2.2.2 (Pausar, detener, ocultar) no se cumple acá a
  *   propósito; ver AGENTS.md §3.
@@ -61,11 +71,15 @@ export function HeroRotatingWord({ words, className }: HeroRotatingWordProps) {
   // de cero aunque una anterior haya quedado cortada (p. ej. isla oculta).
   const [run, setRun] = useState(0);
   const total = words.length;
+  const slotRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (total < 2) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
+    let startTimer: number | undefined;
+    let started = false;
+    let inView = true;
 
     const advance = () => {
       setPhase("out");
@@ -75,16 +89,39 @@ export function HeroRotatingWord({ words, className }: HeroRotatingWordProps) {
       window.clearInterval(timer);
       timer = undefined;
     };
+    const canRun = () => started && inView && !document.hidden && !reducedMotion.matches;
     const sync = () => {
-      if (document.hidden || reducedMotion.matches) stop();
+      if (!canRun()) stop();
       else if (timer === undefined) timer = window.setInterval(advance, INTERVAL_MS);
     };
+    const start = () => {
+      startTimer = window.setTimeout(() => {
+        started = true;
+        // Primer cambio justo al cumplirse la espera; después, cada INTERVAL_MS.
+        if (canRun()) advance();
+        sync();
+      }, START_DELAY_MS);
+    };
 
-    sync();
+    const slot = slotRef.current;
+    const observer =
+      slot && typeof IntersectionObserver === "function"
+        ? new IntersectionObserver(([entry]) => {
+            inView = entry?.isIntersecting ?? true;
+            sync();
+          })
+        : null;
+    if (slot) observer?.observe(slot);
+
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
     document.addEventListener("visibilitychange", sync);
     reducedMotion.addEventListener("change", sync);
     return () => {
       stop();
+      window.clearTimeout(startTimer);
+      window.removeEventListener("load", start);
+      observer?.disconnect();
       document.removeEventListener("visibilitychange", sync);
       reducedMotion.removeEventListener("change", sync);
     };
@@ -103,6 +140,7 @@ export function HeroRotatingWord({ words, className }: HeroRotatingWordProps) {
 
   return (
     <span
+      ref={slotRef}
       aria-hidden="true"
       className={cn(
         "relative -my-2 inline-grid overflow-hidden py-2 align-bottom whitespace-nowrap",
