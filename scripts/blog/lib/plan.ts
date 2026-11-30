@@ -23,6 +23,17 @@ export const PLAN_PRIORITIES = ["P1", "P2", "P3"] as const;
 
 export type PlanPriority = (typeof PLAN_PRIORITIES)[number];
 
+/**
+ * De dónde sale el contenido del post:
+ * - `pipeline` (default): brief + draft escritos desde la fuente de verdad, cada dato con `[src:ID]`.
+ * - `external`: nota escrita por alguien del equipo (p. ej. las que manda Nicolás por mail) que entra
+ *   desde `content-pipeline/inbox/<slug>.md`. No pasa por la fuente de verdad: `sourceIds` puede quedar
+ *   vacío y el fact-check se hace contra los links de "Fuentes oficiales" de la nota.
+ */
+export const PLAN_ORIGINS = ["pipeline", "external"] as const;
+
+export type PlanOrigin = (typeof PLAN_ORIGINS)[number];
+
 export interface PlanPost {
   readonly slug: string;
   readonly title: string;
@@ -39,6 +50,8 @@ export interface PlanPost {
    * (flujo "Actualizar un post publicado" de blog-to-hygraph). Opcional.
    */
   readonly updatedAt: string | null;
+  /** `pipeline` si el campo no está. */
+  readonly origin: PlanOrigin;
 }
 
 export interface Plan {
@@ -128,6 +141,9 @@ export function parsePlan(source: string): PlanResult {
       errors.push(`${label}: \`updatedAt\` tiene que ser una fecha YYYY-MM-DD`);
     }
 
+    const origin = (p.origin === undefined || p.origin === null ? "pipeline" : p.origin) as PlanOrigin;
+    if (!PLAN_ORIGINS.includes(origin)) errors.push(`${label}: \`origin\` tiene que ser ${PLAN_ORIGINS.join("|")}`);
+
     posts.push({
       slug,
       title: typeof p.title === "string" ? p.title.trim() : "",
@@ -140,6 +156,7 @@ export function parsePlan(source: string): PlanResult {
       blockedBy: optionalText(p.blockedBy),
       hygraphId: optionalText(p.hygraphId),
       updatedAt: isoDate(p.updatedAt),
+      origin,
     });
   });
 

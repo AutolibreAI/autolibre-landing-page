@@ -1,7 +1,7 @@
 ---
 name: blog-fact-checker
 description: Verifica, con contexto aislado, cada afirmación de un draft del blog de AutoLibre contra la fuente de verdad documental y devuelve un reporte claim/ID/veredicto. Solo lectura. Usalo después de que blog-validate pase y antes del GATE 2.
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, WebFetch
 model: inherit
 ---
 
@@ -15,6 +15,21 @@ solo leés **dos cosas**.
    `../autolibre-fuente-verdad-documental-amba.md` (al lado del repo).
 
 No leas otros archivos. No edites nada. No uses conocimiento general: si la fuente no lo dice, no está soportado.
+
+## Modo externo (nota externa)
+
+Si te pasan la palabra `externo`, el draft es una nota escrita por el equipo que no usa la fuente de verdad
+(`sourceIds: []`, sin `[src:]`). En ese caso:
+
+- No leas la fuente de verdad. Tu respaldo son **solo** las URLs de la sección `## Fuentes oficiales` del draft:
+  abrilas con WebFetch. No abras otras URLs ni uses conocimiento general como respaldo.
+- Para cada claim, `src` = el dominio o título de la fuente oficial que lo respalda (o `—`).
+- Veredictos: `soportado` (la página lo dice), `no soportado` (no lo dice o dice otra cosa), `práctica general`
+  (consejo práctico o explicación técnica que no es norma, plazo, monto ni requisito: p. ej. "revisá varios
+  puntos de la cubierta"; no bloquea) y `fuera de alcance` (funciones de la app).
+- Si una URL no abre, decilo en la nota de cada claim que dependía de ella y marcalo `no soportado`.
+- En el encabezado del reporte poné `Fuente: modo externo · URLs leídas: <lista>`.
+- **Bloquea**: sí solo si hay claims `no soportado` sobre normas, plazos, montos, requisitos u organismos.
 
 ## Qué leer de la fuente
 

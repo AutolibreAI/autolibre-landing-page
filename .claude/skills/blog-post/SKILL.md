@@ -20,11 +20,14 @@ Nunca `publish_entry` ni ninguna mutation `publish*`: el post termina en DRAFT y
 
 1. `content-pipeline/plan.yaml`: el `slug` existe. Con `blockedBy` → STOP y mostrá el motivo textual.
 2. La fuente de verdad existe: `$BLOG_SOURCE_OF_TRUTH` o `../autolibre-fuente-verdad-documental-amba.md` (resolvé el path absoluto).
-3. Retomá según `status` (no rehagas pasos ya aprobados):
+3. Mirá `origin` (default `pipeline`). Con `origin: external` el post es una **nota externa** (escrita por el
+   equipo, entra desde `content-pipeline/inbox/<slug>.md`): no hace falta que la fuente de verdad tenga entradas
+   del tema y el camino cambia en los pasos 1–4 (ver "Notas externas").
+4. Retomá según `status` (no rehagas pasos ya aprobados):
 
 | status | Siguiente paso |
 |---|---|
-| `planned` | 1. brief |
+| `planned` | 1. brief (externa: 1. importar) |
 | `briefed` | 2. draft |
 | `drafted` / `validated` | 3. validate + fact-check |
 | `fact-checked` | 4. imágenes |
@@ -54,6 +57,22 @@ Nunca `publish_entry` ni ninguna mutation `publish*`: el post termina en DRAFT y
 5. **Hygraph** → skill `blog-to-hygraph`. Hace lecturas y dry runs, y frena en **🛑 GATE 4** antes de la PRIMERA escritura
    (createAsset → upload presignado a S3 del webp local). Termina en DRAFT, roundtrip por hash (`npm run blog:roundtrip`
    si hay `HYGRAPH_TOKEN` con lectura DRAFT; si no, visual y reportado como "roundtrip no automatizado") y `status: hygraph-draft`.
+
+## Notas externas (`origin: external`)
+
+Mismos gates y mismo final (DRAFT en Hygraph, nunca publica). Cambia esto:
+
+1. **Importar** en vez de brief + draft → skill `blog-import`: pasa `inbox/<slug>.md` a `drafts/<slug>.md` sin
+   reescribir la nota. **🛑 GATE 1** = importación (frontmatter, cambios de formato/links/metaTitle, funciones de
+   la app a confirmar). Con el sí → `status: drafted`.
+2. —
+3. **Validate + fact-check**: igual que arriba, pero el fact-checker corre en **modo externo**: pasale el path del
+   draft y la palabra `externo` (no le pases la fuente de verdad). Verifica los datos contra los links de
+   `## Fuentes oficiales` de la nota. El warning `external` de validate es esperado. Con `Bloquea: sí`, **no
+   reescribas el dato**: llevalo al GATE 2 para que el humano lo apruebe, lo corrija o lo consulte con el autor.
+4. **Imágenes**: la escena sale de `# Prompt de portada` del inbox (ver `blog-images`).
+5. **Hygraph**: igual. `date` del draft = fecha de publicación de la ficha. Si el autor pidió dejarla
+   programada, recordáselo al humano en el cierre: el pipeline no programa ni publica.
 
 ## Estado
 

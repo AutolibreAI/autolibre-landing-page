@@ -35,6 +35,7 @@ Las reglas viven en `scripts/blog/lib/rules.ts`; no las dupliques ni las "interp
    | `links` | Internos solo a posts `published`; externos https. |
    | `alt` / `images` | Alt no vacío; toda `![](…)` declarada en `images`. |
    | `plan` / `slug` | Slug = archivo = plan; si está `blockedBy`, STOP. |
+   | `external` | Nota externa sin links https en `## Fuentes oficiales`: pedíselos al humano; no los inventes. |
 3. Re-validá. Si al 3er intento sigue en rojo → STOP y mostrale al humano los errores restantes.
    NUNCA edites `scripts/blog/*` para que pase.
 
@@ -43,5 +44,6 @@ Las reglas viven en `scripts/blog/lib/rules.ts`; no las dupliques ni las "interp
 - `src-mixed`: el fact-checker tiene que confirmar que el claim cae en la parte ✅.
 - `src-age`: fuente verificada hace > 90 días → mencionarlo en el GATE 2.
 - `metaDescription` fuera de 70–155, `words` < 600: corregí si es razonable.
+- `external`: nota externa (`origin: external` en plan.yaml) sin fuente de verdad. Es esperado; el fact-check va en modo externo.
 
 Con exit 0: `status: validated` en plan.yaml y seguí con el fact-check (`blog-fact-checker`).

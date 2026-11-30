@@ -17,6 +17,8 @@ metadata:
   checklist). No lo reescribas acá ni lo "mejores". El script parsea el bloque ```text``` de `## Prompt base`:
   no le cambies la estructura.
 - Escena: `cover.concept` de `content-pipeline/briefs/<slug>.yaml` (1 oración en inglés).
+  Nota externa (`origin: external`, sin brief): sale de `# Prompt de portada` de `content-pipeline/inbox/<slug>.md`.
+  Ese prompt trae el estilo completo; a `--scene` pasale SOLO lo de `Scene:` y `Setting:` (el estilo lo pone style.md).
 - `NANOBANANA_API_KEY` en `.env` o `.env.local` (el script los carga solo). Si falta, exit 2 → STOP y pedísela al humano.
 
 ## Flujo (Nano Banana = Gemini image API, `scripts/blog/generate-image.ts`)

@@ -292,6 +292,17 @@ Un post nuevo es una entrada más en `plan.yaml`. Antes de agregarla:
    ```
 3. Commit (`chore(blog): sumar <slug> al plan de contenido`) y después `/blog-post <slug>`.
 
+### B8b. Cargar una nota externa (escrita por el equipo)
+
+Cuando la nota ya viene escrita (por ejemplo, las que manda Nicolás por mail con la ficha para Hygraph):
+
+1. Guardá la nota en `content-pipeline/inbox/<slug>.md` con tres secciones: `# Ficha`, `# Prompt de portada (Nano Banana)` y `# Nota` (el texto en el Markdown del pipeline, con los links internos como `/blog/<categoría>/<slug>`).
+2. Sumala a `plan.yaml` como cualquier post, con `origin: external` y `sourceIds: []`.
+3. Corré `/blog-post <slug>`. En vez de brief y draft, la skill `blog-import` pasa la nota al draft sin reescribirla. El GATE 1 te muestra qué cambió (formato, links, metaTitle) y qué funciones de la app hay que confirmar.
+4. El fact-check corre contra los links de "Fuentes oficiales" de la nota, no contra la fuente de verdad. El resto del flujo (portada, Hygraph, publicar a mano) es igual.
+
+Publicalas en orden de fecha: si una nota linkea a otra, el validador frena hasta que la otra esté `published`.
+
 ### B9. Problemas comunes
 
 | Síntoma | Qué pasa | Qué hacer |

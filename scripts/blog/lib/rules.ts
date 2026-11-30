@@ -12,6 +12,7 @@ import { daysBetween, type SourceEntry } from "./sources.ts";
  */
 
 export const FAQ_HEADING = "Preguntas frecuentes";
+export const SOURCES_HEADING = "Fuentes oficiales";
 export const META_TITLE_MAX = 48;
 export const META_DESCRIPTION_RANGE = [70, 155] as const;
 export const MIN_WORDS = 600;
@@ -92,7 +93,11 @@ function chars(text: string): number {
 }
 
 /** Lee y valida la forma del frontmatter. Devuelve `null` si falta algo imprescindible. */
-function readFrontmatter(data: Record<string, unknown>, errors: Issue[]): DraftFrontmatter | null {
+function readFrontmatter(
+  data: Record<string, unknown>,
+  errors: Issue[],
+  options: { readonly external: boolean },
+): DraftFrontmatter | null {
   const required = ["title", "slug", "metaTitle", "metaDescription", "excerpt", "category", "reviewedAt"] as const;
   const values: Record<string, string> = {};
   for (const key of required) {
@@ -104,7 +109,10 @@ function readFrontmatter(data: Record<string, unknown>, errors: Issue[]): DraftF
   if (!tags) errors.push({ rule: "frontmatter", message: "`tags` tiene que ser una lista" });
 
   const sourceIds = strList(data.sourceIds);
-  if (!sourceIds || sourceIds.length === 0) {
+  if (!sourceIds) {
+    errors.push({ rule: "frontmatter", message: "`sourceIds` tiene que ser una lista" });
+  } else if (sourceIds.length === 0 && !options.external) {
+    // Las notas externas (`origin: external` en plan.yaml) no pasan por la fuente de verdad.
     errors.push({ rule: "frontmatter", message: "`sourceIds` tiene que ser una lista no vacía" });
   }
 
@@ -208,6 +216,25 @@ export function faqQuestions(blocks: readonly Block[], heading: string = FAQ_HEA
   return found ? questions : null;
 }
 
+/** `href` de los links que caen dentro de la sección `## <heading>` (hasta el próximo `##`). */
+function sectionLinks(parsed: ParsedMarkdown, heading: string): string[] {
+  const target = normalizeHeading(heading);
+  let start: number | null = null;
+  let end = Number.POSITIVE_INFINITY;
+  for (const block of parsed.blocks) {
+    if (block.kind !== "heading" || block.level !== 2) continue;
+    if (start === null) {
+      if (normalizeHeading(inlineText(block.inlines)) === target) start = block.line;
+    } else {
+      end = block.line;
+      break;
+    }
+  }
+  if (start === null) return [];
+  const from = start;
+  return parsed.links.filter((link) => link.line > from && link.line < end).map((link) => link.href);
+}
+
 export function validateDraft(input: ValidationInput): ValidationResult {
   const errors: Issue[] = [];
   const warnings: Issue[] = [];
@@ -218,7 +245,10 @@ export function validateDraft(input: ValidationInput): ValidationResult {
   const parsed = parseMarkdown(fm.body, fm.bodyLine);
   for (const issue of parsed.errors) errors.push({ rule: "subset", message: issue.message, line: issue.line });
 
-  const frontmatter = fm.error ? null : readFrontmatter(fm.data, errors);
+  // El origen del post sale de plan.yaml (no del draft): una nota externa puede no citar la fuente de verdad.
+  const declaredSlug = fm.error ? "" : str(fm.data.slug);
+  const external = declaredSlug !== "" && findPost(input.plan, declaredSlug)?.origin === "external";
+  const frontmatter = fm.error ? null : readFrontmatter(fm.data, errors, { external });
 
   // --- Slug y plan -------------------------------------------------------
   const fileSlug = path.basename(input.file).replace(/\.md$/i, "");
@@ -346,6 +376,23 @@ export function validateDraft(input: ValidationInput): ValidationResult {
     if (href.startsWith("/")) continue;
     if (!href.startsWith("https://")) {
       errors.push({ rule: "links", line: link.line, message: `link "${href}": los externos tienen que ser https:// y los internos empezar con /` });
+    }
+  }
+
+  // --- Nota externa: sin fuente de verdad, las fuentes oficiales son obligatorias ---
+  if (external) {
+    const officialLinks = sectionLinks(parsed, SOURCES_HEADING).filter((href) => href.startsWith("https://"));
+    if (officialLinks.length === 0) {
+      errors.push({
+        rule: "external",
+        message: `nota externa sin links https en "## ${SOURCES_HEADING}": sin fuente de verdad, son el único respaldo de los datos`,
+      });
+    }
+    if (frontmatter && frontmatter.sourceIds.length === 0) {
+      warnings.push({
+        rule: "external",
+        message: `nota externa: los datos no se validan contra la fuente de verdad; el fact-checker los contrasta con "## ${SOURCES_HEADING}"`,
+      });
     }
   }
 
