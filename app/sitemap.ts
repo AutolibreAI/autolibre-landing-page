@@ -107,8 +107,20 @@ const routes = [
   priority: number;
 }[];
 
-/** `lastModified` de un perfil cuando el backend no manda `updatedAt`: el último cambio de su copy (vocabulario "presupuesto", 2026-11-27). */
-const PARTNER_PROFILES_FALLBACK_DATE = "2026-11-27";
+/**
+ * Piso del `lastModified` de los perfiles: el deploy en que pasaron de
+ * `noindex` a `index` (2026-11-30, cambio del 2026-11-24). Google los
+ * rastreó con `noindex` en octubre, y un `updatedAt` anterior a esa visita le
+ * decía que nada había cambiado, así que no volvía. También es la fecha de
+ * los perfiles sin `updatedAt`. Nunca la del build: le diría a Google que
+ * todos cambiaron en cada deploy.
+ */
+const PARTNER_PROFILES_MIN_DATE = "2026-11-30";
+
+/** La más reciente entre la edición del negocio y el piso. Fechas ISO 8601: se comparan como texto. */
+function partnerLastModified(updatedAt: string | null | undefined): string {
+  return updatedAt && updatedAt > PARTNER_PROFILES_MIN_DATE ? updatedAt : PARTNER_PROFILES_MIN_DATE;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Mientras el blog no es público (`lib/blog/visibility.ts`), ni el listado
@@ -160,8 +172,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // indexan, sin depender de `indexable` del backend). Salen del directorio
   // completo (cacheado 1 h, el mismo que usa `/proveedores`). `lastModified`:
   // la última edición del negocio que manda el backend (`updatedAt`), estable
-  // entre deploys; si no viene, la fecha fija del rediseño (nunca la del
-  // build: le diría a Google que todos cambiaron en cada deploy). Si el
+  // entre deploys, con piso en `PARTNER_PROFILES_MIN_DATE`. Si el
   // backend falla, el sitemap sale igual sin ellos. Los slugs reservados (ej.
   // `registro`) no son perfiles: esa URL es otra página.
   const partners = await fetchAllPartners().catch((error: unknown) => {
@@ -172,7 +183,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((partner) => !RESERVED_PROFILE_SLUGS.includes(partner.slug))
     .map((partner) => ({
       url: `${siteConfig.url}${partnerPath(partner.slug)}`,
-      lastModified: partner.updatedAt ?? PARTNER_PROFILES_FALLBACK_DATE,
+      lastModified: partnerLastModified(partner.updatedAt),
       changeFrequency: "monthly" as const,
       priority: 0.5,
     }));
