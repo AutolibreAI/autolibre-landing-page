@@ -68,7 +68,7 @@ Sin esto no se puede demostrar qué movió la aguja.
 - [x] **S** · Reenviar el sitemap en Search Console y pedir inspección de algunos perfiles de proveedor (2026-11-30, a mano: el MCP `gsc` es de solo lectura). Pedida la indexación de las 3 notas y de `/proveedores`.
 - [x] **S** · Conseguir acceso a Search Console (MCP `gsc`, propiedad `sc-domain:autolibre.ai`).
 - [ ] **S** · Exportar de Vercel Analytics el desglose del bounce por página, referrer y dispositivo.
-- [ ] **S** · Armar en PostHog el tablero de conversión por página de entrada y por canal.
+- [x] **S** · Armar en PostHog el tablero de conversión por página de entrada y por canal (2026-11-30: tablero "Conversión web", https://us.posthog.com/project/607170/dashboard/2434358).
 - [x] **S** · Trackear clicks a aliados del carrusel, incluido el banner de publicidad (evento `ally_clicked`).
 - [x] **S** · Trackear las tiendas del footer (`app_store_clicked`, `placement: "footer"`).
 - [x] **S** · Trackear el envío de los formularios de soporte y de eliminar cuenta (`support_submitted`, `account_deletion_submitted`).
@@ -208,3 +208,4 @@ Cada ítem L va con su propio SDD.
 | 2026-11-30 | Title y description nuevos de 8 notas; VTV, multas y licencia retenida publicadas en Hygraph | Medir el 2026-12-27 junto con la Disposición |
 | 2026-11-30 | Deploy a producción; sitemap reenviado e indexación pedida a mano | Sitemap: 36 de 202 URLs indexadas (última descarga 24/11). Los perfiles de proveedor están "Descubierta: actualmente sin indexar" y sin página de referencia: Google no les encuentra links internos. `/proveedores` no se rastreaba desde el 24/11 |
 | 2026-11-30 | Causa de los perfiles sin indexar: tenían `noindex` hasta el 24/11 (`9640bd8`), Google los rastreó así en octubre y el `lastmod` del sitemap (el `updatedAt` del backend, a veces anterior a ese rastreo) no le avisaba del cambio. Piso de `lastmod` 2026-11-30 en los perfiles (`app/sitemap.ts`) | Requiere deploy y reenviar el sitemap. Re-inspeccionar una muestra de perfiles a 1-2 semanas |
+| 2026-11-30 | Tablero "Conversión web" en PostHog (6 insights). Conversión = sesiones con click a tienda, WhatsApp, pedido enviado, alta o reclamo de negocio sobre sesiones con pageview | 30 días: `/` 29,9%, `/pedido` 14,9%, `/proveedores/registro` 1,5%, notas del blog ~0%. Semanal: ~24% en octubre, 6,7% la semana del 22/11. Los clicks a tienda del hero (57-105 por semana) desaparecen con el rediseño del 24/11. Embudo del pedido: 50 empiezan, 12 llegan al paso 2 (24%), 6 envían |
