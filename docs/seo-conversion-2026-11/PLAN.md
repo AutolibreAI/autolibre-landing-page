@@ -39,24 +39,24 @@ Otros datos de base:
 
 ---
 
-## Preguntas abiertas (bloquean la Fase 2)
+## Preguntas abiertas (respondidas el 2026-11-27)
 
 > Respondidas por el owner el 2026-11-27: todo el país con foco en AMBA y corredor norte; se atiende todo tipo de vehículo; SAS en formación (sin razón social todavía); AutoLibre responde 24/7, siempre en el día; no vende seguros, deriva a Intēgrity (único aliado de seguros); recomendaciones con algoritmo determinístico (distancia, rubros, especialidades, precios, horarios y disponibilidad, puntuación); la app ya tiene deuda de patente, turnos VTV y aviso de vencimiento de licencia; OBD2 "desde $10.000" vigente; proveedores conocidos por WhatsApp, teléfono y visitas. Modelo de negocio (aclarado el mismo día, ya reflejado en `lib/content/providers-plans.ts` y `PRODUCT.md`): no hay planes de suscripción; el registro es gratis, el primer trabajo también, y desde el segundo AutoLibre cobra ARS 20.000 por trabajo (mecánica), o un pack de 3 trabajos por ARS 50.000. `/proveedores/planes` queda: es la página de precios y packs. Los banners de los proveedores se publican gratis, con el mismo fee si traen un cliente. Pagar no cambia el lugar en las recomendaciones. Las recomendaciones salen del algoritmo y también del asistente con IA de la app.
 
-- [ ] ¿Los pedidos funcionan solo en AMBA? ¿Los +150 proveedores están todos ahí?
-- [ ] ¿Se atienden motos por el pedido web? ¿Y camionetas o utilitarios?
-- [ ] ¿Cuál es la razón social real (con CUIT y domicilio) para Términos, Privacidad y schema?
-- [ ] ¿Se puede publicar cómo se financia AutoLibre (planes de proveedores, publicidad de aliados)?
-- [ ] "En el día": ¿es la respuesta de AutoLibre o las propuestas de los talleres? ¿Qué días y horario?
-- [ ] ¿Seguros se ofrece o no? ¿Qué relación hay con Intēgrity?
+- [x] ¿Los pedidos funcionan solo en AMBA? ¿Los +150 proveedores están todos ahí?
+- [x] ¿Se atienden motos por el pedido web? ¿Y camionetas o utilitarios?
+- [x] ¿Cuál es la razón social real (con CUIT y domicilio) para Términos, Privacidad y schema?
+- [x] ¿Se puede publicar cómo se financia AutoLibre (planes de proveedores, publicidad de aliados)?
+- [x] "En el día": ¿es la respuesta de AutoLibre o las propuestas de los talleres? ¿Qué días y horario?
+- [x] ¿Seguros se ofrece o no? ¿Qué relación hay con Intēgrity?
 
 Secundarias:
 
-- [ ] ¿Quién recomienda proveedores: una IA, el equipo, o ambos? ¿Con qué criterio?
-- [ ] ¿La consulta de deuda de patente y los turnos de VTV están en la app hoy? ¿Avisa el vencimiento de la licencia?
-- [ ] ¿Sigue vigente el "desde $10.000" del adaptador OBD2?
-- [ ] ¿Qué relación tienen los aliados con AutoLibre (publicidad paga, comisión, acuerdo sin dinero)?
-- [ ] ¿Los proveedores se verifican de alguna forma publicable?
+- [x] ¿Quién recomienda proveedores: una IA, el equipo, o ambos? ¿Con qué criterio?
+- [x] ¿La consulta de deuda de patente y los turnos de VTV están en la app hoy? ¿Avisa el vencimiento de la licencia?
+- [x] ¿Sigue vigente el "desde $10.000" del adaptador OBD2?
+- [x] ¿Qué relación tienen los aliados con AutoLibre (publicidad paga, comisión, acuerdo sin dinero)?
+- [x] ¿Los proveedores se verifican de alguna forma publicable?
 
 ---
 
@@ -101,7 +101,8 @@ No dependen de decisiones de producto.
 - [x] **S** · `aria-labelledby` e `id` en el `<h1>` de `/support` y `/eliminar-cuenta`.
 - [x] **S** · Skip link "Saltar al contenido" en el layout (`LAYOUT_IDS.main = "contenido"`).
 - [ ] **S** · `@id` propio del `webPageSchema` en `/proveedores?pagina=N` (hoy sigue con `/proveedores#webpage`).
-- [ ] **S** · Mejorar el CTR del cluster "disposición 12/2026" (~700 impresiones en posición 3-7, CTR 2-10%): title y description de la nota. Cargado en Hygraph como borrador (2026-11-27, hash verificado); falta publicar y medir el CTR a 2-4 semanas.
+- [x] **S** · Mejorar el CTR del cluster "disposición 12/2026" (~700 impresiones en posición 3-7, CTR 2-10%): title y description de la nota. Publicada el 2026-11-27; medir el CTR el 2026-12-27.
+- [ ] **S** · Title y description de 8 notas del blog orientados a las búsquedas de Search Console (`9e8980a`). VTV, multas y licencia retenida: cargadas y publicadas en Hygraph el 2026-11-30. GNC, patente, licencia digital, cédula y denuncia de venta: esperan a la medición del 2026-12-27.
 - [x] **M** · Extender `blog-to-hygraph` para actualizar posts ya publicados (`updatePost` con dry_run y roundtrip; `npm run blog:payload -- <draft> --update`).
 
 **Cómo se mide:** páginas indexadas e impresiones en Search Console, a 2-4 semanas del deploy.
@@ -110,28 +111,28 @@ No dependen de decisiones de producto.
 
 ## Fase 2: un solo mensaje
 
-> 2026-11-27, sin commitear: hechas la fuente única (`lib/content/product-facts.ts`), la definición única, la cobertura, los Términos sin "Early Access" (`lib/content/terminos.ts`, falta revisión legal y datos de la SAS), la limpieza de la FAQ, el glosario, las etiquetas (salvo el link del footer), `llms.txt` y `PRODUCT.md`. Pendientes: `<h1>` del Home y de `/descarga` y `/sobre-nosotros`, vocabulario, footer en dos columnas, generador de `llms.txt`.
+> 2026-11-27, commit `f7007f7`: hechas la fuente única (`lib/content/product-facts.ts`), la definición única, la cobertura, los Términos sin "Early Access" (`lib/content/terminos.ts`, falta revisión legal y datos de la SAS), la limpieza de la FAQ, el glosario, las etiquetas (salvo el link del footer), `llms.txt` y `PRODUCT.md`. Pendientes: `<h1>` del Home y de `/descarga` y `/sobre-nosotros`, vocabulario, footer en dos columnas, generador de `llms.txt`.
 
-Lo que más pesa para GEO. Bloqueada por las preguntas abiertas.
+Lo que más pesa para GEO.
 
-- [ ] **M** · Fuente única de verdad en `lib/content/`: definición de AutoLibre, cobertura, lista de funciones y cifras, de la que salgan FAQ, schema, `llms.txt` y metas.
-- [ ] **M** · Reescribir Términos con legal: sacar "Early Access" y "Lista de espera", sumar pedidos, proveedores y planes (`app/terminos/page.tsx`).
-- [ ] **S** · Unificar la cobertura en todo el sitio y expandir "AMBA" una vez por página (`lib/content/home.ts`, `presupuesto.ts`, `providers-directory.ts`, `lib/seo/schema.ts:78`).
+- [x] **M** · Fuente única de verdad en `lib/content/`: definición de AutoLibre, cobertura, lista de funciones y cifras, de la que salgan FAQ, schema, `llms.txt` y metas.
+- [ ] **M** · Reescribir Términos con legal: sacar "Early Access" y "Lista de espera", sumar pedidos, proveedores y planes (`app/terminos/page.tsx`). Texto reescrito en `lib/content/terminos.ts`; falta la revisión legal y los datos de la SAS.
+- [x] **S** · Unificar la cobertura en todo el sitio y expandir "AMBA" una vez por página (`lib/content/home.ts`, `presupuesto.ts`, `providers-directory.ts`, `lib/seo/schema.ts:78`).
 - [ ] **S** · Resolver auto vs. moto: decirlo en bajada, FAQ y `llms.txt`, o sacar la rotación del `<h1>`.
 - [ ] **S** · `<h1>` del Home con palabras de búsqueda; el eslogan pasa a `<p>` eyebrow (`lib/content/home.ts`, `components/sections/home/home-hero.tsx`).
 - [ ] **S** · `<h1>` propio para `/descarga` y `/sobre-nosotros` (hoy repiten el eslogan).
 - [ ] **S** · Bajada del Home sin jerga: decir qué se pide y qué se recibe.
-- [ ] **M** · Limpiar la FAQ: quitar "diez veces menos" y los "garantiza", pasar a futuro la función no lanzada (`lib/content/faq.ts:100`, `:130`, `:153`, `:213`), verificar el claim de OBD-II por ley (`:118`), fechar o quitar el precio del adaptador (`:124`).
-- [ ] **M** · Reescribir las FAQ del pedido para que cada respuesta nombre el sujeto y se entienda sola (`lib/content/home.ts:290-317`, `presupuesto.ts:324-345`).
-- [ ] **S** · Unificar "¿hace falta la app?" (`lib/content/faq.ts:165`).
-- [ ] **S** · Una sola versión sobre seguros en FAQ y `llms.txt`.
-- [ ] **M** · Una etiqueta por acción: hoy hay siete para pedir y ocho para sumar un negocio.
-- [ ] **M** · Glosario aplicado: adaptador/escáner OBD2, "impuesto de patente" para el tributo, "historial clínico", AutoLibre vs. AutoLibre.AI, "+150" vs. "700+".
+- [x] **M** · Limpiar la FAQ: quitar "diez veces menos" y los "garantiza", pasar a futuro la función no lanzada (`lib/content/faq.ts:100`, `:130`, `:153`, `:213`), verificar el claim de OBD-II por ley (`:118`), fechar o quitar el precio del adaptador (`:124`).
+- [x] **M** · Reescribir las FAQ del pedido para que cada respuesta nombre el sujeto y se entienda sola (`lib/content/home.ts:290-317`, `presupuesto.ts:324-345`).
+- [x] **S** · Unificar "¿hace falta la app?" (`lib/content/faq.ts:165`).
+- [x] **S** · Una sola versión sobre seguros en FAQ y `llms.txt`.
+- [ ] **M** · Una etiqueta por acción: hoy hay siete para pedir y ocho para sumar un negocio. Unificadas en "Hacé tu pedido" y "Sumá tu negocio" (`f7007f7`); quedan "Pedir presupuesto" y "Registrá tu negocio" en algunos botones contextuales.
+- [x] **M** · Glosario aplicado: adaptador/escáner OBD2, "impuesto de patente" para el tributo, "historial clínico", AutoLibre vs. AutoLibre.AI, "+150" vs. "700+".
 - [ ] **M** · Generar `llms.txt` desde un route handler con las categorías y posts reales (`app/llms.txt/route.ts`).
 - [ ] **S** · Footer en dos columnas: "Para tu auto" y "Para tu negocio" (`lib/content/site.ts:198-205`).
 - [ ] **S** · `<h1>` del directorio orientado al conductor (`lib/content/providers-directory.ts:24`).
 - [ ] **M** · Aclarar los planes: definir "pedidos compatibles", unificar unidades de la tabla (`lib/content/providers-plans.ts`).
-- [ ] **S** · FAQs nuevas: por qué es gratis, cómo se eligen los proveedores, qué pasa con mis datos.
+- [x] **S** · FAQs nuevas: por qué es gratis, cómo se eligen los proveedores, qué pasa con mis datos.
 - [ ] **S** · Erratas y registro: `lib/content/faq.ts:58`, `:130`, `:147`, `:153`.
 - [x] **M** · Validar contra Search Console el cambio de vocabulario ("presupuestos" y "talleres" en lugar de "propuestas" y "proveedores") antes de aplicarlo en todo el sitio. Decidido por el owner el 2026-11-27: presupuestos ("proveedores" queda como está; ver `docs/rediseno-2026-11/DECISIONES.md`).
 
@@ -201,4 +202,7 @@ Cada ítem L va con su propio SDD.
 | 2026-11-26 | Auditoría completa (solo lectura) | Línea de base de arriba |
 | 2026-11-27 | Línea de base de Search Console (2026-10-30 a 2026-11-27) | 316 clicks, 23.391 impresiones, CTR 1,35%, posición media 7,4. Marca ("autolibre", "autolibre ai", "auto libre"): 50 clicks |
 | 2026-11-27 | Fase 0 (tracking) y Fase 1 (SEO técnico) en código, sin deploy | Pendiente de medir tras el deploy |
+| 2026-11-27 | Fase 2 (un solo mensaje) en código, sin deploy (`f7007f7`) | Pendiente de medir tras el deploy |
 | 2026-11-27 | Nota Disposición 12/2026: title, description, PDF y alcance corregidos; publicada y con indexación solicitada | Base 30/10-27/11: 43 clics, 824 impresiones, CTR 5,2%. **Revisar el 2026-12-27** comparando 28/11-27/12 contra la base (`compare_search_periods`, dimensión query, filtrando la página) |
+| 2026-11-30 | Vocabulario: "presupuestos" en lugar de "propuestas" en todo el sitio, sin deploy (`2a2d498`) | Pendiente de medir tras el deploy |
+| 2026-11-30 | Title y description nuevos de 8 notas; VTV, multas y licencia retenida publicadas en Hygraph | Medir el 2026-12-27 junto con la Disposición |
