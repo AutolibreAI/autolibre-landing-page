@@ -206,8 +206,10 @@ export function AlliesCarousel({ heading, slides, label, adLabel, prevLabel, nex
 
         {/* Fondo oscuro translúcido: el rótulo cae sobre fondos de marca
             distintos (y sobre una foto en La Esquina del Neumático), así se
-            lee igual sobre todos. `pointer-events-none`: no tapa el link. */}
-        <p className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-0.5 text-xs font-semibold text-white">
+            lee igual sobre todos. `/70` y no `/45`: sobre una zona blanca de
+            la foto, `/45` daba 3.35:1 (falla AA en texto de 12px); `/70` da
+            8.5:1 en el peor caso. `pointer-events-none`: no tapa el link. */}
+        <p className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/70 px-2.5 py-0.5 text-xs font-semibold text-white">
           {adLabel}
         </p>
       </div>

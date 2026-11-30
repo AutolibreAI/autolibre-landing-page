@@ -158,7 +158,9 @@ function Asistir24Slide({ slide }: { readonly slide: Asistir24SlideData }) {
         <div className="flex w-full flex-col justify-center gap-3 py-6 sm:gap-5 sm:py-12 md:py-14 banner:py-6">
           <div className="flex items-center gap-3">
             <AutoLibreMark />
-            <span aria-hidden="true" className="font-display text-lg font-semibold text-white/50">
+            {/* `/80`: con `/50` daba 2.73:1 sobre el azul (Lighthouse mide
+                el contraste aunque sea `aria-hidden`); `/80` da 4.64:1. */}
+            <span aria-hidden="true" className="font-display text-lg font-semibold text-white/80">
               ×
             </span>
             <Image
@@ -220,7 +222,8 @@ function SinFotomultasSlide({ slide }: { readonly slide: SinFotomultasSlideData 
               sizes="140px"
               className="h-6 w-auto object-contain"
             />
-            <span aria-hidden="true" className="font-display text-lg font-semibold text-white/40">
+            {/* `/70`: con `/40` daba 3.82:1 sobre #14171F; `/70` da 9.17:1. */}
+            <span aria-hidden="true" className="font-display text-lg font-semibold text-white/70">
               ×
             </span>
             <AutoLibreMark />
