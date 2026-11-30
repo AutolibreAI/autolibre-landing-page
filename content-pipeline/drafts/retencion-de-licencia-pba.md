@@ -1,8 +1,8 @@
 ---
 title: "Me retuvieron la licencia en un control en PBA: qué hacer"
 slug: retencion-de-licencia-pba
-metaTitle: "Me retuvieron la licencia en PBA: qué hacer"
-metaDescription: "Si te retuvieron la licencia en Provincia, podés manejar 30 días con la Boleta de Citación. Cómo recuperarla en el juzgado y qué pasa a los 90 días."
+metaTitle: "Licencia retenida en PBA: cómo recuperarla"
+metaDescription: "En PBA podés manejar hasta 30 días corridos con la Boleta de Citación. Cómo recuperar la licencia retenida en el juzgado y qué pasa a los 90 días."
 excerpt: "Qué podés hacer si te retuvieron la licencia en un control en Provincia: cuánto tiempo manejás con la Boleta de Citación, cómo recuperarla y qué plazos no se te pueden pasar."
 category: tramites-y-documentacion
 tags: [licencia-de-conducir, provincia-de-buenos-aires]

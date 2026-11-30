@@ -1,8 +1,8 @@
 ---
 title: "Licencia digital en Mi Argentina: dónde vale y dónde no"
 slug: licencia-digital-mi-argentina
-metaTitle: "Licencia digital en Mi Argentina: dónde vale"
-metaDescription: "Qué validez tiene la licencia de Mi Argentina, cómo la controlan con el QR, qué pasa sin señal y por qué una foto del registro no alcanza."
+metaTitle: "Licencia de Mi Argentina: ¿es válida? Dónde vale"
+metaDescription: "Según Nación, la licencia de Mi Argentina vale como la física: el agente escanea el QR. La duda en PBA, qué pasa sin señal y por qué una foto no alcanza."
 excerpt: "La licencia digital de Mi Argentina tiene la misma validez que la física. Cómo la controlan, qué pasa sin señal, por qué una foto no alcanza y la duda en Provincia."
 category: tramites-y-documentacion
 tags: [licencia-de-conducir, caba, provincia-de-buenos-aires]

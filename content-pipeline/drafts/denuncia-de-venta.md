@@ -1,8 +1,8 @@
 ---
 title: "Denuncia de venta: qué hacer si vendiste el auto y no lo transfirieron"
 slug: denuncia-de-venta
-metaTitle: "Denuncia de venta del auto: cómo hacerla"
-metaDescription: "Si vendiste el auto y el comprador no lo transfirió, la denuncia de venta te libera de la responsabilidad civil desde que la presentás. Cómo hacerla."
+metaTitle: "Denuncia de venta: cómo iniciarla online"
+metaDescription: "Denuncia de venta: si vendiste el auto y no lo transfirieron, se inicia online en la DNRPA y te libera de la responsabilidad civil desde que la presentás."
 excerpt: "Mientras la transferencia no se inscriba, seguís respondiendo por el auto que vendiste. Qué es la denuncia de venta, cómo se hace y qué pasa con las multas."
 category: compra-y-venta
 tags: [multas]

@@ -1,8 +1,8 @@
 ---
 title: "Auto con GNC: oblea y prueba hidráulica al día"
 slug: gnc-oblea-y-prueba-hidraulica
-metaTitle: "GNC: oblea anual y prueba hidráulica"
-metaDescription: "Qué controles tiene que tener al día un auto con GNC: la revisión anual con oblea, la prueba hidráulica del cilindro cada 5 años y qué pasa sin oblea."
+metaTitle: "Prueba hidráulica de GNC y oblea: cada cuánto"
+metaDescription: "La prueba hidráulica del cilindro de GNC se hace cada 5 años y la revisión con oblea, cada año. Sin oblea vigente no podés cargar GNC."
 excerpt: "Los dos controles del equipo de GNC: la revisión anual que te da la oblea para cargar y la revisión del cilindro con prueba hidráulica cada 5 años."
 category: gnc-y-combustible
 tags: [gnc, vencimientos]

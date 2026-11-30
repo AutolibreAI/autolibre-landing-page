@@ -1,8 +1,8 @@
 ---
 title: "Patente del auto en PBA y CABA: a quién se paga y cuándo vence"
 slug: patente-del-auto-pba-caba
-metaTitle: "Patente del auto en PBA y CABA: quién la cobra"
-metaDescription: "Quién cobra la patente en Provincia (ARBA o municipio) y en CABA (AGIP), cómo son las cuotas 2026, qué descuentos hay y qué pasa si no pagás."
+metaTitle: "Patente en PBA y CABA: ARBA, AGIP y cuotas 2026"
+metaDescription: "En PBA la patente la cobra ARBA los primeros 10 años y después el municipio; en CABA, AGIP. Cuotas 2026, descuentos en CABA y qué pasa si no pagás."
 excerpt: "A quién le pagás la patente según dónde está radicado tu auto, cómo se reparten las cuotas en 2026, los descuentos y exenciones confirmados en CABA y qué pasa si la debés."
 category: tramites-y-documentacion
 tags: [patente, caba, provincia-de-buenos-aires, vencimientos]

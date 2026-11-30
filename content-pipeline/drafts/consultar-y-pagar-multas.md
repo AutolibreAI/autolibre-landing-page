@@ -1,8 +1,8 @@
 ---
 title: "Cómo consultar y pagar multas de tránsito (con descuento)"
 slug: consultar-y-pagar-multas
-metaTitle: "Consultar y pagar multas en CABA y Provincia"
-metaDescription: "Dónde ver tus multas en CABA y Provincia, cómo pagarlas con el 50% del pago voluntario, cuánto vale la UF y qué hacer si el pago no se acredita."
+metaTitle: "Multas CABA y PBA: cómo consultarlas y pagarlas"
+metaDescription: "Dónde consultar tus multas en CABA (con DNI o patente) y en Provincia, cómo pagarlas con 50% de descuento y cuándo hay cuotas en Provincia."
 excerpt: "Dónde consultar tus multas de tránsito en CABA y Provincia, cómo aprovechar el 50% de descuento del pago voluntario y qué hacer si no llegaste a tiempo."
 category: tramites-y-documentacion
 tags: [multas, caba, provincia-de-buenos-aires]

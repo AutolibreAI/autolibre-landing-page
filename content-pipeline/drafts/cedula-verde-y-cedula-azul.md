@@ -1,8 +1,8 @@
 ---
 title: "Cédula verde y cédula azul: quién puede manejar tu auto"
 slug: cedula-verde-y-cedula-azul
-metaTitle: "Cédula verde y azul: quién maneja tu auto"
-metaDescription: "Cualquiera con licencia vigente puede manejar tu auto si lleva la cédula verde. Qué pasó con la cédula azul, si la verde vence y cómo autorizar a alguien."
+metaTitle: "Cédula verde: no vence, y la azul ya no se exige"
+metaDescription: "La cédula verde no vence y la azul ya no se exige: cualquiera con licencia vigente puede manejar tu auto si la lleva. Cómo autorizar a alguien."
 excerpt: "La cédula azul ya no es obligatoria y la verde no vence: quién puede manejar tu auto, cuándo la cédula deja de servir y cómo autorizar a alguien desde Mi Argentina."
 category: tramites-y-documentacion
 tags: [cedula]

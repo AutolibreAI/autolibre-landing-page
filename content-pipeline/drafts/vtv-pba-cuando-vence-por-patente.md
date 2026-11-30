@@ -1,8 +1,8 @@
 ---
 title: "VTV en Provincia de Buenos Aires: cuándo vence según tu patente"
 slug: vtv-pba-cuando-vence-por-patente
-metaTitle: "VTV en Provincia: cuándo vence según la patente"
-metaDescription: "Qué mes te vence la VTV en Provincia según el último número de la patente, cuándo hacés la primera con un 0 km y por qué el turno no te habilita."
+metaTitle: "Cuándo vence la VTV en PBA según tu patente"
+metaDescription: "En PBA la VTV vence en el mes que marca el último número de la patente: terminada en 1, noviembre; en 0, octubre. Tabla completa y qué pasa con un 0 km."
 excerpt: "El calendario de la VTV bonaerense por último número de patente, la primera verificación del 0 km, si es anual o cada 2 años y qué pasa si la hacés antes o vencida."
 category: tramites-y-documentacion
 tags: [vtv, provincia-de-buenos-aires, vencimientos]
