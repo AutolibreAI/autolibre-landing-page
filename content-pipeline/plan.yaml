@@ -36,6 +36,7 @@ posts:
     status: published
     blockedBy: null
     hygraphId: cmuog0ax71fpv07n0b4c8rhqy
+    updatedAt: 2026-11-30
 
   - slug: licencia-vencida-como-renovar
     title: "Licencia de conducir vencida: cómo renovarla en PBA y CABA"
@@ -80,6 +81,7 @@ posts:
     status: published
     blockedBy: null
     hygraphId: cmuogfqs22b2807n0q4um1vew
+    updatedAt: 2026-11-30
 
   - slug: denuncia-de-venta
     title: "Denuncia de venta: qué hacer si vendiste el auto y no lo transfirieron"
@@ -161,6 +163,7 @@ posts:
     status: published
     blockedBy: null
     hygraphId: cmuohdce03y4807n2v7dq4i2o
+    updatedAt: 2026-11-30
 
   - slug: vtv-pba-turno-que-llevar
     title: "VTV en PBA: turno, qué llevar y qué pasa si da condicional"
