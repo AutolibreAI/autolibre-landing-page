@@ -55,7 +55,7 @@ const schema = graph(
  *
  * El header va SIN "Hacé tu pedido" (`cta={false}`): sería un link a la
  * misma página. En celular, la barra fija lleva "Hacé tu pedido" (sube al
- * módulo) y WhatsApp como `Lead`.
+ * módulo) y WhatsApp con `lead_source: "whatsapp"`.
  *
  * Outline: h1 → h2 de los paneles del módulo → h2 por sección (y el de las
  * guías relacionadas) → h3 por paso.

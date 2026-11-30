@@ -358,8 +358,8 @@ export async function PedidoFaqAndGuides() {
 
 /**
  * Banda de cierre sobre `action`: "Hacé tu pedido" sube al módulo y
- * WhatsApp es la segunda opción (con borde). El WhatsApp de `/pedido` es un
- * `Lead` (`lead_source: "whatsapp"`), como el del módulo.
+ * WhatsApp es la segunda opción (con borde). El WhatsApp de `/pedido` es una
+ * conversión (`lead_source: "whatsapp"`), como el del módulo.
  */
 export function PedidoCtaBand() {
   const { ctaBand, whatsapp } = page;

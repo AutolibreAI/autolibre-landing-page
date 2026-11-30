@@ -11,7 +11,7 @@ const copy = presupuestoContent.modal;
 /**
  * El WhatsApp de la confirmación se mide como el de `/pedido`
  * (`WhatsappLink` con `afterOrder`): `whatsapp_clicked` con `pedido: true` y
- * sin `lead_source`, así en Meta es `Contact` y no un segundo `Lead`. Lo
+ * sin `lead_source`, así no cuenta como una segunda conversión. Lo
  * manda el listener delegado de `AnalyticsEvents`.
  */
 const whatsappTracking = {

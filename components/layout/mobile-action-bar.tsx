@@ -17,7 +17,7 @@ export type MobileActionBarProps = {
   readonly quoteLabel?: string;
   /** Nombre del landmark. */
   readonly label?: string;
-  /** El WhatsApp de AutoLibre cuenta como `Lead` (solo `/pedido`). */
+  /** El WhatsApp de AutoLibre cuenta como conversión, con `lead_source` (solo `/pedido`). */
   readonly whatsappLead?: boolean;
   /**
    * Perfil de un proveedor: su slug y su WhatsApp (`wa.me` ya validado, o

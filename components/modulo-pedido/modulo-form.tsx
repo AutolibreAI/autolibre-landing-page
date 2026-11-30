@@ -21,7 +21,6 @@ import {
   type QuoteChip,
   type QuoteModulePlacement,
 } from "@/lib/analytics/events";
-import { createMetaEventId } from "@/lib/analytics/meta-pixel";
 import { getPostHogIds } from "@/lib/analytics/posthog";
 import { track } from "@/lib/analytics/track";
 import type { moduloPedidoContent } from "@/lib/content/modulo-pedido";
@@ -247,7 +246,7 @@ export function ModuloForm({
 
   const moduleProps = { tab: QUOTE_TABS.taller, placement } as const;
 
-  /** `quote_started` (Meta: `QuoteStart`): primera interacción, una vez por montaje. */
+  /** `quote_started`: primera interacción, una vez por montaje. */
   function markStarted() {
     if (startedRef.current) return;
     startedRef.current = true;
@@ -361,8 +360,6 @@ export function ModuloForm({
    */
   async function sendQuote(details: QuoteDetails): Promise<boolean> {
     setStatus({ kind: "submitting" });
-    // Mismo ID para el `Lead` del Pixel y el de la Conversions API.
-    const metaEventId = createMetaEventId();
     const plateValue = values.patente;
     // Con patente, espera (con tope) al lookup en curso. Nunca bloquea.
     const vehicleLookup = await snapshotForSubmit(plateValue);
@@ -386,7 +383,6 @@ export function ModuloForm({
       // Para cuándo, repuestos y km. La route solo los pasa al backend con
       // `QUOTE_DETAILS_ENABLED`.
       ...details,
-      metaEventId,
       // Solo para PostHog (los consume la route; al backend no llegan).
       quoteFlow: QUOTE_FLOWS.page,
       quoteTab: QUOTE_TABS.taller,
@@ -411,14 +407,13 @@ export function ModuloForm({
     }
 
     abortPlateLookup();
-    // `Lead` de Meta con el `eventID` de la Conversions API. En PostHog
-    // `quote_submitted` lo manda la route (con `tab` y `placement`).
+    // `quote_submitted` al `dataLayer` de GTM. En PostHog lo manda la route
+    // (con `tab` y `placement`): `track` no lo repite.
     track(
       ANALYTICS_EVENTS.quoteSubmitted,
       // `lead_source: "form"` en las dos ubicaciones: es lo mismo que pone la
       // route en el `quote_submitted` de PostHog para todo `flow: "page"`.
       { flow: QUOTE_FLOWS.page, lead_source: LEAD_SOURCES.form, ...moduleProps },
-      { metaEventId },
     );
     setPublicCode(result.publicCode);
     setStatus({ kind: "idle" });

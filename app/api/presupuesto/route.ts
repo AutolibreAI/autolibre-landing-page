@@ -1,5 +1,4 @@
 import { after, NextRequest, NextResponse } from "next/server";
-import { sendMetaCapiEvent } from "@/lib/analytics/meta-capi";
 import {
   ANALYTICS_EVENTS,
   LEAD_SOURCES,
@@ -11,27 +10,13 @@ import {
   type QuoteModulePlacement,
   type QuoteTab,
 } from "@/lib/analytics/events";
-import { META_EVENTS } from "@/lib/analytics/meta-pixel";
 import { capturePostHogServerEvent, posthogIdOrNull } from "@/lib/analytics/posthog-server";
 import { whatsappErrorMessage } from "@/lib/content/presupuesto";
 import { requestFlowContent } from "@/lib/content/request-flow";
 import { parseArWhatsapp } from "@/lib/phone";
 import { canonicalPlate } from "@/lib/plate";
 import { parseQuoteDetails, type QuoteDetails } from "@/lib/quote-details";
-import { siteConfig } from "@/lib/seo/config";
 import { VEHICLE_LOOKUP_LIMITS, type VehicleLookupSnapshot } from "@/lib/vehicle-lookup";
-
-/**
- * ID de deduplicación que genera el navegador (`createMetaEventId`). Es
- * opcional y nunca invalida el pedido: si no viene o no tiene forma de UUID
- * razonable, simplemente no se manda el `Lead` server-side (sin ID, Meta lo
- * contaría dos veces junto con el del Pixel).
- */
-const META_EVENT_ID_PATTERN = /^[A-Za-z0-9-]{8,64}$/;
-
-function metaEventIdOrNull(raw: unknown): string | null {
-  return typeof raw === "string" && META_EVENT_ID_PATTERN.test(raw) ? raw : null;
-}
 
 /**
  * Qué flujo mandó el pedido (`modal` o `page`). Opcional y cerrado: cualquier
@@ -70,12 +55,6 @@ function quotePlacementOrNull(raw: unknown): QuoteModulePlacement | null {
  */
 function quoteDetailsEnabled(): boolean {
   return process.env.QUOTE_DETAILS_ENABLED === "true";
-}
-
-/** Primer hop de `x-forwarded-for` (el cliente real detrás del proxy). */
-function clientIpFrom(req: NextRequest): string | undefined {
-  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || req.headers.get("x-real-ip")?.trim() || undefined;
 }
 
 /**
@@ -236,7 +215,6 @@ export async function POST(req: NextRequest) {
     contactEmail,
     consent,
     vehicleLookup: rawVehicleLookup,
-    metaEventId: rawMetaEventId,
     posthogDistinctId: rawPosthogDistinctId,
     posthogSessionId: rawPosthogSessionId,
     quoteFlow: rawQuoteFlow,
@@ -351,25 +329,6 @@ export async function POST(req: NextRequest) {
         ? data.publicCode.trim().replace(/^#+/, "")
         : null;
 
-    // `Lead` server-side SOLO con el pedido ya registrado, y con `after()` para
-    // no demorar la respuesta. Headers y cookies se leen acá, no adentro del
-    // callback: el request ya está en mano y no hace falta `headers()`.
-    const metaEventId = metaEventIdOrNull(rawMetaEventId);
-    if (metaEventId) {
-      const capiEvent = {
-        eventName: META_EVENTS.lead,
-        eventId: metaEventId,
-        eventSourceUrl: req.headers.get("referer") || `${siteConfig.url}/pedido`,
-        clientIp: clientIpFrom(req),
-        userAgent: req.headers.get("user-agent") || undefined,
-        fbp: req.cookies.get("_fbp")?.value,
-        fbc: req.cookies.get("_fbc")?.value,
-        // Se hashea en `sendMetaCapiEvent`: a Meta sólo llega el SHA-256.
-        phone: phone.canonical,
-      };
-      after(() => sendMetaCapiEvent(capiEvent));
-    }
-
     // `quote_submitted` en PostHog, también SOLO con el pedido registrado y
     // con `after()`. Se une a la persona y la sesión del navegador con los
     // IDs que mandó `posthog-js` (ver `capturePostHogServerEvent`). Props sin
@@ -379,8 +338,8 @@ export async function POST(req: NextRequest) {
     const tab = quoteTabOrNull(rawQuoteTab);
     const placement = quotePlacementOrNull(rawQuotePlacement);
     const posthogProperties: AnalyticsProps = {
-      // Igual que el `Lead` del Pixel: `lead_source: "form"` sólo en `/pedido`
-      // (lo separa del `Lead` de sus botones de WhatsApp); el modal va sin él.
+      // `lead_source: "form"` sólo en `/pedido` (lo separa de la conversión
+      // por sus botones de WhatsApp); el modal va sin él.
       ...(flow === QUOTE_FLOWS.page ? { lead_source: LEAD_SOURCES.form } : {}),
       ...(flow ? { flow } : {}),
       // Solo desde el módulo de pedido: de qué pestaña y de qué página.

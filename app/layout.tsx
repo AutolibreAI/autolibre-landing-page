@@ -7,7 +7,6 @@ import { LAYOUT_IDS } from "@/components/layout/ids";
 import { WhatsappFab } from "@/components/layout/whatsapp-fab";
 import { REGISTRO_FLOW_SCRIPT } from "@/components/proveedores/registro/registro-flow-loading";
 import { GTM_SCRIPTS } from "@/lib/analytics/gtm";
-import { META_PIXEL_ID } from "@/lib/analytics/meta-pixel";
 import { siteContent } from "@/lib/content/site";
 import { siteConfig } from "@/lib/seo/config";
 import "./globals.css";
@@ -116,47 +115,29 @@ const platformScript = `try{var u=navigator.userAgent,p=/iPhone|iPad|iPod/.test(
 const revealScript = `(function(){try{if(!("IntersectionObserver"in window)||!Element.prototype.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var seen=new WeakSet(),anims=new WeakMap(),frames=[{opacity:0,transform:"translateY(1.5rem)"},{opacity:1,transform:"none"}];var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var a=anims.get(e.target);if(a)a.play()})},{rootMargin:"100000px 0px -10% 0px"});function scan(){document.querySelectorAll(".reveal,.reveal-group>*").forEach(function(el){if(seen.has(el))return;seen.add(el);if(!el.getClientRects().length)return;var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;var step=parseFloat(getComputedStyle(el).getPropertyValue("--reveal-step"))||0;var a=el.animate(frames,{duration:700,delay:step*90,easing:"cubic-bezier(0.22,1,0.36,1)",fill:"both"});a.pause();a.onfinish=function(){a.cancel()};anims.set(el,a);io.observe(el)})}scan();var t;new MutationObserver(function(){cancelAnimationFrame(t);t=requestAnimationFrame(scan)}).observe(document.body,{childList:true,subtree:true})}catch(e){}})()`;
 
 /**
- * Meta Pixel en dos tiempos, para que nunca compita con el LCP ni el INP:
+ * Google Tag Manager en dos tiempos, para que nunca compita con el LCP ni el
+ * INP (ver `lib/analytics/gtm.ts`):
  *
- * 1. Stub inline en el `<head>`: el `fbq` oficial de Meta SIN la parte que
- *    inyecta `fbevents.js`. Sólo encola llamadas, así que `init` + `PageView`
- *    (y cualquier evento temprano) quedan registrados por unos bytes.
- * 2. `fbevents.js` (~90KB, más su config de ~170KB) lo inyecta
- *    `deferredScriptsLoader` recién con la primera interacción (toque, tecla o
- *    scroll) o, si no la hay, unos segundos después del `load` y en idle.
- *    Al cargar vacía la cola del stub: no se pierde ningún evento de los que
- *    se encolaron antes. Antes iba con `next/script` `lazyOnload` (idle
- *    apenas después del `load`) y igual sumaba 520-590 ms de bloqueo del
- *    hilo principal en celular (Lighthouse, fase 0 del rediseño). El costo:
- *    quien se va antes de interactuar y antes de ese plazo no registra su
- *    `PageView` (rebote de pocos segundos sin tocar nada).
+ * 1. Stub inline en el `<head>`: sólo crea el `dataLayer`, así los eventos
+ *    tempranos quedan en cola por unos bytes.
+ * 2. `gtm.js` lo inyecta `deferredScriptsLoader` recién con la primera
+ *    interacción (toque, tecla o scroll) o, si no la hay, unos segundos
+ *    después del `load` y en idle. Al cargar procesa la cola del `dataLayer`:
+ *    no se pierde ningún evento de los que se encolaron antes. Un script de
+ *    medición de terceros cargado con `next/script` `lazyOnload` (idle apenas
+ *    después del `load`) sumaba igual 520-590 ms de bloqueo del hilo
+ *    principal en celular (Lighthouse, fase 0 del rediseño); por eso ni
+ *    `@next/third-parties` ni `next/script`, que cargan el contenedor apenas
+ *    hidrata. El costo: quien se va antes de interactuar y antes de ese plazo
+ *    no llega a GTM (rebote de pocos segundos sin tocar nada).
  *
- * `set autoConfig false` va ANTES de `init`: apagamos la configuración
- * automática (clics en botones y metadatos que Meta trackea por su cuenta)
- * para medir solo PageView, Lead, Contact, QuoteStart y PedidoPaso (un
- * evento por paso visto del pedido), como declara /privacidad, y evitar
- * trabajo extra en cada clic (INP).
- *
- * Sin `<noscript><img>`: sin JS no hay nada que medir que nos importe, y es
- * un request extra. Sin `NEXT_PUBLIC_META_PIXEL_ID` no se renderiza nada.
- * Va como `<script>` plano por lo mismo que `platformScript`: el stub tiene
- * que existir antes de que hidrate cualquier isla que llame a `fbq`.
- */
-const metaPixelScript = META_PIXEL_ID
-  ? `!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[]}(window);fbq("set","autoConfig",false,${JSON.stringify(META_PIXEL_ID)});fbq("init",${JSON.stringify(META_PIXEL_ID)});fbq("track","PageView");`
-  : null;
-
-/**
- * Google Tag Manager, con el mismo criterio que el Pixel (ver
- * `lib/analytics/gtm.ts`): el stub del `<head>` sólo crea el `dataLayer` para
- * que los eventos tempranos queden en cola, y `gtm.js` baja con el loader
- * diferido de abajo. Sin `@next/third-parties` ni `next/script`: cargan el
- * contenedor apenas hidrata, que es justo el bloqueo del hilo principal que
- * se sacó con el Pixel. Sin `NEXT_PUBLIC_GTM_ID` no se renderiza nada.
+ * Va como `<script>` plano por lo mismo que `platformScript`: el `dataLayer`
+ * tiene que existir antes de que hidrate cualquier isla que mida. Sin
+ * `NEXT_PUBLIC_GTM_ID` no se renderiza nada.
  */
 const gtmStubScript = GTM_SCRIPTS?.stub ?? null;
 
-/** Segundos después del `load` en que los scripts de medición bajan igual si nadie interactuó. */
+/** Segundos después del `load` en que los scripts diferidos bajan igual si nadie interactuó. */
 const DEFERRED_SCRIPTS_DELAY_MS = 3500;
 
 /**
@@ -165,17 +146,14 @@ const DEFERRED_SCRIPTS_DELAY_MS = 3500;
  * `src` (el arranque de GTM).
  */
 const deferredScripts: { before?: string; src: string }[] = [];
-if (META_PIXEL_ID) {
-  deferredScripts.push({ src: "https://connect.facebook.net/en_US/fbevents.js" });
-}
 if (GTM_SCRIPTS) {
   deferredScripts.push({ before: GTM_SCRIPTS.start, src: GTM_SCRIPTS.src });
 }
 
 /**
- * UN solo disparador para todos los scripts diferidos: un único juego de
- * listeners y un único timer, en lugar de uno por herramienta. Cada script va
- * en su `try` para que si uno falla el otro igual se cargue.
+ * UN solo disparador para todos los scripts diferidos (hoy sólo GTM): un
+ * único juego de listeners y un único timer. Cada script va en su `try` para
+ * que si uno falla los demás igual se carguen.
  */
 const deferredScriptsLoader =
   deferredScripts.length > 0
@@ -193,7 +171,7 @@ const deferredScriptsLoader =
  * PostHog no tiene nada en el `<head>`: lo inicializa
  * `instrumentation-client.ts` con un `import()` diferido (ver
  * `lib/analytics/posthog.ts`). Acá sólo decide si hace falta la isla de
- * medición: sin token, Pixel ni GTM no hay nada que escuchar.
+ * medición: sin token de PostHog ni GTM no hay nada que escuchar.
  */
 const POSTHOG_ENABLED = Boolean(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN);
 
@@ -217,7 +195,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: platformScript }} />
         {/* Marca del flujo del alta en `/proveedores/registro` (ver el script). */}
         <script dangerouslySetInnerHTML={{ __html: REGISTRO_FLOW_SCRIPT }} />
-        {metaPixelScript && <script dangerouslySetInnerHTML={{ __html: metaPixelScript }} />}
         {gtmStubScript && <script dangerouslySetInnerHTML={{ __html: gtmStubScript }} />}
       </head>
       {/* Fondo `canvas` (sistema "AutoLibre AI"): el header va sobre `card` y
@@ -241,7 +218,7 @@ export default function RootLayout({
         {deferredScriptsLoader && (
           <script dangerouslySetInnerHTML={{ __html: deferredScriptsLoader }} />
         )}
-        {(metaPixelScript || gtmStubScript || POSTHOG_ENABLED) && <AnalyticsEvents />}
+        {(gtmStubScript || POSTHOG_ENABLED) && <AnalyticsEvents />}
         <Analytics />
         <SpeedInsights />
       </body>

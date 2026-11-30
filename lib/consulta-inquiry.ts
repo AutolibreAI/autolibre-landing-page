@@ -150,8 +150,6 @@ export type InquiryRequest = {
   // nunca invalidan la consulta.
   /** Dónde está montado el módulo (`modulo_home` / `modulo_pedido`). */
   readonly placement?: string;
-  /** `eventID` compartido entre el Pixel y la Conversions API de Meta. */
-  readonly metaEventId?: string;
   readonly posthogDistinctId?: string;
   readonly posthogSessionId?: string;
 };

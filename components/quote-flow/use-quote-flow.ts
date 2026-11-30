@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ANALYTICS_EVENTS, QUOTE_FLOWS } from "@/lib/analytics/events";
-import { createMetaEventId } from "@/lib/analytics/meta-pixel";
 import { getPostHogIds } from "@/lib/analytics/posthog";
 import { track } from "@/lib/analytics/track";
 import { presupuestoContent } from "@/lib/content/presupuesto";
@@ -257,9 +256,6 @@ export function useQuoteFlow(options?: {
 
   async function handleSubmit() {
     setSubmitState({ kind: "loading" });
-    // Mismo ID para el `Lead` del Pixel y el de la Conversions API (lo manda
-    // la route): así Meta cuenta un solo lead aunque le lleguen los dos.
-    const metaEventId = createMetaEventId();
     // Para que el `quote_submitted` que manda la route caiga en esta misma
     // persona y sesión de PostHog. Sin PostHog, no viajan.
     const posthogIds = getPostHogIds();
@@ -292,8 +288,6 @@ export function useQuoteFlow(options?: {
             lookup.kind === "found"
               ? (lookup.snapshot ?? undefined)
               : undefined,
-          // Lo consume la route para la Conversions API; al backend no llega.
-          metaEventId,
           // Los consume la route para PostHog; al backend no llegan.
           quoteFlow: QUOTE_FLOWS.modal,
           posthogDistinctId: posthogIds?.distinctId,
@@ -308,9 +302,9 @@ export function useQuoteFlow(options?: {
       responseStatus = response.status;
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? copy.genericError);
-      // `Lead` de Meta sin params y con el `eventID` de la Conversions API.
-      // En PostHog `quote_submitted` lo manda la route: `track` no lo repite.
-      track(ANALYTICS_EVENTS.quoteSubmitted, { flow: QUOTE_FLOWS.modal }, { metaEventId });
+      // `quote_submitted` al `dataLayer` de GTM. En PostHog lo manda la
+      // route: `track` no lo repite.
+      track(ANALYTICS_EVENTS.quoteSubmitted, { flow: QUOTE_FLOWS.modal });
       setSubmitState({ kind: "success", id: data.id });
     } catch (error) {
       track(ANALYTICS_EVENTS.quoteFailed, {

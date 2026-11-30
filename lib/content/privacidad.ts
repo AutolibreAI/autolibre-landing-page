@@ -12,10 +12,10 @@ export const privacidadContent = {
   /** Entrada de PostHog en la lista de terceros (punto 6). */
   thirdParty: {
     name: "PostHog.",
-    body: "Mide cómo se usa este sitio (analítica de producto). Recibe datos técnicos de tu visita, las acciones que registramos y grabaciones de tu navegación con lo que escribís en los formularios enmascarado, según se detalla en el punto 8.",
+    body: "Mide cómo se usa este sitio (analítica de producto). Recibe datos técnicos de tu visita, las acciones que registramos y grabaciones de tu navegación con lo que escribís en los formularios enmascarado, según se detalla en el punto 7.",
   },
   posthog: {
-    title: "8. Analítica del sitio con PostHog",
+    title: "7. Analítica del sitio con PostHog",
     paragraphs: [
       "Este sitio usa PostHog (PostHog, Inc.) para analítica de producto: entender cómo se usa el sitio para mejorarlo. Los datos se guardan en servidores de PostHog en Estados Unidos.",
       "Registramos las páginas que visitás y cuándo salís de ellas, la página desde la que llegaste y los parámetros de campaña del enlace (por ejemplo, de un anuncio), el clic en los botones de WhatsApp y de descarga de la app, el inicio de un pedido de presupuesto, los pasos del formulario que ves, si el envío falla y el envío del pedido.",
@@ -40,10 +40,10 @@ export const privacidadContent = {
    */
   gtmThirdParty: {
     name: "Google Tag Manager (Google).",
-    body: "Carga las etiquetas de medición de Google que tengamos configuradas. Recibe datos técnicos de tu visita y las acciones que registramos, según se detalla en el punto 9.",
+    body: "Carga las etiquetas de medición de Google que tengamos configuradas. Recibe datos técnicos de tu visita y las acciones que registramos, según se detalla en el punto 8.",
   },
   gtm: {
-    title: "9. Etiquetas de medición con Google Tag Manager",
+    title: "8. Etiquetas de medición con Google Tag Manager",
     paragraphs: [
       "Este sitio usa Google Tag Manager, de Google, para cargar etiquetas de medición de Google. Tag Manager es un contenedor: las etiquetas que se activan se configuran desde nuestra cuenta de esa herramienta.",
       "Tag Manager se carga después de tu primera interacción con la página (un toque, una tecla o el scroll) o unos segundos después de que la página termina de cargar.",

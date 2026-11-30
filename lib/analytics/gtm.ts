@@ -14,8 +14,7 @@
  * trigger de History Change (y GA4 con "enhanced measurement"). Empujar uno
  * desde `AnalyticsEvents` las contaría dos veces.
  *
- * Mide en los mismos entornos que el Meta Pixel: donde esté cargada
- * `NEXT_PUBLIC_GTM_ID`, sin corte por `VERCEL_ENV`. Sin la variable (o con un
+ * Mide donde esté cargada `NEXT_PUBLIC_GTM_ID`, sin corte por `VERCEL_ENV`. Sin la variable (o con un
  * valor que no es un ID de contenedor) no se carga nada y todo es no-op: en
  * dev sin la variable no se ensucian los datos del contenedor real.
  *
@@ -36,7 +35,7 @@ export const GTM_ID =
   rawGtmId && GTM_ID_PATTERN.test(rawGtmId) ? rawGtmId : undefined;
 
 /**
- * GTM en dos tiempos, igual que el Meta Pixel (ver `app/layout.tsx`):
+ * GTM en dos tiempos (ver `app/layout.tsx`):
  *
  * - `stub`: va inline en el `<head>`. Sólo crea el `dataLayer`, así lo que se
  *   empuja antes de que baje `gtm.js` queda en cola y GTM lo procesa al cargar.
