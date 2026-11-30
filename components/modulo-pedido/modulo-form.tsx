@@ -268,12 +268,33 @@ export function ModuloForm({
     return values.problema.trim().toLowerCase() === chip.label.toLowerCase();
   }
 
-  /** Un chip completa "¿Qué le pasa?" con su texto; tocarlo puesto lo saca. */
+  /**
+   * Un chip completa "¿Qué le pasa?" con su texto; tocarlo puesto lo saca.
+   * En los dos casos lleva la barra a la vista y deja el foco en el campo,
+   * listo para seguir escribiendo.
+   */
   function toggleChip(chip: ModuloChip) {
     markStarted();
     const selected = !chipPressed(chip);
     setField("problema", selected ? chip.label : "");
+    focusProblema();
     track(ANALYTICS_EVENTS.quoteChipClicked, { chip: chip.id, placement, selected });
+  }
+
+  /**
+   * Scroll a la barra + foco en "¿Qué le pasa?". Sincrónico dentro del click:
+   * iOS solo abre el teclado si el `focus()` sale del gesto de la persona.
+   * `block: "center"` deja la barra lejos del header y de la barra fija de
+   * abajo en celular; con `prefers-reduced-motion` el salto es instantáneo.
+   */
+  function focusProblema() {
+    const input = problemaRef.current;
+    if (!input) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    barRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    // `preventScroll`: el scroll lo maneja `scrollIntoView` (suave y centrado),
+    // no el salto seco del navegador al enfocar.
+    input.focus({ preventScroll: true });
   }
 
   /** "Pedir presupuestos": valida la barra y abre la pantalla limpia. */
