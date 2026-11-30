@@ -64,8 +64,8 @@ Secundarias:
 
 Sin esto no se puede demostrar qué movió la aguja.
 
-- [ ] **S** · Deployar `development` a producción.
-- [ ] **S** · Reenviar el sitemap en Search Console y pedir inspección de algunos perfiles de proveedor.
+- [x] **S** · Deployar `development` a producción (2026-11-30).
+- [x] **S** · Reenviar el sitemap en Search Console y pedir inspección de algunos perfiles de proveedor (2026-11-30, a mano: el MCP `gsc` es de solo lectura). Pedida la indexación de las 3 notas y de `/proveedores`.
 - [x] **S** · Conseguir acceso a Search Console (MCP `gsc`, propiedad `sc-domain:autolibre.ai`).
 - [ ] **S** · Exportar de Vercel Analytics el desglose del bounce por página, referrer y dispositivo.
 - [ ] **S** · Armar en PostHog el tablero de conversión por página de entrada y por canal.
@@ -180,7 +180,7 @@ Mantenimiento: los vitals de campo ya están en verde.
 
 Cada ítem L va con su propio SDD.
 
-- [ ] **L** · Landings por rubro y zona ("talleres mecánicos en Morón"), con `generateMetadata`, `ItemList` y sitemap. Cada segmento estático nuevo bajo `/proveedores/` va a `RESERVED_PROFILE_SLUGS` y se avisa al backend.
+- [ ] **L** · Landings por rubro y zona (prioridad alta: hoy los perfiles son huérfanos para Google, ver registro del 2026-11-30) ("talleres mecánicos en Morón"), con `generateMetadata`, `ItemList` y sitemap. Cada segmento estático nuevo bajo `/proveedores/` va a `RESERVED_PROFILE_SLUGS` y se avisa al backend.
 - [ ] **L** · Páginas por servicio (frenos, cambio de aceite, alineación, aire acondicionado).
 - [ ] **M** · Página que explique la app, para búsquedas como "app vencimiento VTV".
 - [ ] **M** · Categoría de mecánica y mantenimiento en el blog, con link a `/pedido`. Continuo.
@@ -206,3 +206,4 @@ Cada ítem L va con su propio SDD.
 | 2026-11-27 | Nota Disposición 12/2026: title, description, PDF y alcance corregidos; publicada y con indexación solicitada | Base 30/10-27/11: 43 clics, 824 impresiones, CTR 5,2%. **Revisar el 2026-12-27** comparando 28/11-27/12 contra la base (`compare_search_periods`, dimensión query, filtrando la página) |
 | 2026-11-30 | Vocabulario: "presupuestos" en lugar de "propuestas" en todo el sitio, sin deploy (`2a2d498`) | Pendiente de medir tras el deploy |
 | 2026-11-30 | Title y description nuevos de 8 notas; VTV, multas y licencia retenida publicadas en Hygraph | Medir el 2026-12-27 junto con la Disposición |
+| 2026-11-30 | Deploy a producción; sitemap reenviado e indexación pedida a mano | Sitemap: 36 de 202 URLs indexadas (última descarga 24/11). Los perfiles de proveedor están "Descubierta: actualmente sin indexar" y sin página de referencia: Google no les encuentra links internos. `/proveedores` no se rastreaba desde el 24/11 |
