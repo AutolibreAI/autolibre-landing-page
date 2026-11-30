@@ -8,6 +8,9 @@
 #            (validate.ts los rechaza igual).
 # updatedAt: opcional, YYYY-MM-DD del último updatePost a DRAFT de un post ya `published`
 #            (flujo "Actualizar un post publicado" de blog-to-hygraph); el status queda `published`.
+# origin:    opcional. pipeline (default) = brief + draft desde la fuente de verdad;
+#            external = nota escrita por el equipo que entra desde content-pipeline/inbox/<slug>.md
+#            (skill blog-import); sourceIds puede quedar vacío.
 # batch:     1 = primer batch aprobado (decisión 2026-09-30); 2 = resto P1/P2; 3 = P3.
 # Categorías: slugs existentes en Hygraph. Tags: propuestos en el explore; hoy en Hygraph solo
 #            existe `vencimientos` (los demás hay que crearlos antes de blog-to-hygraph).
@@ -264,3 +267,91 @@ posts:
     status: published
     blockedBy: null
     hygraphId: cmvtoxlefkpo507myabsuzc29
+
+  # ── Batch 4 (notas externas de Nicolás, recibidas por mail el 30/11/2026) ──
+  # Notas externas (origin: external): la nota completa (ficha, prompt de portada y texto) está en
+  # content-pipeline/inbox/<slug>.md. No usan la fuente de verdad: sourceIds queda vacío y el
+  # fact-check se hace contra las "Fuentes oficiales" de cada nota. Publicar en orden de fecha.
+  - slug: testigo-check-engine-que-hacer
+    title: "Se prendió el testigo de check engine: qué significa y qué hacer"
+    category: diagnostico-y-fallas
+    tags: [vtv]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 01/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmx3iu5eubfdf07n6szbzxqih
+
+  - slug: pedir-y-comparar-propuestas-mecanicos
+    title: "Cómo pedir propuestas a mecánicos y compararlas"
+    category: talleres-y-servicios
+    tags: []
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 02/12/2026
+    status: planned
+    blockedBy: null
+    hygraphId: null
+
+  - slug: cubiertas-cuando-cambiarlas-medida
+    title: "Cubiertas del auto: cuándo cambiarlas y cómo leer la medida"
+    category: mantenimiento
+    tags: [vtv, multas]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 03/12/2026
+    status: planned
+    blockedBy: null
+    hygraphId: null
+
+  - slug: comprar-auto-usado-que-revisar
+    title: "Comprar un auto usado: qué revisar antes de pagar"
+    category: compra-y-venta
+    tags: [multas, patente, cedula, caba]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 04/12/2026
+    status: planned
+    blockedBy: null
+    hygraphId: null
+
+  - slug: antes-de-salir-a-la-ruta
+    title: "Antes de salir a la ruta: qué revisar del auto y qué llevar"
+    category: manejo-y-seguridad
+    tags: [licencia-de-conducir, seguro-obligatorio, vtv, vencimientos]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 05/12/2026
+    status: planned
+    blockedBy: null
+    hygraphId: null
+
+  - slug: convertir-auto-a-gnc
+    title: "Pasar el auto a GNC: cómo es la conversión y qué papeles te dan"
+    category: gnc-y-combustible
+    tags: [gnc]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 06/12/2026
+    status: planned
+    blockedBy: null
+    hygraphId: null
+
+  - slug: testigos-del-tablero-colores
+    title: "Testigos del tablero: qué significa cada color y cuándo parar"
+    category: diagnostico-y-fallas
+    tags: []
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 07/12/2026
+    status: planned
+    blockedBy: null
+    hygraphId: null
