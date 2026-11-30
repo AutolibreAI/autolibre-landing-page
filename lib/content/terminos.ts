@@ -5,7 +5,7 @@ import { PROVEEDORES_PLANES_PATH } from "@/lib/proveedores/query";
  * Copy de `/terminos`.
  *
  * PENDIENTE DE REVISIÓN LEGAL (2026-11-27): este texto describe el servicio
- * actual (pedidos de propuestas, la app y los precios para proveedores) y
+ * actual (pedidos de presupuestos, la app y los precios para proveedores) y
  * conserva las cláusulas que ya estaban publicadas; no suma cláusulas nuevas.
  * Falta que lo revise un abogado y sumar los datos de la sociedad (SAS en
  * formación: razón social, CUIT y domicilio) cuando existan. No inventar
@@ -30,7 +30,7 @@ export const terminosContent = {
     title: "2. Descripción del servicio",
     paragraphs: [
       productFacts.definition,
-      `Podés pedir propuestas ${productFacts.channels}. AutoLibre les pasa tu pedido a proveedores de tu zona y te manda sus propuestas por WhatsApp. Pedir propuestas es gratis y la elección del proveedor es tuya.`,
+      `Podés pedir presupuestos ${productFacts.channels}. AutoLibre les pasa tu pedido a proveedores de tu zona y te manda sus presupuestos por WhatsApp. Pedirlos es gratis y la elección del proveedor es tuya.`,
     ],
     /** Último párrafo, con link a la página de precios para proveedores. */
     providers: {

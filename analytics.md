@@ -159,17 +159,17 @@ Desde el 2026-11-24 (rediseño, fase 4b). El directorio usa la barra fija compar
 
 | Botón / zona                                                                            | Evento PostHog                  | Props                                               | Meta | Cuándo                                                                                                                                                             |
 | --------------------------------------------------------------------------------------- | ------------------------------- | --------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| "Pedir propuestas" de la banda "¿No sabés a quién elegir?" (directorio)                  | `quote_cta_clicked`             | `placement: "directory_band"` (nuevo valor de `QUOTE_CTA_PLACEMENTS`) | — | Click (o Enter en el campo). Lleva a `/pedido` con el texto cargado en el módulo |
+| "Pedir presupuestos" de la banda "¿No sabés a quién elegir?" (directorio)                | `quote_cta_clicked`             | `placement: "directory_band"` (nuevo valor de `QUOTE_CTA_PLACEMENTS`) | — | Click (o Enter en el campo). Lleva a `/pedido` con el texto cargado en el módulo |
 | "Sumar mi negocio" de la tarjeta para negocios (directorio)                              | `partner_register_started`      | `placement: "directory_card"`                       | —    | Click |
-| "Pedir propuestas" del estado vacío (búsqueda, zona o rubro sin negocios, no un error) | `directory_empty_quote_clicked` | `has_query?`, `has_zone?`, `has_category?` (`true`) | —    | Click. Dice qué filtros había, nunca su valor: ni el texto buscado ni la zona. Sirve para medir cuántas búsquedas sin resultados se rescatan pidiendo propuestas |
-| "Pedile una propuesta" de la cabecera del perfil                                         | `provider_action_clicked`       | `action: "proposal"`, `provider` (slug), `placement: "profile_head"` | — | Click. Lleva a `/pedido` |
-| "Pedir propuesta" de la tarjeta del costado del perfil                                   | `provider_action_clicked`       | `action: "proposal"`, `provider`, `placement: "profile_aside"` | — | Click (o Enter). Lleva a `/pedido` con el texto cargado |
-| "Pedir propuesta" de la barra fija del perfil (celular)                                  | `provider_action_clicked`       | `action: "proposal"`, `provider`, `placement: "mobile_bar"` | — | Click |
+| "Pedir presupuestos" del estado vacío (búsqueda, zona o rubro sin negocios, no un error) | `directory_empty_quote_clicked` | `has_query?`, `has_zone?`, `has_category?` (`true`) | —    | Click. Dice qué filtros había, nunca su valor: ni el texto buscado ni la zona. Sirve para medir cuántas búsquedas sin resultados se rescatan pidiendo presupuestos |
+| "Pedile un presupuesto" de la cabecera del perfil                                        | `provider_action_clicked`       | `action: "proposal"`, `provider` (slug), `placement: "profile_head"` | — | Click. Lleva a `/pedido` |
+| "Pedir presupuesto" de la tarjeta del costado del perfil                                 | `provider_action_clicked`       | `action: "proposal"`, `provider`, `placement: "profile_aside"` | — | Click (o Enter). Lleva a `/pedido` con el texto cargado |
+| "Pedir presupuesto" de la barra fija del perfil (celular)                                | `provider_action_clicked`       | `action: "proposal"`, `provider`, `placement: "mobile_bar"` | — | Click |
 | WhatsApp del negocio (cabecera o barra fija del perfil)                                  | `whatsapp_clicked`              | `provider`, `placement: "profile_head"` / `"mobile_bar"` | `Contact` | Click. Sin `lead_source`: es el WhatsApp del negocio, no un pedido a AutoLibre. Si el negocio no tiene WhatsApp, la barra lleva el de AutoLibre (sin `provider`) |
 | "Cómo llegar" (Google Maps)                                                              | `provider_action_clicked`       | `action: "directions"`, `provider`                  | —    | Click |
 | "Sumate a AutoLibre" de la banda oscura del perfil                                       | `partner_register_started`      | `placement: "profile_band"`                         | —    | Click |
 
-Ya no llegan: el "Pedir presupuesto" del estado vacío cambió de texto ("Pedir propuestas"), mismo evento. La barra fija vieja del perfil (solo WhatsApp, sin evento) se reemplazó por la compartida.
+Ya no llegan: el "Pedir presupuesto" del estado vacío cambió de texto ("Pedir propuestas" y, desde el 2026-11-27, "Pedir presupuestos"), mismo evento. La barra fija vieja del perfil (solo WhatsApp, sin evento) se reemplazó por la compartida.
 
 ### 📰 Blog y `/sobre-nosotros` (rediseño, fase 4c)
 
@@ -177,7 +177,7 @@ Desde el 2026-11-24. Los `placement` de las tiendas se conservan: `closing_cta` 
 
 | Botón / zona                                                        | Evento PostHog             | Props                                                       | Meta | Cuándo |
 | ------------------------------------------------------------------- | -------------------------- | ----------------------------------------------------------- | ---- | ------ |
-| "Hacé tu pedido" del llamado dentro de la nota ("Pedí propuestas…") | `quote_cta_clicked`        | `placement: "blog_article"` (nuevo valor de `QUOTE_CTA_PLACEMENTS`) | —    | Click (lleva a `/pedido`) |
+| "Hacé tu pedido" del llamado dentro de la nota ("Pedí presupuestos…") | `quote_cta_clicked`        | `placement: "blog_article"` (nuevo valor de `QUOTE_CTA_PLACEMENTS`) | —    | Click (lleva a `/pedido`) |
 | Tiendas del panel de descarga del blog                              | `app_store_clicked`        | `store`, `placement: "closing_cta"` / `"blog_article"`      | —    | Click  |
 | "Hacé tu pedido" del cierre de `/sobre-nosotros`                    | `quote_cta_clicked`        | `placement: "about_closing"` (nuevo valor)                  | —    | Click  |
 | "Sumá tu negocio" del cierre de `/sobre-nosotros`                   | `partner_register_started` | `placement: "about_closing"`                                | —    | Click  |

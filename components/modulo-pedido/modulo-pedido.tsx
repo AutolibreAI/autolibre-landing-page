@@ -46,7 +46,7 @@ type ModuloPedidoProps = {
  * Módulo de pedido (rediseño 2026-11, fase 3): pestañas Taller / Auxilio /
  * Multas / Seguros / Financiación (las dos últimas desde el 2026-11-27), la
  * barra "¿Qué le pasa?" + "¿Dónde estás?" + "Pedir
- * propuestas", los chips de "Lo más pedido" y, al pedir, la pantalla limpia
+ * presupuestos", los chips de "Lo más pedido" y, al pedir, la pantalla limpia
  * con el resto del pedido (`RequestFlowOverlay`). Lo montan el Home y `/pedido`.
  *
  * Server Component. Todo lo que se lee (pestañas, labels, chips, paneles de

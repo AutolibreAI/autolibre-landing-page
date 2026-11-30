@@ -15,7 +15,7 @@ export const providersDirectoryContent = {
   meta: {
     title: "Talleres y servicios para tu auto: directorio",
     description:
-      "Directorio de talleres, aseguradoras, estudios para multas y casas de repuestos de la red de AutoLibre. Buscá por nombre, zona o rubro y pedí propuestas.",
+      "Directorio de talleres, aseguradoras, estudios para multas y casas de repuestos de la red de AutoLibre. Buscá por nombre, zona o rubro y pedí presupuestos.",
     /**
      * Sufijo de `?pagina=N` (N > 1) en title y description: cada página del
      * listado es su propia URL canónica y necesita title/description únicos.
@@ -45,10 +45,10 @@ export const providersDirectoryContent = {
   /** Banda "¿No sabés a quién elegir?": el pedido adentro del directorio. */
   quoteBand: {
     title: "¿No sabés a quién elegir?",
-    body: "Contanos qué le pasa al auto y te llegan propuestas de proveedores de tu zona.",
+    body: "Contanos qué le pasa al auto y te llegan presupuestos de proveedores de tu zona.",
     inputLabel: "¿Qué le pasa a tu auto?",
     placeholder: "Ej.: hace ruido al frenar",
-    submit: "Pedir propuestas",
+    submit: "Pedir presupuestos",
   },
 
   /** Tarjeta para negocios al pie del directorio. */

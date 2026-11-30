@@ -268,7 +268,7 @@ export const partnerCheckoutContent = {
         /** Supuesto de DECISIONES: el próximo paso lleva a "Mi negocio" (`/cuenta`). */
         profile: {
           title: "Completá tu perfil",
-          body: "Con logo y horarios, quien recibe tu propuesta sabe más de vos.",
+          body: "Con logo y horarios, quien recibe tu presupuesto sabe más de vos.",
         },
         help: {
           title: "¿Dudas con tu plan?",

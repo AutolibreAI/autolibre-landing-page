@@ -11,7 +11,7 @@ type ArticleQuoteCalloutProps = {
  * Llamado a `/pedido` dentro del cuerpo de la nota (lo único nuevo de la nota
  * en el lienzo `BlogNota`). Lo intercala `RichText` antes de las preguntas
  * frecuentes: el lector ya tiene la respuesta y, si su auto necesita algo, el
- * paso siguiente es pedir propuestas.
+ * paso siguiente es pedir presupuestos.
  *
  * Es un `<aside>` nombrado por su título, que es un `<p>` y no un heading (el
  * lienzo usa `h3`): es un llamado, no una sección de la nota, y puede caer

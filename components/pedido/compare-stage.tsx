@@ -43,7 +43,7 @@ type CompareStageProps = {
   };
 };
 
-/** Clip y segundo del cuadro quieto (server, sin JS, movimiento reducido): llegan las propuestas. */
+/** Clip y segundo del cuadro quieto (server, sin JS, movimiento reducido): llegan los presupuestos. */
 const STILL = { clip: 1, time: 21 } as const;
 /** Pausa en el último cuadro antes de volver a empezar (ms). */
 const LOOP_HOLD_MS = 1800;
@@ -73,7 +73,7 @@ function stepAt(
  * cuál (las dos siguen en el HTML). Los videos no bajan nada hasta que la
  * sección está cerca de la pantalla (`preload="none"` + póster), corren
  * mudos y en línea, se pausan fuera de pantalla y, con movimiento reducido,
- * no arrancan solos: queda el cuadro de las propuestas y el botón de play.
+ * no arrancan solos: queda el cuadro de los presupuestos y el botón de play.
  */
 export function CompareStage({
   whatsapp,

@@ -27,7 +27,7 @@ export const ANALYTICS_EVENTS = {
   whatsappClicked: "whatsapp_clicked",
   /**
    * Click en una acción del perfil de un proveedor (llamar, cómo llegar,
-   * pedir propuesta, compartir). Sólo PostHog. El WhatsApp del perfil usa
+   * pedir presupuesto, compartir). Sólo PostHog. El WhatsApp del perfil usa
    * `whatsapp_clicked` con el prop `provider`.
    */
   providerActionClicked: "provider_action_clicked",
@@ -243,11 +243,11 @@ export const QUOTE_CTA_PLACEMENTS = {
   /** "Hacé tu pedido" de la banda de cierre de `/pedido` (sube al módulo). */
   pedidoCtaBand: "pedido_cta_band",
   /**
-   * "Pedir propuestas" de la banda "¿No sabés a quién elegir?" del directorio
+   * "Pedir presupuestos" de la banda "¿No sabés a quién elegir?" del directorio
    * (`/proveedores`): lleva a `/pedido` con el texto ya cargado.
    */
   directoryBand: "directory_band",
-  /** Llamado "Pedí propuestas" dentro de una nota del blog (lleva a `/pedido`). */
+  /** Llamado "Pedí presupuestos" dentro de una nota del blog (lleva a `/pedido`). */
   blogArticle: "blog_article",
   /** "Hacé tu pedido" del cierre de `/sobre-nosotros`. */
   aboutClosing: "about_closing",

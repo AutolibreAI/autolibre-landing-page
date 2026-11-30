@@ -8,7 +8,7 @@ import {
 
 /**
  * Copy del paso final del pedido en el Home (`RequestFlowOverlay`): la
- * pantalla limpia que se abre al tocar "Pedir propuestas". Las opciones y sus
+ * pantalla limpia que se abre al tocar "Pedir presupuestos". Las opciones y sus
  * textos son los mismos que el pedido de la app (autolibre-mobile,
  * `PedidoScreen.helpers.ts` y `pedido-taller-form.tsx`): no se cambian acá
  * sin cambiarlos allá. Excepción: "¿Para cuándo?" ya no ofrece "Tengo una

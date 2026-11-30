@@ -76,7 +76,7 @@ export const accountContent = {
       stagesLabel: "Tus pedidos de un vistazo",
       stages: {
         toAnswer: { label: "Por responder", sub: (dueToday: number) => (dueToday > 0 ? `${dueToday} vence hoy` : "Al día") },
-        proposals: { label: "Propuestas enviadas", sub: "Esperando al cliente" },
+        proposals: { label: "Presupuestos enviados", sub: "Esperando al cliente" },
         chosen: { label: "Te eligieron", sub: "En los últimos 30 días" },
         planOrders: { label: "Pedidos de tu plan", of: (limit: number) => `de ${limit}`, sub: "Este mes" },
       },
@@ -124,7 +124,7 @@ export const accountContent = {
       body: "Cuando alguien de tu zona pida un servicio que hacés, te escribimos por WhatsApp con los datos del auto y lo que necesita. Acá vas a ver el historial.",
       steps: [
         { title: "1. Te llega el pedido", body: "Por WhatsApp, con el servicio y el auto." },
-        { title: "2. Mandás tu propuesta", body: "Con precio y tiempos." },
+        { title: "2. Mandás tu presupuesto", body: "Con precio y tiempos." },
         { title: "3. El cliente elige", body: "Y te escribe para coordinar." },
       ],
       cta: "Completá tu perfil",
@@ -140,13 +140,13 @@ export const accountContent = {
 
     orders: {
       title: "Pedidos recibidos",
-      body: "Te avisamos cada pedido por WhatsApp. Acá queda el historial: qué te pidieron, qué propusiste y cómo terminó.",
+      body: "Te avisamos cada pedido por WhatsApp. Acá queda el historial: qué te pidieron, qué presupuestaste y cómo terminó.",
       usage: (used: number, limit: number) => `Este mes usaste ${used} de ${limit} pedidos de tu plan`,
       filtersLabel: "Filtrar pedidos por estado",
       filters: {
         todos: "Todos",
         responder: "Por responder",
-        propuesta: "Con propuesta",
+        propuesta: "Con presupuesto",
         elegido: "Te eligieron",
         cerrado: "Cerrados",
       },
@@ -155,8 +155,8 @@ export const accountContent = {
       number: (value: number) => `Pedido #${value}`,
       status: {
         responder: { label: "Por responder", action: "Responder por WhatsApp" },
-        detalle: { label: "Esperando tu propuesta", action: "Enviar propuesta" },
-        propuesta: { label: "Propuesta enviada", action: "Ver propuesta" },
+        detalle: { label: "Esperando tu presupuesto", action: "Enviar presupuesto" },
+        propuesta: { label: "Presupuesto enviado", action: "Ver presupuesto" },
         elegido: { label: "Te eligieron", action: "Escribirle al cliente" },
         cerrado: { label: "Cerrado", action: "Ver detalle" },
       },
@@ -208,7 +208,7 @@ export const accountContent = {
       title: "Así te ven en la app",
       show: "Ver cómo te ven en la app",
       hide: "Ocultar la vista previa",
-      /** Lo que la app dice HOY (`taller-action-bar.tsx`). Debería pasar a "Pedir propuestas". */
+      /** Lo que la app dice HOY (`taller-action-bar.tsx`): ya coincide con el vocabulario del sitio (DECISIONES 27-11). */
       requestQuote: "Pedir presupuesto",
       chat: (partnerName: string) => `Escribirle a ${partnerName} por WhatsApp`,
       whatTheyDo: "Qué hacen",
@@ -261,7 +261,7 @@ export const accountContent = {
       usage: {
         title: "Uso de este mes",
         paidLabel: "Pedidos por WhatsApp este mes",
-        freeLabel: "Propuestas por WhatsApp este mes",
+        freeLabel: "Presupuestos por WhatsApp este mes",
         of: (used: number, limit: number) => `${used} de ${limit}`,
         aria: (used: number, limit: number) => `${used} de ${limit} usados`,
       },
@@ -316,12 +316,12 @@ export const accountContent = {
   page: {
     meta: {
       title: "Mi cuenta",
-      description: "Tu cuenta de AutoLibre: pedí propuestas para tu auto o administrá tu negocio, su perfil y el estado de tu plan.",
+      description: "Tu cuenta de AutoLibre: pedí presupuestos para tu auto o administrá tu negocio, su perfil y el estado de tu plan.",
     },
     eyebrow: "Talleres",
     title: "Mi cuenta",
     intro: "Tus talleres en AutoLibre y el estado de sus planes.",
-    signInIntro: "Entrá para pedir propuestas para tu auto o administrar tu negocio.",
+    signInIntro: "Entrá para pedir presupuestos para tu auto o administrar tu negocio.",
 
     partners: {
       title: "Tus talleres",
@@ -406,10 +406,10 @@ export const accountContent = {
    */
   customer: {
     greeting: (firstName: string | null) => (firstName ? `Hola, ${firstName}` : "Hola"),
-    intro: "Desde acá pedís propuestas de talleres y servicios para tu auto.",
+    intro: "Desde acá pedís presupuestos de talleres y servicios para tu auto.",
     order: {
       title: "¿Qué necesita tu auto?",
-      body: "Contanos qué le pasa y te llegan propuestas de talleres de la red.",
+      body: "Contanos qué le pasa y te llegan presupuestos de talleres de la red.",
       cta: "Hacé tu pedido",
       href: "/pedido",
     },

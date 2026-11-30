@@ -39,7 +39,7 @@ export const partnerLegacyPlansContent = {
       features: [
         "Aparecés en las recomendaciones de la IA",
         "Perfil en el directorio de AutoLibre",
-        "1 propuesta por WhatsApp por mes",
+        "1 presupuesto por WhatsApp por mes",
         "Métricas de clics en tu perfil",
       ],
       cta: { label: "Registrate gratis", href: PROVEEDORES_REGISTRO_PATH },
@@ -55,7 +55,7 @@ export const partnerLegacyPlansContent = {
       includesLabel: "Todo lo del plan Gratis, y además",
       /** Lo que SUMA sobre el plan Gratis. */
       features: [
-        "Recibís pedidos y respondés propuestas por WhatsApp, sin usar la app",
+        "Recibís pedidos y mandás presupuestos por WhatsApp, sin usar la app",
         "Hasta 5 pedidos por WhatsApp por mes",
         "Página web propia dentro de autolibre.ai: aparece en Google y en las IAs, la podés usar como tu web",
       ],
@@ -68,7 +68,7 @@ export const partnerLegacyPlansContent = {
       },
       /** Lo que lista la tarjeta "Revisá el plan" de la contratación. */
       summaryFeatures: [
-        "Recibís pedidos y respondés propuestas por WhatsApp, sin usar la app",
+        "Recibís pedidos y mandás presupuestos por WhatsApp, sin usar la app",
         "Hasta 5 pedidos por WhatsApp por mes",
         "Página web propia dentro de autolibre.ai",
       ],

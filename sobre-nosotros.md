@@ -26,7 +26,7 @@ La primera pregunta difícil la hizo Ramiro: lo complicado no es guardar datos, 
 
 **Lo que aprendimos** (destacado junto al título): Cuidar tu auto no debería depender de saber de autos ni de tener la plata junta.
 
-Con research y muchas charlas vimos que el diagnóstico con escáner le interesaba a pocos. El dolor real estaba en comparar talleres, recibir propuestas y no perder tiempo ni plata con los papeles y los vencimientos. Así llegamos a la app que hoy está en App Store, Google Play y web. El escáner quedó como opcional, y el centro pasó a ser la gestión completa del vehículo y el marketplace de servicios.
+Con research y muchas charlas vimos que el diagnóstico con escáner le interesaba a pocos. El dolor real estaba en comparar talleres, recibir presupuestos y no perder tiempo ni plata con los papeles y los vencimientos. Así llegamos a la app que hoy está en App Store, Google Play y web. El escáner quedó como opcional, y el centro pasó a ser la gestión completa del vehículo y el marketplace de servicios.
 
 # Cómo llegamos hasta acá
 
@@ -40,7 +40,7 @@ Con research y muchas charlas vimos que el diagnóstico con escáner le interesa
 | [[FECHA]] | El equipo fundador completo | Se suman Mateo Ghidini y Matías Vidal. |
 | [[FECHA]] | El giro | El escáner pasa a ser opcional; el foco, a papeles, mantenimiento y marketplace. |
 | 8 ago 2026 | Lanzamiento | La app sale en App Store y Google Play. |
-| Sep 2026 | Pedidos desde la web | Cualquiera puede pedir propuestas a proveedores sin descargar la app. |
+| Sep 2026 | Pedidos desde la web | Cualquiera puede pedir presupuestos a proveedores sin descargar la app. |
 | Sep 2026 | Tracción | [[200+]] vehículos únicos y [[50+]] proveedores en el marketplace. |
 
 # Equipo

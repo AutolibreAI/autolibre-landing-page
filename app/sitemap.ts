@@ -107,8 +107,8 @@ const routes = [
   priority: number;
 }[];
 
-/** `lastModified` de un perfil cuando el backend no manda `updatedAt`: el rediseño (fase 4b). */
-const PARTNER_PROFILES_FALLBACK_DATE = "2026-11-24";
+/** `lastModified` de un perfil cuando el backend no manda `updatedAt`: el último cambio de su copy (vocabulario "presupuesto", 2026-11-27). */
+const PARTNER_PROFILES_FALLBACK_DATE = "2026-11-27";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Mientras el blog no es público (`lib/blog/visibility.ts`), ni el listado

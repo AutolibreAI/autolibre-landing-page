@@ -82,7 +82,7 @@ function LocationMap({ partner }: { readonly partner: PartnerDetail }) {
 
 /**
  * Cuerpo del perfil: columna principal abierta (sobre, datos, servicios,
- * preguntas) y una columna lateral con tarjetas (pedir propuesta, horarios,
+ * preguntas) y una columna lateral con tarjetas (pedir presupuesto, horarios,
  * ubicación, contacto). Dos columnas con `flex-wrap` y bases (560 / 340px):
  * la lateral baja sola cuando no entran.
  *

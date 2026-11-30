@@ -29,10 +29,15 @@ llevar la cuenta a mano de papeles, vencimientos y arreglos.
 Definición canónica (2026-11-27, `productFacts.definition`, textual en la FAQ,
 `/sobre-nosotros`, el schema y `llms.txt`): "AutoLibre es un servicio argentino
 gratuito para dueños de autos, motos, camionetas y utilitarios: contás qué
-necesita tu vehículo y te mandamos por WhatsApp propuestas de talleres y otros
+necesita tu vehículo y te mandamos por WhatsApp presupuestos de talleres y otros
 proveedores de tu zona. También tiene una app gratis para iPhone y Android que
 guarda los papeles, avisa los vencimientos y registra el historial de
 mantenimiento."
+
+Vocabulario (decisión del dueño, 2026-11-27; reemplaza "Pedir propuestas"):
+**"presupuesto/presupuestos"** en todo el sitio. El conductor pide
+presupuestos y recibe presupuestos de talleres y proveedores; el negocio
+recibe pedidos y manda presupuestos. "Proveedores" queda como está.
 
 Hechos confirmados por el dueño del producto el 2026-11-27 (Fase 2 del plan
 SEO/GEO; viven en `lib/content/product-facts.ts`):
@@ -40,12 +45,12 @@ SEO/GEO; viven en `lib/content/product-facts.ts`):
 - Vehículos: autos, motos, camionetas y utilitarios. La palabra que rota en el
   `<h1>` del Home (AUTO/MOTO) es verdad.
 - Respuesta: AutoLibre atiende 24/7 y siempre responde en el día. "En el día"
-  es la respuesta de AutoLibre, no las propuestas de los proveedores.
+  es la respuesta de AutoLibre, no los presupuestos de los proveedores.
 - Seguros: AutoLibre no vende seguros; deriva a aseguradoras con las que
   trabaja. Hoy su única aliada de seguros es Intēgrity, que vende la póliza.
   El directorio puede listar aseguradoras.
-- Recomendaciones: de dos formas. Las propuestas salen de un algoritmo de
-  reglas fijas (distancia, rubros, especialidades, precios, horarios y
+- Recomendaciones: de dos formas. Para los presupuestos, los proveedores
+  salen de un algoritmo de reglas fijas (distancia, rubros, especialidades, precios, horarios y
   disponibilidad, puntuación de los usuarios) y el asistente con IA de la app
   también recomienda proveedores según lo que se necesita. Lo que un negocio
   paga (precio por trabajo o pack) no cambia su lugar en las recomendaciones.
@@ -236,7 +241,7 @@ publicable es esto:
   al taller, no se paga nada; si vuelve a pedir por AutoLibre, es un trabajo
   nuevo.
 - Los precios se actualizan cada tres meses. No hay topes de pedidos ni de
-  propuestas por mes: todo negocio registrado recibe pedidos y responde.
+  presupuestos por mes: todo negocio registrado recibe pedidos y responde.
 - Pagar no influye en la recomendación de la IA. (2026-11-27: las
   recomendaciones salen de un algoritmo de reglas fijas Y del asistente con IA
   de la app; pagar no cambia el lugar del negocio en ninguna de las dos.)

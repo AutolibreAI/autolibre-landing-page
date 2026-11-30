@@ -22,7 +22,7 @@ export const providerProfileContent = {
     serviceArea: "Zona de cobertura",
     contact: "Contacto y redes",
     faq: "Preguntas frecuentes",
-    proposal: "¿Necesitás una propuesta?",
+    proposal: "¿Necesitás un presupuesto?",
   },
 
   /** Botones del encabezado y de las tarjetas. */
@@ -31,7 +31,7 @@ export const providerProfileContent = {
     call: "Llamar",
     directions: "Cómo llegar",
     share: "Compartir",
-    proposal: "Pedir propuesta",
+    proposal: "Pedir presupuesto",
   },
 
   ally: "Aliado de AutoLibre",
@@ -142,8 +142,8 @@ export const providerProfileContent = {
   },
 
   proposal: {
-    body: "Contanos qué necesitás y te respondemos con una propuesta.",
-    cta: "Pedir propuesta",
+    body: "Contanos qué necesitás y te respondemos con un presupuesto.",
+    cta: "Pedir presupuesto",
   },
 
   works: {
@@ -167,7 +167,7 @@ export const providerProfileContent = {
     responseTime: "Tiempo de respuesta promedio",
     responseTimeValue: "{minutes} min",
     responseRate: "Pedidos respondidos",
-    proposalsSent: "Propuestas enviadas",
+    proposalsSent: "Presupuestos enviados",
   },
 
   breadcrumb: {

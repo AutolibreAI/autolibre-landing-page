@@ -113,14 +113,14 @@ export const blogContent = {
    * Llamado a `/pedido` dentro de cada nota, antes de las preguntas
    * frecuentes (o al final del cuerpo si no hay). El título cambia por
    * categoría cuando hay un caso claro; si no, el genérico. Vocabulario del
-   * rediseño: "Pedí propuestas".
+   * sitio: "Pedí presupuestos" (DECISIONES 27-11).
    */
   quoteCallout: {
-    title: "¿Tu auto necesita un arreglo? Pedí propuestas.",
+    title: "¿Tu auto necesita un arreglo? Pedí presupuestos.",
     titleByCategory: {
-      seguros: "¿Chocaste o te chocaron? Pedí propuestas para el arreglo.",
+      seguros: "¿Chocaste o te chocaron? Pedí presupuestos para el arreglo.",
     } as Readonly<Record<string, string>>,
-    text: "Contanos qué le pasa y te mandamos propuestas de proveedores de tu zona. Te respondemos en el día, gratis y sin compromiso.",
+    text: "Contanos qué le pasa y te mandamos presupuestos de proveedores de tu zona. Te respondemos en el día, gratis y sin compromiso.",
     cta: "Hacé tu pedido",
   },
 

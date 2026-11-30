@@ -24,7 +24,7 @@ type CustomerAccountProps = {
 
 /**
  * "Mi cuenta" de un cliente (sin taller, con intent `customer` o cuenta vieja
- * sin intent). Compacta: pedir propuestas y la app para seguir los pedidos,
+ * sin intent). Compacta: pedir presupuestos y la app para seguir los pedidos,
  * lado a lado desde `md`; abajo, en una línea, ayuda por WhatsApp y, discreto,
  * "Sumá tu negocio". NO promete ver los pedidos acá ni en la app: los pedidos
  * de la web no quedan asociados a la cuenta.

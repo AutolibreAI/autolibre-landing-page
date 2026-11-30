@@ -5,7 +5,7 @@ import { homeContent } from "@/lib/content/home";
 
 /**
  * Cómo funciona: tres pasos numerados. El lienzo suma debajo un ejemplo de
- * propuestas con marcadores ("[Proveedor A]", "$ [precio]") sin dato real:
+ * presupuestos con marcadores ("[Proveedor A]", "$ [precio]") sin dato real:
  * no se muestra (ver INFORME, fase 4a).
  */
 export function HowItWorksSection() {

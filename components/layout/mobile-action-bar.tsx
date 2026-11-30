@@ -51,7 +51,7 @@ export type MobileActionBarProps = {
  * (ver `WhatsappFab`): la barra ya trae WhatsApp y no se duplica.
  *
  * La usan el Home, `/pedido` y el directorio (`PageShell actionBar`) y el
- * perfil de proveedor ("Pedir propuesta" + el WhatsApp del negocio).
+ * perfil de proveedor ("Pedir presupuesto" + el WhatsApp del negocio).
  */
 export function MobileActionBar({
   quoteHref,

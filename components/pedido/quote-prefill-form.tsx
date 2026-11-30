@@ -19,7 +19,7 @@ type QuotePrefillFormProps = {
 };
 
 /**
- * "¿Qué le pasa a tu auto?" + "Pedir propuestas" FUERA de `/pedido`: lleva a
+ * "¿Qué le pasa a tu auto?" + "Pedir presupuestos" FUERA de `/pedido`: lleva a
  * `/pedido` con el texto ya cargado en el módulo. Isla hoja: lo único client
  * es guardar el texto (`sessionStorage`, nunca la URL: ver
  * `lib/pedido-prefill.ts`) y navegar.

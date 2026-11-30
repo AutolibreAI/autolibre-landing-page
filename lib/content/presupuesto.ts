@@ -15,9 +15,9 @@ type IconRow = {
 
 /**
  * Mensaje precargado del chat de WhatsApp de `/pedido`: el mismo que el del
- * módulo de pedido y la barra fija ("Pedir propuestas", DECISIONES 24-11).
+ * módulo de pedido y la barra fija ("Pedir presupuestos", DECISIONES 27-11).
  */
-const PEDIDO_WHATSAPP_TEXT = "¡Hola! Quiero pedir propuestas para mi auto.";
+const PEDIDO_WHATSAPP_TEXT = "¡Hola! Quiero pedir presupuestos para mi auto.";
 
 // Errores del WhatsApp: viven en `whatsapp-errors.ts` (ver ahí por qué).
 export { whatsappErrorMessage } from "./whatsapp-errors";
@@ -144,8 +144,8 @@ export const presupuestoContent = {
    * `Pedido-celular` del lienzo). El formulario es el módulo de pedido
    * (`components/modulo-pedido`); WhatsApp queda como segunda opción.
    *
-   * Vocabulario: "Pedir propuestas" en botones y migas. "Presupuesto" queda
-   * solo en el H1 y el title, por SEO (DECISIONES 24-11). "Proveedores", no
+   * Vocabulario: "presupuestos" en todo el sitio, también en botones y migas
+   * (DECISIONES 27-11; reemplaza el "Pedir propuestas" del 24-11). "Proveedores", no
    * "talleres" (la red incluye servicios que no son talleres). Nada de
    * métricas ni testimonios: solo lo que hoy es verdad (gratis, todo el
    * país, respuesta de AutoLibre en el día; ver `productFacts`).
@@ -155,7 +155,7 @@ export const presupuestoContent = {
       title: "Presupuestos gratis para tu auto, por WhatsApp",
       description:
         "Contanos qué le pasa a tu vehículo y recibí por WhatsApp presupuestos de proveedores de tu zona, en todo el país. Te respondemos en el día, gratis.",
-      breadcrumb: "Pedir propuestas",
+      breadcrumb: "Pedir presupuestos",
       homeBreadcrumb: "Inicio",
       breadcrumbLabel: "Migas de pan",
     },
@@ -190,7 +190,7 @@ export const presupuestoContent = {
     example: {
       title: "Así te llega la respuesta",
       intro:
-        "Las propuestas te llegan por WhatsApp o en la app, como prefieras. Vos elegís: nada se confirma sin que lo decidas.",
+        "Los presupuestos te llegan por WhatsApp o en la app, como prefieras. Vos elegís: nada se confirma sin que lo decidas.",
       whatsapp: { label: "Por WhatsApp" },
       app: {
         label: "En la app",
@@ -213,8 +213,8 @@ export const presupuestoContent = {
         beats: [
           { title: "Pedís", body: "Qué le pasa al auto, dónde y para cuándo." },
           {
-            title: "Comparás las propuestas",
-            body: "Precio, distancia y qué incluye cada una.",
+            title: "Comparás los presupuestos",
+            body: "Precio, distancia y qué incluye cada uno.",
           },
           {
             title: "Elegís",
@@ -240,7 +240,7 @@ export const presupuestoContent = {
             start: 17,
             end: 44.4,
             label:
-              "La app: te llegan 3 propuestas y las comparás lado a lado antes de elegir.",
+              "La app: te llegan 3 presupuestos y los comparás lado a lado antes de elegir.",
           },
           {
             src: "/videos/choosing-quote.mp4",
@@ -260,7 +260,7 @@ export const presupuestoContent = {
           { clip: 0, at: 2, step: 1 }, // Empezás a cargar el pedido.
           { clip: 0, at: 19.3, step: 2 }, // "Tu pedido fue enviado".
           { clip: 0, at: 22.5, step: 3 }, // "Estamos buscando quién te ayude".
-          { clip: 1, at: 20, step: 4 }, // "Te llegaron 3 propuestas".
+          { clip: 1, at: 20, step: 4 }, // "Te llegaron 3 presupuestos".
           { clip: 1, at: 41, step: 5 }, // "¿Elegís a Taller Isidro?".
           { clip: 2, at: 1, step: 6 }, // Taller elegido.
         ],
@@ -275,7 +275,7 @@ export const presupuestoContent = {
           "Hola! Te escribo desde AutoLibre.ai por el pedido AL-22123. Tenemos registrado:",
         lines: ["Toyota Corolla · NHJ877", "Service", "Tigre, esta semana"],
       },
-      proposalsIntro: "Te llegaron 3 propuestas:",
+      proposalsIntro: "Te llegaron 3 presupuestos:",
       providers: [
         { name: "1. Taller Isidro", price: "$ 225.000", detail: "12 km" },
         {
@@ -305,7 +305,7 @@ export const presupuestoContent = {
         },
         {
           number: "03",
-          title: "Te pasamos las propuestas",
+          title: "Te pasamos los presupuestos",
           body: "Te llegan por WhatsApp y elegís vos. Sin compromiso.",
         },
       ],
@@ -347,6 +347,6 @@ export const presupuestoContent = {
     },
 
     /** Nombre del landmark de la barra fija en celular. */
-    mobileBarLabel: "Pedí propuestas",
+    mobileBarLabel: "Pedí presupuestos",
   },
 } as const;

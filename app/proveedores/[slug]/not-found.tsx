@@ -7,7 +7,7 @@ import { partnerProfileContent } from "@/lib/content/partner-profile";
  * 404 de un perfil: el slug no existe, el negocio está inactivo o el link es
  * viejo. Lo dispara `notFound()` en la página ANTES de renderizar nada, así
  * que el status es un 404 real y Next suma el `noindex` solo. La salida es la
- * red completa o pedir propuestas igual.
+ * red completa o pedir presupuestos igual.
  */
 export default function PartnerNotFound() {
   const { eyebrow, title, body, primaryCta, secondaryCta } = partnerProfileContent.notFound;

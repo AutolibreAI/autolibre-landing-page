@@ -251,7 +251,7 @@ export const aboutContent = {
     paragraphs: [
       "AutoLibre nació en febrero de 2026 como una idea entre dos amigos de Buenos Aires, Nicolás y Ramiro, que querían llevar el mantenimiento de sus autos en un lugar cómodo. Probaron las apps que había y ninguna los convenció.",
       "La primera pregunta difícil la hizo Ramiro: lo complicado no es guardar datos, es lograr que la gente los cargue. Con eso en mente empezamos a probar. Primero usamos visión artificial para detectar daños de chapa y pintura. Después conectamos un adaptador OBD2 barato con inteligencia artificial: en su primera prueba, en el auto de Nicolás, marcó lo mismo que su mecánico ya le había dicho.",
-      "Con research y muchas charlas vimos que el diagnóstico con adaptador OBD2 le interesaba a pocos. El dolor real estaba en comparar talleres, recibir propuestas y no perder tiempo ni plata con los papeles y los vencimientos. Así llegamos a la app que hoy está en App Store, Google Play y web. El adaptador quedó como opcional, y el centro pasó a ser la gestión completa del vehículo y el marketplace de servicios.",
+      "Con research y muchas charlas vimos que el diagnóstico con adaptador OBD2 le interesaba a pocos. El dolor real estaba en comparar talleres, recibir presupuestos y no perder tiempo ni plata con los papeles y los vencimientos. Así llegamos a la app que hoy está en App Store, Google Play y web. El adaptador quedó como opcional, y el centro pasó a ser la gestión completa del vehículo y el marketplace de servicios.",
     ],
     /**
      * Lo que dejó esa primera prueba, destacado junto al `h2`. Es nuestra
@@ -355,7 +355,7 @@ export const aboutContent = {
         dateLabel: "Sep 2026",
         title: "Pedidos desde la web",
         description:
-          "Cualquiera puede pedir propuestas a proveedores sin descargar la app.",
+          "Cualquiera puede pedir presupuestos a proveedores sin descargar la app.",
         status: "done",
       },
       {

@@ -45,7 +45,7 @@ const schema = graph(
 
 /**
  * Home (rediseño 2026-11, fase 4a): hecho para que la visita pida
- * propuestas. Server Component; las únicas islas de cliente son las del
+ * presupuestos. Server Component; las únicas islas de cliente son las del
  * módulo de pedido (pestañas y form de Taller).
  *
  * Outline: h1 (hero) → h2 de los paneles del módulo → h2 por sección → h3

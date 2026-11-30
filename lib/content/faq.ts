@@ -15,7 +15,7 @@ export type PedidoFaqItem = FaqItem & {
 };
 
 /**
- * Preguntas del pedido de propuestas: la ÚNICA fuente para el Home
+ * Preguntas del pedido de presupuestos: la ÚNICA fuente para el Home
  * (`homeContent.faq.items`), `/pedido` y el grupo "Tu pedido" de
  * `/preguntas-frecuentes`. Cada pregunta y cada respuesta nombran el sujeto
  * y se entienden solas (un LLM las cita sueltas). Los hechos salen de
@@ -24,9 +24,9 @@ export type PedidoFaqItem = FaqItem & {
 export const pedidoFaqItems = [
   {
     id: "home-faq-costo",
-    question: "¿Cuánto cuesta pedir propuestas en AutoLibre?",
+    question: "¿Cuánto cuesta pedir presupuestos en AutoLibre?",
     answer:
-      "Pedir propuestas en AutoLibre es gratis. Solo le pagás al taller o proveedor que elijas, si decidís hacer el trabajo.",
+      "Pedir presupuestos en AutoLibre es gratis. Solo le pagás al taller o proveedor que elijas, si decidís hacer el trabajo.",
   },
   {
     id: "pedido-faq-gratis",
@@ -41,7 +41,7 @@ export const pedidoFaqItems = [
   },
   {
     id: "home-faq-app",
-    question: "¿Tengo que bajar la app para pedir propuestas en AutoLibre?",
+    question: "¿Tengo que bajar la app para pedir presupuestos en AutoLibre?",
     answer: `No. Podés hacer tu pedido ${productFacts.channels}. La app es gratis y además guarda los papeles, avisa los vencimientos y registra el historial de tu vehículo.`,
     link: { text: "La app es gratis", href: "/descarga" },
   },
@@ -158,7 +158,7 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "faq-diferencia",
         question: "¿En qué se diferencia AutoLibre de otras apps de diagnóstico?",
         answer:
-          "AutoLibre junta en una sola app el diagnóstico por síntomas, sin ningún dispositivo; la lectura de códigos de falla con un adaptador OBD2, explicada en lenguaje claro; y los papeles y vencimientos del vehículo, con avisos automáticos. Además, desde la app pedís propuestas a proveedores de tu zona.",
+          "AutoLibre junta en una sola app el diagnóstico por síntomas, sin ningún dispositivo; la lectura de códigos de falla con un adaptador OBD2, explicada en lenguaje claro; y los papeles y vencimientos del vehículo, con avisos automáticos. Además, desde la app pedís presupuestos a proveedores de tu zona.",
       },
       {
         id: "faq-tipo-fallas",
@@ -232,7 +232,7 @@ export const faqCategories: readonly FaqCategory[] = [
       {
         id: "faq-pedir-servicio",
         question: "¿Cómo pido un servicio para mi vehículo en AutoLibre?",
-        answer: `Podés pedirlo ${productFacts.channels}: contás qué necesita tu vehículo y te mandamos propuestas de proveedores de tu zona, que reciben el pedido con los datos del vehículo ya cargados.`,
+        answer: `Podés pedirlo ${productFacts.channels}: contás qué necesita tu vehículo y te mandamos presupuestos de proveedores de tu zona, que reciben el pedido con los datos del vehículo ya cargados.`,
       },
       {
         id: "faq-zonas",
@@ -243,7 +243,7 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "faq-elegir-taller",
         question: "¿Puedo elegir con qué taller trabajar?",
         answer:
-          "Sí. Vos elegís entre las propuestas que te mandamos: nada se confirma sin que lo decidas.",
+          "Sí. Vos elegís entre los presupuestos que te mandamos: nada se confirma sin que lo decidas.",
       },
       {
         id: "faq-recomendaciones",
@@ -328,7 +328,7 @@ export const faqContent = {
   /** Tarjeta "¿Seguís con dudas?" (columna izquierda; en celular, al final). */
   contactCard: {
     title: "¿Seguís con dudas?",
-    body: "Escribinos por WhatsApp y te ayudamos. Si ya sabés qué necesitás, pedí propuestas a proveedores de tu zona.",
+    body: "Escribinos por WhatsApp y te ayudamos. Si ya sabés qué necesitás, pedí presupuestos a proveedores de tu zona.",
     whatsapp: "Escribinos por WhatsApp",
     /** Link a `/pedido`: la etiqueta única del sitio (`siteContent.nav.quoteLink`). */
     pedido: "Hacé tu pedido",
@@ -338,12 +338,12 @@ export const faqContent = {
     meta: {
       title: "Preguntas frecuentes",
       description:
-        "Respuestas sobre AutoLibre: cómo pedir propuestas a proveedores de tu zona, la app, el diagnóstico con IA, el adaptador OBD2 y la documentación del auto.",
+        "Respuestas sobre AutoLibre: cómo pedir presupuestos a proveedores de tu zona, la app, el diagnóstico con IA, el adaptador OBD2 y la documentación del auto.",
       breadcrumb: "Preguntas frecuentes",
       homeBreadcrumb: "Inicio",
     },
     title: "Preguntas frecuentes",
-    lead: "Todo lo que nos preguntan sobre el pedido de propuestas, la app, el diagnóstico, el adaptador OBD2, los proveedores, los seguros y la documentación del vehículo.",
+    lead: "Todo lo que nos preguntan sobre el pedido de presupuestos, la app, el diagnóstico, el adaptador OBD2, los proveedores, los seguros y la documentación del vehículo.",
     /** Rótulo del índice de categorías (`<nav>`). */
     indexLabel: "Categorías",
   },

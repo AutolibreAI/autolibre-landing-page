@@ -92,14 +92,14 @@ export const partnerProfileContent = {
   }) => {
     const what = families.length > 0 ? `: ${joinList(families)}` : "";
     const where = coverageZone ? ` en ${coverageZone}` : "";
-    return `${name}${what}${where}. Pedí propuestas gratis por AutoLibre.`;
+    return `${name}${what}${where}. Pedí presupuestos gratis por AutoLibre.`;
   },
 
   head: {
     familiesLabel: "Rubros",
     zoneLabel: "Zona de cobertura:",
     /** Acción principal: el pedido por AutoLibre (`/pedido`). */
-    quote: "Pedile una propuesta",
+    quote: "Pedile un presupuesto",
     whatsapp: "WhatsApp",
     externalHint: "(se abre en otra pestaña)",
     share: {
@@ -139,9 +139,9 @@ export const partnerProfileContent = {
       answer: (name: string) => `Sí. ${name} atiende autos a GNC.`,
     },
     quote: {
-      question: (name: string) => `¿Cómo le pido una propuesta a ${name}?`,
+      question: (name: string) => `¿Cómo le pido un presupuesto a ${name}?`,
       answer: (name: string) =>
-        `Por AutoLibre: contás qué le pasa a tu auto desde la app, por WhatsApp o en autolibre.ai/pedido, y te llegan propuestas de los negocios de la red que pueden ayudarte, ${name} incluido. Es gratis y sin compromiso.`,
+        `Por AutoLibre: contás qué le pasa a tu auto desde la app, por WhatsApp o en autolibre.ai/pedido, y te llegan presupuestos de los negocios de la red que pueden ayudarte, ${name} incluido. Es gratis y sin compromiso.`,
     },
   },
 
@@ -153,13 +153,13 @@ export const partnerProfileContent = {
     contact: "Contacto y redes",
     email: "Email",
     mapAlt: (name: string) => `Mapa de ubicación de ${name}`,
-    /** Tarjeta "Pedile una propuesta" del costado: lleva a `/pedido`. */
+    /** Tarjeta "Pedile un presupuesto" del costado: lleva a `/pedido`. */
     quote: {
-      title: "Pedile una propuesta",
+      title: "Pedile un presupuesto",
       body: "Gratis y sin compromiso. Tu pedido también les llega a otros proveedores de tu zona, para que compares.",
       inputLabel: "¿Qué necesita tu auto?",
       placeholder: "¿Qué necesita tu auto?",
-      submit: "Pedir propuesta",
+      submit: "Pedir presupuesto",
     },
   },
 
@@ -169,7 +169,7 @@ export const partnerProfileContent = {
   },
 
   /** Barra fija en celular (`MobileActionBar`). */
-  stickyBar: { label: "Acciones del perfil", quote: "Pedir propuesta" },
+  stickyBar: { label: "Acciones del perfil", quote: "Pedir presupuesto" },
 
   notFound: {
     eyebrow: "Proveedores",

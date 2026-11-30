@@ -101,9 +101,9 @@ type Status =
  * módulo que registra un pedido en el backend (`/api/presupuesto`).
  *
  * 1. En la página: "¿Qué le pasa?" (placeholder con ejemplos que rotan) +
- *    "¿Dónde estás?" + "Pedir propuestas"; debajo, la salida por WhatsApp y
+ *    "¿Dónde estás?" + "Pedir presupuestos"; debajo, la salida por WhatsApp y
  *    los chips de "Lo más pedido".
- * 2. "Pedir propuestas" (con los dos campos completos) abre
+ * 2. "Pedir presupuestos" (con los dos campos completos) abre
  *    `RequestFlowOverlay`: la página se limpia, la barra sube y suma para
  *    cuándo, repuestos, kilometraje, patente, WhatsApp y consentimiento
  *    (checkbox desmarcado y obligatorio, decisión de producto del
@@ -143,7 +143,7 @@ export function ModuloForm({
     problemaFocused || values.problema !== "",
   );
   // Pantalla limpia: `overlayFrom` es la foto de la barra al tocar "Pedir
-  // propuestas" (el "First" del FLIP); `null` = cerrada.
+  // presupuestos" (el "First" del FLIP); `null` = cerrada.
   const [overlayFrom, setOverlayFrom] = useState<DOMRect | null>(null);
   // La confirmación ya se ve adentro de la capa (mide el bloque de la app).
   const [sentShown, setSentShown] = useState(false);
@@ -275,7 +275,7 @@ export function ModuloForm({
     track(ANALYTICS_EVENTS.quoteChipClicked, { chip: chip.id, placement, selected });
   }
 
-  /** "Pedir propuestas": valida la barra y abre la pantalla limpia. */
+  /** "Pedir presupuestos": valida la barra y abre la pantalla limpia. */
   function openRequestFlow(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setAttempted((current) => ({ ...current, bar: true }));

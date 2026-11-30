@@ -15,7 +15,7 @@
  * - Cobertura: todo el país, nunca "solo AMBA". AMBA se expande una vez por
  *   página ("Ciudad de Buenos Aires y Gran Buenos Aires"): `coverage.answer`
  *   la expande, `coverage.sentence` no.
- * - "En el día" es la respuesta de AutoLibre, no las propuestas de los
+ * - "En el día" es la respuesta de AutoLibre, no los presupuestos de los
  *   proveedores.
  * - AutoLibre no vende seguros: deriva a Intēgrity, que vende la póliza.
  * - No se publica razón social ni CUIT (SAS en formación).
@@ -34,22 +34,22 @@ export const productFacts = {
    * Definición canónica, en voseo: FAQ "¿Qué es AutoLibre?" y bajada de
    * `/sobre-nosotros`. Va textual, no se reescribe en otro lado.
    */
-  definition: `AutoLibre es un servicio argentino gratuito para dueños de ${VEHICLES}: contás qué necesita tu vehículo y te mandamos por WhatsApp propuestas de talleres y otros proveedores de tu zona. También tiene una app gratis para iPhone y Android que guarda los papeles, avisa los vencimientos y registra el historial de mantenimiento.`,
+  definition: `AutoLibre es un servicio argentino gratuito para dueños de ${VEHICLES}: contás qué necesita tu vehículo y te mandamos por WhatsApp presupuestos de talleres y otros proveedores de tu zona. También tiene una app gratis para iPhone y Android que guarda los papeles, avisa los vencimientos y registra el historial de mantenimiento.`,
   /**
    * La misma definición en tercera persona (mismos hechos, mismo orden):
    * structured data y `llms.txt`, que se citan fuera del sitio.
    */
-  definitionNeutral: `AutoLibre es un servicio argentino gratuito para dueños de ${VEHICLES}: la persona cuenta qué necesita su vehículo y AutoLibre le manda por WhatsApp propuestas de talleres y otros proveedores de su zona. También tiene una app gratis para iPhone y Android que guarda los papeles, avisa los vencimientos y registra el historial de mantenimiento.`,
+  definitionNeutral: `AutoLibre es un servicio argentino gratuito para dueños de ${VEHICLES}: la persona cuenta qué necesita su vehículo y AutoLibre le manda por WhatsApp presupuestos de talleres y otros proveedores de su zona. También tiene una app gratis para iPhone y Android que guarda los papeles, avisa los vencimientos y registra el historial de mantenimiento.`,
   /**
    * Versión corta (≤ 160 caracteres) para `siteConfig.description`: la meta
    * description por defecto y el manifest.
    */
   metaDescription:
-    "Pedí gratis por WhatsApp propuestas de talleres de tu zona para tu auto, moto, camioneta o utilitario. Y una app gratis para papeles, vencimientos e historial.",
+    "Pedí gratis por WhatsApp presupuestos de talleres de tu zona para tu auto, moto, camioneta o utilitario. Y una app gratis para papeles, vencimientos e historial.",
 
   vehicles: {
     list: VEHICLES,
-    answer: `Sí. AutoLibre atiende ${VEHICLES}: podés pedir propuestas para cualquiera de ellos y cargarlos en la app.`,
+    answer: `Sí. AutoLibre atiende ${VEHICLES}: podés pedir presupuestos para cualquiera de ellos y cargarlos en la app.`,
   },
 
   coverage: {
@@ -64,7 +64,7 @@ export const productFacts = {
   /** Lo responde AutoLibre, no los proveedores. */
   response: {
     answer:
-      "AutoLibre atiende las 24 horas, todos los días, y siempre te responde por WhatsApp en el día. Las propuestas dependen de cuándo responde cada proveedor.",
+      "AutoLibre atiende las 24 horas, todos los días, y siempre te responde por WhatsApp en el día. Los presupuestos dependen de cuándo responde cada proveedor.",
     short: "Te respondemos por WhatsApp en el día.",
   },
 
@@ -75,7 +75,7 @@ export const productFacts = {
   app: {
     /** `SoftwareApplication.description`. */
     description:
-      "App gratis de AutoLibre para iPhone y Android: guarda los papeles del vehículo, avisa los vencimientos de la VTV, el seguro, el impuesto de patente, el service y la licencia, registra el historial de mantenimiento, incluye la consulta de deuda del impuesto de patente y los turnos para la VTV, orienta con un diagnóstico con IA y permite pedir propuestas a proveedores de la zona.",
+      "App gratis de AutoLibre para iPhone y Android: guarda los papeles del vehículo, avisa los vencimientos de la VTV, el seguro, el impuesto de patente, el service y la licencia, registra el historial de mantenimiento, incluye la consulta de deuda del impuesto de patente y los turnos para la VTV, orienta con un diagnóstico con IA y permite pedir presupuestos a proveedores de la zona.",
     features: [
       {
         id: "papeles",
@@ -105,7 +105,7 @@ export const productFacts = {
       {
         id: "pedidos",
         title: "Pedidos a proveedores",
-        body: "Desde la app pedís propuestas a talleres y proveedores de tu zona y las comparás.",
+        body: "Desde la app pedís presupuestos a talleres y proveedores de tu zona y los comparás.",
       },
       {
         id: "varios-vehiculos",
@@ -129,13 +129,13 @@ export const productFacts = {
 
   /**
    * Las dos formas en que AutoLibre recomienda proveedores (2026-11-27): el
-   * algoritmo de reglas fijas de las propuestas y el asistente con IA de la
+   * algoritmo de reglas fijas de los presupuestos y el asistente con IA de la
    * app. Pagar (el precio por trabajo o el pack) no cambia el lugar de un
    * negocio (confirmado por el dueño el 2026-11-27).
    */
   recommendations: {
     answer:
-      "De dos formas. Las propuestas que te mandamos salen de un algoritmo de reglas fijas que tiene en cuenta la distancia, los rubros y especialidades de cada negocio, sus precios, sus horarios y disponibilidad, y la puntuación de los usuarios. Además, el asistente con IA de la app te recomienda proveedores según lo que necesitás. Lo que un negocio le paga a AutoLibre no cambia su lugar en las recomendaciones.",
+      "De dos formas. Para los presupuestos que te mandamos, un algoritmo de reglas fijas elige a los proveedores teniendo en cuenta la distancia, los rubros y especialidades de cada negocio, sus precios, sus horarios y disponibilidad, y la puntuación de los usuarios. Además, el asistente con IA de la app te recomienda proveedores según lo que necesitás. Lo que un negocio le paga a AutoLibre no cambia su lugar en las recomendaciones.",
     noPaidRanking: "Lo que un negocio le paga a AutoLibre no cambia su lugar en las recomendaciones.",
   },
 
@@ -144,7 +144,7 @@ export const productFacts = {
    * condiciones para proveedores viven SOLO en `providers-plans.ts`.
    */
   whyFree:
-    "Porque AutoLibre le cobra al proveedor, no a vos. Pedir propuestas y usar la app es gratis: solo le pagás al taller o proveedor por el trabajo, si decidís hacerlo. AutoLibre le cobra al negocio un precio fijo por cada trabajo que le acerca (el primero es gratis), no un porcentaje, y ese costo no se te suma al precio.",
+    "Porque AutoLibre le cobra al proveedor, no a vos. Pedir presupuestos y usar la app es gratis: solo le pagás al taller o proveedor por el trabajo, si decidís hacerlo. AutoLibre le cobra al negocio un precio fijo por cada trabajo que le acerca (el primero es gratis), no un porcentaje, y ese costo no se te suma al precio.",
 
   /** Cómo se conoce a los proveedores. No es una verificación. */
   vetting: {

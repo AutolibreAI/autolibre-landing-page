@@ -199,7 +199,7 @@ export const siteContent = {
     label: "Hacé tu pedido",
     whatsapp: {
       label: "WhatsApp",
-      text: "¡Hola! Quiero pedir propuestas para mi auto.",
+      text: "¡Hola! Quiero pedir presupuestos para mi auto.",
     },
   },
 

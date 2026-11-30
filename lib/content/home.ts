@@ -39,8 +39,8 @@ export const homeContent = {
    * template `%s · AutoLibre` del layout: la marca va escrita acá.
    */
   meta: {
-    title: "AutoLibre · Pedí propuestas de talleres cerca tuyo, gratis",
-    description: `Contá qué necesita tu auto o moto y recibí por WhatsApp propuestas de talleres de tu zona. Te respondemos en el día, gratis. ${MARKETING_PROVIDERS_COUNT} proveedores.`,
+    title: "AutoLibre · Pedí presupuestos de talleres cerca tuyo, gratis",
+    description: `Contá qué necesita tu auto o moto y recibí por WhatsApp presupuestos de talleres de tu zona. Te respondemos en el día, gratis. ${MARKETING_PROVIDERS_COUNT} proveedores.`,
     breadcrumb: "Inicio",
   },
 
@@ -62,7 +62,7 @@ export const homeContent = {
     },
     /** Nombra los vehículos que se atienden (`productFacts.vehicles`, 2026-11-27). */
     subtitle:
-      "Hacé tu pedido y recibí propuestas de talleres y proveedores cerca tuyo para tu auto, moto, camioneta o utilitario. Gratis y sin compromiso.",
+      "Hacé tu pedido y recibí presupuestos de talleres y proveedores cerca tuyo para tu auto, moto, camioneta o utilitario. Gratis y sin compromiso.",
   },
 
   /** "Todo lo que podés pedir": cada servicio lleva a `/pedido`. */
@@ -102,7 +102,7 @@ export const homeContent = {
   },
 
   /**
-   * Cómo funciona. El lienzo suma un ejemplo de propuestas con
+   * Cómo funciona. El lienzo suma un ejemplo de presupuestos con
    * "[Proveedor A]" y "$ [precio]": no hay datos reales para eso, así que no
    * se muestra (anotado en el INFORME).
    */
@@ -119,7 +119,7 @@ export const homeContent = {
       {
         id: "cf-02",
         number: "02",
-        title: "Te llegan propuestas",
+        title: "Te llegan presupuestos",
         body: "De proveedores que trabajan en tu zona, por WhatsApp. Te respondemos en el día.",
       },
       {
@@ -288,7 +288,7 @@ export const homeContent = {
   faq: {
     eyebrow: "Preguntas frecuentes",
     title: "Lo que más nos preguntan",
-    lead: "Cómo funciona el pedido de propuestas y qué hace la app, en respuestas cortas.",
+    lead: "Cómo funciona el pedido de presupuestos y qué hace la app, en respuestas cortas.",
     allLink: "Ver todas las preguntas",
     /** Cinco de `pedidoFaqItems` (`faq.ts`): la misma fuente que `/pedido` y `/preguntas-frecuentes`. */
     items: pickPedidoFaqItems([

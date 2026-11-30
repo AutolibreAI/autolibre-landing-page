@@ -5,8 +5,8 @@ import { homeContent } from "@/lib/content/home";
  * Copy del módulo de pedido (`components/modulo-pedido`): la pieza de
  * conversión que comparten el Home y `/pedido` (rediseño 2026-11, fase 3).
  *
- * Vocabulario: "Pedir propuestas" (DECISIONES 24-11). "Presupuesto" queda
- * solo en el H1 y el title de `/pedido`, por SEO.
+ * Vocabulario: "presupuestos" en todo el sitio (DECISIONES 27-11; reemplaza
+ * el "Pedir propuestas" del 24-11).
  *
  * Nada inventado: Auxilio y Multas llevan a los aliados que ya están en el
  * Home (`homeContent.allies`, con sus mismas URLs).
@@ -303,7 +303,7 @@ export const moduloPedidoContent = {
       placeholder: "Barrio o localidad",
       error: "Contanos en qué zona estás.",
     },
-    next: "Pedir propuestas",
+    next: "Pedir presupuestos",
 
     chips: {
       label: "Lo más pedido",
@@ -347,7 +347,7 @@ export const moduloPedidoContent = {
     whatsapp: {
       prompt: "¿Preferís chatear?",
       label: "Pedilo por WhatsApp",
-      text: "¡Hola! Quiero pedir propuestas para mi auto.",
+      text: "¡Hola! Quiero pedir presupuestos para mi auto.",
     },
 
     /**
@@ -403,7 +403,7 @@ export const moduloPedidoContent = {
        * nunca se inventa un número.
        */
       code: { before: "Tu pedido es el ", prefix: "#", after: ". " },
-      // "En el día" es la respuesta de AutoLibre, no las propuestas (`productFacts.response`).
+      // "En el día" es la respuesta de AutoLibre, no los presupuestos (`productFacts.response`).
       body: "Te escribimos por WhatsApp en el día.",
     },
 
@@ -416,15 +416,15 @@ export const moduloPedidoContent = {
     appPromo: {
       unlinked: {
         eyebrow: "Así se ve en la app",
-        title: "Con la app ves las propuestas apenas llegan",
-        body: "Comparás precio, distancia y qué incluye cada una, y elegís el taller en un toque.",
+        title: "Con la app ves los presupuestos apenas llegan",
+        body: "Comparás precio, distancia y qué incluye cada uno, y elegís el taller en un toque.",
         next: "Tus próximos pedidos los hacés y los seguís desde ahí.",
       },
       /** Solo con `APP_VINCULADA`. Revisar antes de prenderlo. */
       linked: {
         eyebrow: "Tu pedido ya está en la app",
         title: "Seguí este pedido desde el celular",
-        body: "Entrá con el mismo WhatsApp y vas a encontrar tu pedido con cada propuesta que llegue.",
+        body: "Entrá con el mismo WhatsApp y vas a encontrar tu pedido con cada presupuesto que llegue.",
         next: "Entrá con el WhatsApp que pusiste en el pedido.",
       },
       /** Nombre de la fila de pasos (no se ve; la fila es navegable con teclado). */
@@ -432,12 +432,12 @@ export const moduloPedidoContent = {
       steps: [
         {
           title: "Te avisamos con cada respuesta",
-          body: "Ves cuántas propuestas llegaron sin esperar el mensaje.",
+          body: "Ves cuántos presupuestos llegaron sin esperar el mensaje.",
           screen: { src: "/images/app/app-propuestas.webp", width: 432, height: 600 },
         },
         {
-          title: "Las comparás lado a lado",
-          body: "Precio, distancia y qué incluye cada una, con la recomendada marcada.",
+          title: "Los comparás lado a lado",
+          body: "Precio, distancia y qué incluye cada uno, con el recomendado marcado.",
           screen: { src: "/images/app/app-elegir.webp", width: 432, height: 600 },
         },
         {

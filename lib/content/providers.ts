@@ -34,7 +34,7 @@ export const providersContent = {
       lead: "Recibí consultas con la información del vehículo y el servicio que te piden. El registro es gratis.",
       checks: [
         // Las dos vías de recomendación (`productFacts.recommendations`, 2026-11-27).
-        "Aparecés en el directorio y en las recomendaciones de AutoLibre: en las propuestas que mandamos y en el asistente con IA de la app",
+        "Aparecés en el directorio y en las recomendaciones de AutoLibre: en los presupuestos que le acercamos al conductor y en el asistente con IA de la app",
         "El primer trabajo que te acercamos es gratis",
         "Todo por WhatsApp: recibís y respondés los pedidos desde tu chat",
       ],
@@ -155,7 +155,7 @@ export const providersContent = {
         {
           question: "¿Pagar me hace aparecer primero?",
           answer:
-            "No. Lo que pagás no cambia tu lugar en las recomendaciones de AutoLibre, ni en las propuestas que mandamos ni en el asistente con IA de la app: el usuario siempre elige libremente.",
+            "No. Lo que pagás no cambia tu lugar en las recomendaciones de AutoLibre, ni en los presupuestos que le acercamos al conductor ni en el asistente con IA de la app: el usuario siempre elige libremente.",
         },
       ],
     },

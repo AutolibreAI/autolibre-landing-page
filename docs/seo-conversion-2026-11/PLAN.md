@@ -133,7 +133,7 @@ Lo que más pesa para GEO. Bloqueada por las preguntas abiertas.
 - [ ] **M** · Aclarar los planes: definir "pedidos compatibles", unificar unidades de la tabla (`lib/content/providers-plans.ts`).
 - [ ] **S** · FAQs nuevas: por qué es gratis, cómo se eligen los proveedores, qué pasa con mis datos.
 - [ ] **S** · Erratas y registro: `lib/content/faq.ts:58`, `:130`, `:147`, `:153`.
-- [ ] **M** · Validar contra Search Console el cambio de vocabulario ("presupuestos" y "talleres" en lugar de "propuestas" y "proveedores") antes de aplicarlo en todo el sitio.
+- [x] **M** · Validar contra Search Console el cambio de vocabulario ("presupuestos" y "talleres" en lugar de "propuestas" y "proveedores") antes de aplicarlo en todo el sitio. Decidido por el owner el 2026-11-27: presupuestos ("proveedores" queda como está; ver `docs/rediseno-2026-11/DECISIONES.md`).
 
 **Cómo se mide:** conversión del Home y de `/pedido`; respuestas de ChatGPT, Perplexity y Gemini a "¿qué es AutoLibre?" y "¿AutoLibre funciona en [ciudad]?" antes y después.
 

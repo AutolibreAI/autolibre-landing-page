@@ -24,7 +24,7 @@ const PLACEMENT = "profile_head";
  * banda `brand-50`, migas, logo (o monograma), el único `h1`, zona y
  * modalidad, las familias y las acciones.
  *
- * Acciones, en orden de conversión: "Pedile una propuesta" (principal, a
+ * Acciones, en orden de conversión: "Pedile un presupuesto" (principal, a
  * `/pedido`: el pedido también les llega a otros negocios de la zona),
  * WhatsApp del negocio (secundaria, con borde; solo si hay `redirectLink`,
  * un wa.me con la atribución ya armada) y compartir (isla hoja).

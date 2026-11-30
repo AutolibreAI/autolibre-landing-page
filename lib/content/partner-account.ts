@@ -86,7 +86,7 @@ export const partnerAccountContent = {
     options: {
       customer: {
         title: "Soy cliente",
-        body: "Quiero pedir propuestas para mi auto.",
+        body: "Quiero pedir presupuestos para mi auto.",
       },
       partner: {
         title: "Tengo un taller o negocio",

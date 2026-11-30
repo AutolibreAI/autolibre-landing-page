@@ -61,7 +61,7 @@ type ContactState = {
 };
 
 type RequestFlowOverlayProps = {
-  /** Rect de la barra del hero al tocar "Pedir propuestas" (el "First" del FLIP). */
+  /** Rect de la barra del hero al tocar "Pedir presupuestos" (el "First" del FLIP). */
   readonly from: DOMRect;
   /** Rect actual de la barra del hero (vuelta y resize). */
   readonly getOriginRect: () => DOMRect | null;
@@ -102,7 +102,7 @@ function prefersReducedMotion() {
 }
 
 /**
- * Paso final del pedido en el Home. Al tocar "Pedir propuestas", la página
+ * Paso final del pedido en el Home. Al tocar "Pedir presupuestos", la página
  * "se limpia": una capa fija de `bg-card` tapa todo (header incluido), la
  * barra del hero sube con una animación FLIP hasta arriba (ya como resumen,
  * sin inputs: la zona elegida en Google Places no se puede romper acá) y los

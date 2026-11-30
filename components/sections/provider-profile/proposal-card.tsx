@@ -5,7 +5,7 @@ import { providerProfileContent as copy } from "@/lib/content/provider-profile";
 import type { PartnerProfile } from "@/lib/provider-profile/types";
 
 /**
- * Tarjeta "¿Necesitás una propuesta?" de la columna derecha. En la v1 el slug
+ * Tarjeta "¿Necesitás un presupuesto?" de la columna derecha. En la v1 el slug
  * del proveedor viaja SOLO como atribución (`origen` y `proveedor` en la URL):
  * `/pedido` todavía no lo lee ni apunta el pedido a ese proveedor (research
  * D19 y D12 de la spec 210). El `href` es ese contrato futuro, medido igual.

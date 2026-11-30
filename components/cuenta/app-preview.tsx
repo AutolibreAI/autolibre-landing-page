@@ -50,7 +50,7 @@ type AppPreviewProps = {
  *   el backend mande horarios estructurados.
  * - "Dónde está" con la dirección (el mini mapa solo con coordenadas).
  * - Barra: chat (si hay contacto) y "Pedir presupuesto", que es lo que dice
- *   la app HOY (debería pasar a "Pedir propuestas": ver el informe).
+ *   la app HOY (ya coincide con el vocabulario del sitio, DECISIONES 27-11).
  *
  * La pantalla del teléfono scrollea por dentro y se puede enfocar con Tab
  * (región con nombre). Los botones de la barra son dibujo: no hacen nada,
