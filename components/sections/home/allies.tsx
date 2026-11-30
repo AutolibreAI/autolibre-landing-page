@@ -33,7 +33,7 @@ import { siteContent } from "@/lib/content/site";
  */
 export function AlliesSection() {
   const { title, carouselLabel, adLabel, prevLabel, nextLabel, goToLabel, slides } = homeContent.allies;
-  const [asistir24, sinfotomultas, integrity, esquina] = slides;
+  const [asistir24, sinfotomultas, integrity, esquina, mostajo] = slides;
 
   return (
     // `canvas` como el panel de la app de abajo, que arranca con `pt-0`:
@@ -52,10 +52,12 @@ export function AlliesSection() {
         goToLabels={slides.map((_, position) => goToLabel(position + 1))}
         slides={[
           // Primero: es la promo con fecha de vencimiento (pedido 2026-11-25).
-          <EsquinaNeumaticoSlide key={esquina.id} slide={esquina} />,
+          <ImageAllySlide key={esquina.id} slide={esquina} ally={ALLIES.esquinaNeumatico} />,
           <Asistir24Slide key={asistir24.id} slide={asistir24} />,
           <SinFotomultasSlide key={sinfotomultas.id} slide={sinfotomultas} />,
           <IntegritySlide key={integrity.id} slide={integrity} />,
+          // Último (pedido de producto, 2026-11-30).
+          <ImageAllySlide key={mostajo.id} slide={mostajo} ally={ALLIES.mostajo} />,
         ]}
       />
     </Section>
@@ -100,7 +102,8 @@ const SLIDE_PADDING = "px-6 sm:px-10 md:px-12 lg:px-16";
 type Asistir24SlideData = (typeof homeContent.allies.slides)[0];
 type SinFotomultasSlideData = (typeof homeContent.allies.slides)[1];
 type IntegritySlideData = (typeof homeContent.allies.slides)[2];
-type EsquinaNeumaticoSlideData = (typeof homeContent.allies.slides)[3];
+/** Banner armado como imagen por el aliado: La Esquina del Neumático, Mostajo. */
+type ImageAllySlideData = (typeof homeContent.allies.slides)[3] | (typeof homeContent.allies.slides)[4];
 
 /** Logo de AutoLibre: ícono verde + "AutoLibre" blanco + ".AI" verde (la pieza original lo usa así, nunca el isologo todo blanco). */
 function AutoLibreMark({ className }: { readonly className?: string }) {
@@ -367,9 +370,10 @@ function IntegritySlide({ slide }: { readonly slide: IntegritySlideData }) {
 }
 
 /**
- * La Esquina del Neumático: la pieza la manda el aliado ya armada como imagen
- * (texto incluido), una para escritorio y otra para celular, cada una con su
- * propio link (`utm_content` distinto). Por eso son DOS links y no un
+ * Banner de imagen (La Esquina del Neumático, Mostajo): la pieza la manda el
+ * aliado ya armada como imagen (texto incluido), una para escritorio y otra
+ * para celular, cada una con su propio link (en La Esquina, `utm_content`
+ * distinto; en Mostajo, el mismo WhatsApp). Por eso son DOS links y no un
  * `<picture>`: con un solo `<a>` no se puede cambiar el `href` por pantalla.
  * El que no corresponde queda `hidden` (fuera del árbol de accesibilidad y,
  * con `loading="lazy"`, su imagen no se descarga).
@@ -380,8 +384,9 @@ function IntegritySlide({ slide }: { readonly slide: IntegritySlideData }) {
  * Desde 1440px todo el carrusel toma el alto 4:1 de esta pieza (`DESKTOP_HEIGHT`).
  * Abajo, la de celular va centrada sobre negro. Todo el banner es el link.
  */
-function EsquinaNeumaticoSlide({ slide }: { readonly slide: EsquinaNeumaticoSlideData }) {
+function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; readonly ally: Ally }) {
   const { externalHint } = siteContent.nav;
+  const headingId = `allies-${slide.id}-title`;
   const pieces = [
     {
       key: "mobile",
@@ -403,10 +408,10 @@ function EsquinaNeumaticoSlide({ slide }: { readonly slide: EsquinaNeumaticoSlid
 
   return (
     <article
-      aria-labelledby="allies-esquina-title"
+      aria-labelledby={headingId}
       className={`relative flex h-full w-full min-h-120 flex-col bg-black ${DESKTOP_HEIGHT}`}
     >
-      <h3 id="allies-esquina-title" className="sr-only">
+      <h3 id={headingId} className="sr-only">
         {slide.title}
       </h3>
       {pieces.map(({ key, placement, piece, link, image }) => (
@@ -415,7 +420,7 @@ function EsquinaNeumaticoSlide({ slide }: { readonly slide: EsquinaNeumaticoSlid
           href={piece.href}
           target="_blank"
           rel="sponsored noopener noreferrer"
-          {...allyAnalytics(ALLIES.esquinaNeumatico, placement)}
+          {...allyAnalytics(ally, placement)}
           className={`relative flex w-full flex-1 items-center justify-center overflow-hidden transition hover:opacity-95 ${link}`}
         >
           <Image

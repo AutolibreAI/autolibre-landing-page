@@ -223,6 +223,29 @@ export const homeContent = {
         },
         alt: "Activar beneficio: 20% OFF en alineación y balanceo en La Esquina del Neumático, exclusivo para usuarios de AutoLibre.AI. Válido en todas sus sucursales.",
       },
+      {
+        id: "mostajo",
+        /** Para el `<h3>` (solo lectores de pantalla): la pieza es una imagen. */
+        title: "Mostajo Verificaciones: un mecánico revisa el auto donde esté, con informe con fotos en menos de 24 h.",
+        /*
+         * Pieza armada como imagen, igual que La Esquina del Neumático
+         * (2026-11-30). Las dos piezas van al WhatsApp de Mostajo con el
+         * mensaje precargado que pidió producto.
+         */
+        desktop: {
+          src: "/brand/aliados/mostajo-desktop.png",
+          width: 1600,
+          height: 400,
+          href: "https://wa.me/5492215240100?text=Hola%2C%20vengo%20desde%20AutoLibre!",
+        },
+        mobile: {
+          src: "/brand/aliados/mostajo-mobile.png",
+          width: 780,
+          height: 1200,
+          href: "https://wa.me/5492215240100?text=Hola%2C%20vengo%20desde%20AutoLibre!",
+        },
+        alt: "Pedir verificación por WhatsApp: un mecánico de Mostajo Verificaciones revisa el auto donde esté (kilometraje, pintura, fallas borradas y frenos) y en menos de 24 h tenés el informe con fotos.",
+      },
     ],
   },
 

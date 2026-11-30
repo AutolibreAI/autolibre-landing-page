@@ -414,21 +414,24 @@ export const ALLIES = {
   integrity: "integrity",
   /** Banner pago ("Publicidad"). */
   esquinaNeumatico: "esquina_neumatico",
+  /** Banner de imagen con link a WhatsApp (2026-11-30). */
+  mostajo: "mostajo",
 } as const;
 
 export type Ally = (typeof ALLIES)[keyof typeof ALLIES];
 
 /**
  * Dónde está el link del aliado. Viaja como `placement` de `ally_clicked`.
- * El banner de La Esquina del Neumático tiene dos piezas con su propio link
- * (celular hasta 1440px, escritorio desde ahí): cada una con su placement.
+ * Los banners de imagen (La Esquina del Neumático, Mostajo) tienen dos piezas
+ * con su propio link (celular hasta 1440px, escritorio desde ahí): cada una
+ * con su placement.
  */
 export const ALLY_PLACEMENTS = {
   /** CTA de un banner armado con código (Asistir24, Sin Fotomultas, Intēgrity). */
   homeAllies: "home_allies",
-  /** Pieza de celular del banner pago (hasta 1440px). */
+  /** Pieza de celular de un banner de imagen (hasta 1440px). */
   homeAlliesMobile: "home_allies_mobile",
-  /** Pieza de escritorio del banner pago (desde 1440px). */
+  /** Pieza de escritorio de un banner de imagen (desde 1440px). */
   homeAlliesDesktop: "home_allies_desktop",
 } as const;
 

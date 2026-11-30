@@ -89,6 +89,7 @@ Desde el 2026-11-24 (rediseño, fase 4a) el Home monta el módulo de pedido (`pl
 | "Sumate a AutoLibre" de la banda para negocios      | `partner_register_started` | `placement: "home_band"`               | —                     | Click  |
 | CTA de un aliado del carrusel "Beneficios" (Asistir24, Sin Fotomultas, Intēgrity) | `ally_clicked` | `ally: "asistir24"` / `"sinfotomultas"` / `"integrity"`, `placement: "home_allies"` | — | Click (desde 2026-11-27). Sale del sitio, al aliado. El CTA de Intēgrity solo mide si tiene URL (sin URL es un botón deshabilitado) |
 | Banner pago ("Publicidad") de La Esquina del Neumático | `ally_clicked`          | `ally: "esquina_neumatico"`, `placement: "home_allies_mobile"` (pieza de celular, hasta 1440px) / `"home_allies_desktop"` (pieza de escritorio, desde 1440px) | — | Click (desde 2026-11-27). Todo el banner es el link. Sirve para reportarle clicks al anunciante |
+| Banner de imagen de Mostajo Verificaciones          | `ally_clicked`             | `ally: "mostajo"`, `placement: "home_allies_mobile"` / `"home_allies_desktop"` (mismo corte de 1440px) | — | Click (desde 2026-11-30). Todo el banner es el link, al WhatsApp de Mostajo |
 
 `ally_clicked` usa valores cerrados (`ALLIES` y `ALLY_PLACEMENTS` en `lib/analytics/events.ts`); el listener descarta un `data-analytics-ally` que no esté en la lista. Los CTA de aliados dentro del módulo de pedido (pestañas Auxilio y Multas) siguen siendo `quote_partner_clicked`.
 
