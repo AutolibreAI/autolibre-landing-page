@@ -49,7 +49,7 @@ export const pedidoFaqItems = [
     id: "home-faq-datos",
     question: "¿Qué datos necesita AutoLibre para un pedido?",
     answer:
-      "Para un pedido, AutoLibre necesita saber qué le pasa a tu vehículo, tu zona y tu WhatsApp. La patente es opcional: con ella ya sabemos marca, modelo y año, y te respondemos más rápido.",
+      "Para un pedido, AutoLibre necesita saber qué le pasa a tu vehículo, tu zona, tu WhatsApp y la patente: con ella ya sabemos marca, modelo y año, y te respondemos más rápido.",
   },
   {
     id: "home-faq-zona",

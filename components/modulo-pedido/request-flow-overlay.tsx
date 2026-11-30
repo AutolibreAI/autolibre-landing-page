@@ -671,18 +671,18 @@ function RequestFlowSurface({
                 </div>
               </div>
 
-              {/* Patente: opcional pero recomendada; al salir del campo se
-                  valida en clasific.ar (lo dispara `ModuloForm`, nunca bloquea). */}
+              {/* Patente: obligatoria; al salir del campo se valida en
+                  clasific.ar (lo dispara `ModuloForm`; ese lookup nunca bloquea). */}
               <div className="flex min-w-0 flex-col gap-1.5">
                 <label htmlFor={ids.patente} className={label}>
-                  {contactCopy.patente.label}{" "}
-                  <span className="font-normal text-fg-muted">{contactCopy.patente.optional}</span>
+                  {contactCopy.patente.label}
                 </label>
                 <div className="relative">
                   <input
                     id={ids.patente}
                     ref={fieldRefs.patente}
                     type="text"
+                    required
                     value={contact.patente}
                     onChange={(event) => contact.onPatenteChange(normalizePlateInput(event.target.value))}
                     onBlur={contact.onPatenteBlur}

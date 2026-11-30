@@ -79,11 +79,11 @@ function clientIpFrom(req: NextRequest): string | undefined {
 }
 
 /**
- * Patente opcional: ausente o vacía es `undefined` (el pedido entra sin
- * patente); presente pero mal formada es `null` (400). Vacía cuenta como
- * ausente porque el form de `/pedido` puede mandar el campo sin completar.
+ * Patente obligatoria en los dos clientes (pedido de producto, 2026-11-30):
+ * ausente o vacía es `undefined` (400 "falta"); presente pero mal formada es
+ * `null` (400 "inválida").
  */
-function optionalPlate(raw: unknown): string | null | undefined {
+function parsePlate(raw: unknown): string | null | undefined {
   if (raw === undefined || raw === null) return undefined;
   if (typeof raw === "string" && raw.trim() === "") return undefined;
   return canonicalPlate(raw);
@@ -208,10 +208,10 @@ function buildVehicleLookup(raw: unknown, plate: string): VehicleLookupSnapshot 
  * de /api/vehicle-lookup. Ese resultado viaja aparte, como `vehicleLookup`
  * (ver `buildVehicleLookup`), y el backend lo deja en `raw_submission`.
  *
- * Dos clientes: el modal de la home (patente obligatoria + checkbox de
- * consentimiento + snapshot del auto confirmado) y el form de `/pedido`
- * (patente opcional + snapshot si la validó, y el envío mismo es el
- * consentimiento: manda `consent: true`). El lookup de la patente lo hace
+ * Dos clientes, los dos con patente obligatoria: el modal de la home
+ * (checkbox de consentimiento + snapshot del auto confirmado) y la pestaña
+ * Taller del módulo de pedido (Home y `/pedido`: checkbox de consentimiento
+ * + snapshot si el lookup terminó a tiempo). El lookup de la patente lo hace
  * SIEMPRE el browser contra `/api/vehicle-lookup`: esta route no consulta
  * clasific.ar (sería una segunda llamada con cuota por el mismo pedido).
  *
@@ -248,11 +248,14 @@ export async function POST(req: NextRequest) {
     mileageKm: rawMileageKm,
   } = body;
 
-  const plate = optionalPlate(rawPlate);
+  const plate = parsePlate(rawPlate);
   const phone = parseArWhatsapp(contactPhone);
   const trimmedDescription = typeof description === "string" ? description.trim() : "";
   const trimmedAddress = typeof address === "string" ? address.trim() : "";
 
+  if (plate === undefined) {
+    return NextResponse.json({ error: "Ingresá la patente de tu vehículo." }, { status: 400 });
+  }
   if (plate === null) {
     return NextResponse.json({ error: "Ingresá una patente válida." }, { status: 400 });
   }
@@ -303,10 +306,9 @@ export async function POST(req: NextRequest) {
   }
 
   const trimmedEmail = typeof contactEmail === "string" ? contactEmail.trim() : "";
-  // Snapshot del lookup que hizo el browser (modal: auto confirmado; `/pedido`:
-  // patente validada). Sin patente nunca viaja: el backend da 400 si llega
-  // `vehicleLookup` sin `plate`.
-  const vehicleLookup = plate ? buildVehicleLookup(rawVehicleLookup, plate) : undefined;
+  // Snapshot del lookup que hizo el browser (modal: auto confirmado; Taller:
+  // patente validada). Solo si es de la misma patente (`buildVehicleLookup`).
+  const vehicleLookup = buildVehicleLookup(rawVehicleLookup, plate);
 
   try {
     const response = await fetch(`${apiUrl}/api/v1/quote-requests`, {
@@ -314,8 +316,8 @@ export async function POST(req: NextRequest) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         channel: "web",
-        // Opcional en el backend: sin patente el campo no viaja.
-        ...(plate ? { plate } : {}),
+        // Opcional en el backend, obligatoria acá (ver arriba).
+        plate,
         description: trimmedDescription,
         contactPhone: phone.canonical,
         location: buildLocation(trimmedAddress, latitude, longitude, locality, province),

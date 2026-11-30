@@ -360,11 +360,14 @@ export const moduloPedidoContent = {
         prefixLabel: "Código de país +54.",
         placeholder: "11 2345-6789",
       },
+      // Obligatoria (pedido de producto, 2026-11-30). El lookup en
+      // clasific.ar sigue sin bloquear: una patente bien formada que no se
+      // pudo validar se envía igual.
       patente: {
         label: "Patente",
-        optional: "(opcional, recomendada)",
         placeholder: "AB 123 CD",
         hint: "Con la patente ya sabemos marca, modelo y año, y los proveedores te responden más rápido.",
+        required: "Ingresá la patente de tu vehículo.",
         error: "Revisá la patente. Por ejemplo: AB123CD o ABC123.",
         status: {
           validating: "Validando patente…",
@@ -527,7 +530,8 @@ export const moduloPedidoContent = {
         name: "patente",
         label: "Patente",
         // Requerida acá por decisión de producto (2026-11-27). La de Taller
-        // (`taller.contact.patente`) es otra definición y sigue opcional.
+        // (`taller.contact.patente`) es otra definición; también es
+        // obligatoria desde el 2026-11-30.
         required: true,
         placeholder: "AB 123 CD",
         autoComplete: "off",

@@ -15,7 +15,7 @@ import {
 
 /**
  * Lógica de cliente del módulo de pedido (`components/modulo-pedido`), que
- * pega a `/api/presupuesto` con patente opcional. Sin JSX y sin estilos.
+ * pega a `/api/presupuesto` con patente obligatoria. Sin JSX y sin estilos.
  * Salió de `pedido-form.tsx` (el form viejo de `/pedido`, borrado en la fase
  * 4a del rediseño).
  */

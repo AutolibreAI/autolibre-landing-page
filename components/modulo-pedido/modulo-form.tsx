@@ -105,7 +105,8 @@ type Status =
  *    los chips de "Lo más pedido".
  * 2. "Pedir presupuestos" (con los dos campos completos) abre
  *    `RequestFlowOverlay`: la página se limpia, la barra sube y suma para
- *    cuándo, repuestos, kilometraje, patente, WhatsApp y consentimiento
+ *    cuándo, repuestos, kilometraje, patente (obligatoria desde el
+ *    2026-11-30), WhatsApp y consentimiento
  *    (checkbox desmarcado y obligatorio, decisión de producto del
  *    2026-11-24). El envío y la confirmación pasan ahí adentro; "Volver al
  *    inicio" deja el módulo vacío otra vez (`reset`).
@@ -226,9 +227,9 @@ export function ModuloForm({
   if (!values.zona.trim()) allErrors.zona = copy.zona.error;
   const phone = parseArWhatsapp(values.whatsapp);
   if (!phone.ok) allErrors.whatsapp = whatsappErrorMessage(phone.error, phone.diff);
-  if (values.patente && !isValidPlate(values.patente)) {
-    allErrors.patente = copy.contact.patente.error;
-  }
+  // Patente obligatoria: vacía pide completarla; mal formada, corregirla.
+  if (!values.patente) allErrors.patente = copy.contact.patente.required;
+  else if (!isValidPlate(values.patente)) allErrors.patente = copy.contact.patente.error;
   if (!consent) allErrors.consent = copy.contact.consent.error;
   // Un error se ve después del primer intento de su parte o, en WhatsApp y
   // patente, después de salir del campo. Desde ahí se corrige en vivo.
@@ -347,9 +348,10 @@ export function ModuloForm({
     const posthogIds = getPostHogIds();
 
     const result = await postQuoteRequest({
-      // Opcional: sin patente no viaja, ni ella ni el `vehicleLookup`.
-      ...(plateValue ? { plate: plateValue } : {}),
-      ...(plateValue && vehicleLookup ? { vehicleLookup } : {}),
+      // Obligatoria: acá siempre llega válida. El `vehicleLookup` solo si el
+      // lookup terminó a tiempo.
+      plate: plateValue,
+      ...(vehicleLookup ? { vehicleLookup } : {}),
       description: values.problema.trim(),
       contactPhone: values.whatsapp.trim(),
       address: values.zona.trim(),
