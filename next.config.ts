@@ -55,6 +55,23 @@ const nextConfig: NextConfig = {
    * (`?rubro=`, `?pagina=`) pasa sola al destino. `/proveedores` NO está
    * acá: sigue existiendo, ahora con el directorio.
    */
+  /**
+   * Cabeceras de seguridad en todas las respuestas (auditoría SEO del
+   * 2026-12-01). `SAMEORIGIN` y no `DENY`: el sitio no se embebe afuera, pero
+   * no rompe un iframe propio. HSTS ya lo pone Vercel; no se toca sin decisión.
+   */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

@@ -312,11 +312,15 @@ export const getPostBySlug = cache(
  * (`updatedAt`, ya filtrada por `laterDay`) y la última revisión de los datos
  * (`reviewedAt`). Revisar los hechos contra la fuente ES una modificación
  * relevante. `""` si no hay ninguna: el schema cae en `datePublished`.
+ *
+ * Solo cuenta si es posterior a `date`: una nota revisada el 30/11 y publicada
+ * el 01/12 quedaba "modificada antes de publicarse" (auditoría del 2026-12-01).
  */
 export function postModifiedDate(
-  post: Pick<BlogPost, "updatedAt" | "reviewedAt">,
+  post: Pick<BlogPost, "date" | "updatedAt" | "reviewedAt">,
 ): string {
-  return post.updatedAt > post.reviewedAt ? post.updatedAt : post.reviewedAt;
+  const latest = post.updatedAt > post.reviewedAt ? post.updatedAt : post.reviewedAt;
+  return latest > post.date ? latest : "";
 }
 
 /** `/blog/[category]/[slug]` de un post. Único lugar que arma esta URL. */

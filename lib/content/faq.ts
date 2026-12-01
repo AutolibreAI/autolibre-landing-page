@@ -199,7 +199,7 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "faq-que-escaner",
         question: "¿Qué adaptador OBD2 recomienda AutoLibre?",
         answer:
-          'La recomendación principal es el Vgate iCar Pro: bajo consumo de batería y una conexión estable, probada con la app. También son compatibles el Konnwei KW906 y el ELM327 v1.5. Atención con el ELM327: hay versiones que no funcionan con iPhone. Antes de comprarlo, asegurate de que diga "BLE" o "Bluetooth 4.0" en la descripción.',
+          'Uno Bluetooth Low Energy (BLE): con esos la conexión es estable en iPhone y en Android. Hay adaptadores que no funcionan con iPhone, así que antes de comprarlo asegurate de que diga "BLE" o "Bluetooth 4.0" en la descripción. Escribinos por WhatsApp y te decimos cuál comprar.',
       },
       {
         id: "faq-autos-compatibles",
@@ -221,7 +221,7 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "faq-ios-android",
         question: "¿El adaptador OBD2 funciona con iPhone y Android?",
         answer:
-          "Sí, si usa Bluetooth Low Energy (BLE): con esos adaptadores la conexión es estable en iPhone y en Android. Si usás un ELM327, fijate que la versión sea BLE antes de usarlo con iPhone.",
+          'Sí, si usa Bluetooth Low Energy (BLE): con esos adaptadores la conexión es estable en iPhone y en Android. Para iPhone, antes de comprarlo fijate que diga "BLE" o "Bluetooth 4.0" en la descripción.',
       },
     ],
   },

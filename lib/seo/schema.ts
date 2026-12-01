@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/seo/config";
 import type { PartnerDetail } from "@/lib/autolibre-api";
+import { ABOUT_COPY_READY, aboutContent } from "@/lib/content/about";
 import { allFaqItems } from "@/lib/content/faq";
 import { productFacts } from "@/lib/content/product-facts";
 import { businessTypeFor } from "@/lib/provider-profile/business-type";
@@ -25,6 +26,17 @@ export function personId(id: string) {
   return `${siteConfig.url}/sobre-nosotros#${id}`;
 }
 
+/**
+ * Fundadores con copy real (`ABOUT_COPY_READY`): con nombres de relleno serían
+ * entidades inventadas. Van en el `Organization` de TODAS las páginas, no solo
+ * en `/sobre-nosotros`: el nodo es uno solo (`@id`) y la home es la que más
+ * se lee (auditoría SEO del 2026-12-01). Los `Person` viven en
+ * `/sobre-nosotros`; acá se referencian por `@id`.
+ */
+const FOUNDER_IDS = (ABOUT_COPY_READY ? aboutContent.team.members : [])
+  .filter((m) => m.founder)
+  .map((m) => personId(m.id));
+
 type OrganizationExtras = {
   /** `@id` (ver `personId`) de los fundadores. */
   founderIds?: readonly string[];
@@ -35,23 +47,31 @@ type OrganizationExtras = {
 };
 
 /**
- * Sin argumentos es la organización de siempre (todas las páginas). La página
- * "Sobre nosotros" le suma fundadores, equipo y fecha de fundación: cada campo
- * sale solo si tiene valor.
+ * Sin argumentos es la organización de siempre (todas las páginas), con
+ * fundadores y fecha de fundación. La página "Sobre nosotros" le suma el
+ * equipo: cada campo sale solo si tiene valor.
  */
 export function organizationSchema({
-  founderIds = [],
+  founderIds = FOUNDER_IDS,
   employeeIds = [],
-  foundingDate,
+  foundingDate = aboutContent.foundingDate,
 }: OrganizationExtras = {}) {
   return {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
-    name: siteConfig.legalName,
-    alternateName: siteConfig.name,
+    /**
+     * El mismo nombre principal que el `WebSite` (auditoría del 2026-12-01):
+     * con "AutoLibre.AI" acá y "AutoLibre" allá, la entidad tenía dos nombres.
+     * La marca con dominio queda como `alternateName`. No va `legalName`: la
+     * SAS está en formación y todavía no hay razón social.
+     */
+    name: siteConfig.name,
+    alternateName: siteConfig.legalName,
     url: siteConfig.url,
     // Definición canónica completa (`productFacts`): la misma de la FAQ y de `llms.txt`.
     description: productFacts.definitionNeutral,
+    disambiguatingDescription: productFacts.disambiguation,
+    foundingLocation: { "@type": "Place", name: productFacts.foundingLocation },
     /**
      * Google pide el logo como `ImageObject` con dimensiones declaradas: sin
      * width/height tiene que descargar la imagen para saber si cumple el

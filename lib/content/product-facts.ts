@@ -47,6 +47,16 @@ export const productFacts = {
   metaDescription:
     "Pedí gratis por WhatsApp presupuestos de talleres de tu zona para tu auto, moto, camioneta o utilitario. Y una app gratis para papeles, vencimientos e historial.",
 
+  /**
+   * Desambiguación de la entidad (`disambiguatingDescription` del
+   * `Organization`): hay homónimos que los buscadores confunden con AutoLibre
+   * (auditoría SEO del 2026-12-01).
+   */
+  disambiguation:
+    "AutoLibre es un servicio y una app argentina para dueños de vehículos; no es Autolib', el servicio de autos compartidos de París, ni AutoLibre de Uruguay.",
+  /** Dónde nació AutoLibre (`foundingLocation`): la misma ciudad que cuenta `/sobre-nosotros`. */
+  foundingLocation: "Buenos Aires, Argentina",
+
   vehicles: {
     list: VEHICLES,
     answer: `Sí. AutoLibre atiende ${VEHICLES}: podés pedir presupuestos para cualquiera de ellos y cargarlos en la app.`,
@@ -54,9 +64,9 @@ export const productFacts = {
 
   coverage: {
     /** Sin sujeto y sin expandir AMBA: subtítulos, cuando la página ya lo expandió. */
-    sentence: "Funciona en todo el país. Hoy la red de proveedores es más grande en AMBA y el corredor norte.",
+    sentence: "Funciona en todo el país. Hoy la red de proveedores es más grande en AMBA.",
     /** Con sujeto y AMBA expandido: la FAQ "¿Dónde funciona AutoLibre?". */
-    answer: `AutoLibre funciona en todo el país y atiende pedidos de cualquier zona. Hoy la red de proveedores es más grande en ${AMBA_EXPANDED} y el corredor norte.`,
+    answer: `AutoLibre funciona en todo el país y atiende pedidos de cualquier zona. Hoy la red de proveedores es más grande en ${AMBA_EXPANDED}.`,
     /** Rótulo corto (badges). */
     label: "En todo el país",
   },
@@ -129,13 +139,14 @@ export const productFacts = {
 
   /**
    * Las dos formas en que AutoLibre recomienda proveedores (2026-11-27): el
-   * algoritmo de reglas fijas de los presupuestos y el asistente con IA de la
-   * app. Pagar (el precio por trabajo o el pack) no cambia el lugar de un
+   * algoritmo de reglas fijas de los presupuestos y la app, que muestra
+   * proveedores según lo que se necesita (2026-12-01: no se dice que una IA
+   * recomienda). Pagar (el precio por trabajo o el pack) no cambia el lugar de un
    * negocio (confirmado por el dueño el 2026-11-27).
    */
   recommendations: {
     answer:
-      "De dos formas. Para los presupuestos que te mandamos, un algoritmo de reglas fijas elige a los proveedores teniendo en cuenta la distancia, los rubros y especialidades de cada negocio, sus precios, sus horarios y disponibilidad, y la puntuación de los usuarios. Además, el asistente con IA de la app te recomienda proveedores según lo que necesitás. Lo que un negocio le paga a AutoLibre no cambia su lugar en las recomendaciones.",
+      "De dos formas. Para los presupuestos que te mandamos, un algoritmo de reglas fijas elige a los proveedores teniendo en cuenta la distancia, los rubros y especialidades de cada negocio, sus precios, sus horarios y disponibilidad, y la puntuación de los usuarios. Además, la app te muestra proveedores según lo que necesitás. Lo que un negocio le paga a AutoLibre no cambia su lugar en las recomendaciones.",
     noPaidRanking: "Lo que un negocio le paga a AutoLibre no cambia su lugar en las recomendaciones.",
   },
 

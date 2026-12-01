@@ -88,7 +88,7 @@ export const siteConfig = {
     "https://www.tiktok.com/@autolibreai",
     "https://www.instagram.com/autolibreai/",
     "https://x.com/autolibreai",
-    "https://linkedin.com/company/auto-libre-ai",
+    "https://www.linkedin.com/company/autolibre-ai",
   ],
   /**
    * Handle de X para `twitter:site` y `twitter:creator`. Sin esto la tarjeta

@@ -13,6 +13,5 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ["/api/", "/ingest/", "/proveedores-filtros"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
-    host: siteConfig.url,
   };
 }

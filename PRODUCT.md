@@ -11,7 +11,7 @@ web
 Dueños de autos, motos, camionetas y utilitarios en Argentina. Actualizado el
 2026-11-27 (dueño del producto): AutoLibre funciona en todo el país y atiende
 pedidos de cualquier zona; hoy el foco (y la red de proveedores más grande)
-está en AMBA y el corredor norte, para concentrar la demanda y ser más
+está en AMBA (desde el 2026-12-01 el corredor norte no se nombra en la web), para concentrar la demanda y ser más
 efectivos con los proveedores. Ya no vale "Hoy operamos en AMBA y estamos
 ampliando". Fuente única: `productFacts` en `lib/content/product-facts.ts`.
 
@@ -51,8 +51,9 @@ SEO/GEO; viven en `lib/content/product-facts.ts`):
   El directorio puede listar aseguradoras.
 - Recomendaciones: de dos formas. Para los presupuestos, los proveedores
   salen de un algoritmo de reglas fijas (distancia, rubros, especialidades, precios, horarios y
-  disponibilidad, puntuación de los usuarios) y el asistente con IA de la app
-  también recomienda proveedores según lo que se necesita. Lo que un negocio
+  disponibilidad, puntuación de los usuarios) y la app también muestra
+  proveedores según lo que se necesita (2026-12-01: no se dice que una IA
+  recomienda). Lo que un negocio
   paga (precio por trabajo o pack) no cambia su lugar en las recomendaciones.
 - Proveedores: el equipo habla con cada negocio por WhatsApp y por teléfono, y
   cuando puede visita el taller y conoce al dueño. No es una "verificación".
@@ -246,9 +247,10 @@ publicable es esto:
   nuevo.
 - Los precios se actualizan cada tres meses. No hay topes de pedidos ni de
   presupuestos por mes: todo negocio registrado recibe pedidos y responde.
-- Pagar no influye en la recomendación de la IA. (2026-11-27: las
-  recomendaciones salen de un algoritmo de reglas fijas Y del asistente con IA
-  de la app; pagar no cambia el lugar del negocio en ninguna de las dos.)
+- Pagar no influye en las recomendaciones. (2026-11-27: salen de un algoritmo
+  de reglas fijas Y de la app, que muestra proveedores según lo que se
+  necesita; pagar no cambia el lugar del negocio en ninguna de las dos.
+  2026-12-01: en el contenido público no se dice que una IA recomienda.)
 
 No se publica nada más: ni IVA o facturación, ni cómo se paga el pack (medio
 de pago, transferencia, comprobante), ni el vencimiento del pack (decisión del
