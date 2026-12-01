@@ -348,6 +348,12 @@ export const moduloPedidoContent = {
       prompt: "¿Preferís chatear?",
       label: "Pedilo por WhatsApp",
       text: "¡Hola! Quiero pedir presupuestos para mi auto.",
+      /**
+       * Solo en `/pedido` (`modulo_pedido`): el botón va más grande y con esta
+       * línea debajo, como el WhatsApp del hero viejo (hasta el 27/11 era el
+       * CTA principal de la campaña de Meta). En el Home no se muestra.
+       */
+      pedidoNote: "Lo más rápido: hablás directo con nosotros.",
     },
 
     /**

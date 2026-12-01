@@ -77,8 +77,8 @@ export function ModuloPedido({
   const taller = copy.taller;
   // Igual que los WhatsApp de `/pedido`: abrir el chat ahí es la conversión
   // de la campaña (`Lead`); en el resto del sitio es un `Contact`.
-  const leadSource =
-    placement === QUOTE_MODULE_PLACEMENTS.pedido ? LEAD_SOURCES.whatsapp : undefined;
+  const isPedido = placement === QUOTE_MODULE_PLACEMENTS.pedido;
+  const leadSource = isPedido ? LEAD_SOURCES.whatsapp : undefined;
 
   const whatsappProps = (tab: QuoteTab) => ({
     target: "_blank",
@@ -175,6 +175,30 @@ export function ModuloPedido({
     );
   }
 
+  /**
+   * "¿Preferís chatear?" + WhatsApp, entre la barra y "Lo más pedido". En
+   * `/pedido` pesa más (botón de 56px y "Lo más rápido…" debajo): ahí abrir el
+   * chat es la conversión de la campaña de Meta y, hasta el 27/11, era el CTA
+   * principal del hero. Se decide en el server por `placement`: sin CLS.
+   * `key`: en el Home este `<p>` es el slot mismo (ver AGENTS.md, "Slots").
+   */
+  const whatsappPrompt = (key?: string) => (
+    <p key={key} className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-control text-fg-muted">
+      {taller.whatsapp.prompt}
+      <ButtonAnchor
+        href={whatsappUrl(taller.whatsapp.text)}
+        variant="whatsapp"
+        size={isPedido ? "56" : "44"}
+        className={isPedido ? "max-sm:w-full" : undefined}
+        {...whatsappProps(QUOTE_TABS.taller)}
+      >
+        <Icon name="whatsapp" size={isPedido ? 22 : 20} strokeWidth={1.8} />
+        {taller.whatsapp.label}
+        {externalHint}
+      </ButtonAnchor>
+    </p>
+  );
+
   // Todo elemento que viaja como prop a `ModuloForm` lleva `key`: la isla los
   // monta entre hermanos y RSC los valida como hijos de una lista (ver
   // AGENTS.md, "Slots de Server a Client").
@@ -208,19 +232,18 @@ export function ModuloPedido({
         ),
       }))}
       whatsapp={
-        <p key="whatsapp" className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-control text-fg-muted">
-          {taller.whatsapp.prompt}
-          <ButtonAnchor
-            href={whatsappUrl(taller.whatsapp.text)}
-            variant="whatsapp"
-            size="44"
-            {...whatsappProps(QUOTE_TABS.taller)}
-          >
-            <Icon name="whatsapp" size={20} strokeWidth={1.8} />
-            {taller.whatsapp.label}
-            {externalHint}
-          </ButtonAnchor>
-        </p>
+        isPedido ? (
+          <div key="whatsapp" className="flex flex-col items-center gap-2.5">
+            {whatsappPrompt()}
+            <p className="flex items-center justify-center gap-2 text-sm text-fg-muted">
+              <Icon name="clock" size={16} className="shrink-0 text-brand-hover" />
+              {taller.whatsapp.pedidoNote}
+            </p>
+          </div>
+        ) : (
+          // El Home queda igual que antes.
+          whatsappPrompt("whatsapp")
+        )
       }
       consentLinks={{
         // En otra pestaña: salir de acá perdería lo que la persona cargó.
