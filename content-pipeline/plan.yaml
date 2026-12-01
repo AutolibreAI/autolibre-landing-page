@@ -292,9 +292,9 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 02/12/2026
-    status: planned
+    status: hygraph-draft
     blockedBy: null
-    hygraphId: null
+    hygraphId: cmx4p1pnqay7a07n6c9eum6w8
 
   - slug: cubiertas-cuando-cambiarlas-medida
     title: "Cubiertas del auto: cuándo cambiarlas y cómo leer la medida"
@@ -304,9 +304,9 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 03/12/2026
-    status: planned
+    status: hygraph-draft
     blockedBy: null
-    hygraphId: null
+    hygraphId: cmx4p5c4mb1sk07n673r7xt0q
 
   - slug: comprar-auto-usado-que-revisar
     title: "Comprar un auto usado: qué revisar antes de pagar"
@@ -316,9 +316,9 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 04/12/2026
-    status: planned
+    status: hygraph-draft
     blockedBy: null
-    hygraphId: null
+    hygraphId: cmx4p8qqaau1a06lqa97mkpn9
 
   - slug: antes-de-salir-a-la-ruta
     title: "Antes de salir a la ruta: qué revisar del auto y qué llevar"
@@ -328,9 +328,9 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 05/12/2026
-    status: planned
+    status: hygraph-draft
     blockedBy: null
-    hygraphId: null
+    hygraphId: cmx4pdb6wayqo06lqdlsj6wj2
 
   - slug: convertir-auto-a-gnc
     title: "Pasar el auto a GNC: cómo es la conversión y qué papeles te dan"
@@ -340,9 +340,9 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 06/12/2026
-    status: planned
+    status: hygraph-draft
     blockedBy: null
-    hygraphId: null
+    hygraphId: cmx4pgww4bfvj07n6u7q2n5bt
 
   - slug: testigos-del-tablero-colores
     title: "Testigos del tablero: qué significa cada color y cuándo parar"
@@ -352,6 +352,6 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 07/12/2026
-    status: planned
+    status: hygraph-draft
     blockedBy: null
-    hygraphId: null
+    hygraphId: cmx4pkc30biyh07n6mjb6cfwg
