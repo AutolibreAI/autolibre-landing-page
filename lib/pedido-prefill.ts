@@ -2,8 +2,8 @@
  * Texto de "¿Qué le pasa?" que se escribe FUERA de `/pedido` (banda del
  * directorio, tarjeta del perfil de proveedor) y llega al módulo de pedido ya
  * cargado. Viaja por `sessionStorage` y NO por la URL: lo que escribe la
- * persona no puede terminar en el `$pageview` de PostHog, en el pageview de
- * GTM ni en los logs (regla de `lib/analytics/events.ts`: nunca lo que
+ * persona no puede terminar en el `$pageview` de PostHog, en el `PageView`
+ * de Meta ni en los logs (regla de `lib/analytics/events.ts`: nunca lo que
  * escribe la persona).
  *
  * Se lee una sola vez y se borra: volver a `/pedido` otro día no trae un

@@ -1,3 +1,5 @@
+import { META_CUSTOM_EVENTS, META_EVENTS } from "./meta-pixel";
+
 /**
  * Super property `app` de TODOS los eventos de PostHog de la landing (los
  * del navegador vía `register` y los del server). El proyecto de PostHog
@@ -8,8 +10,8 @@ export const ANALYTICS_APP = "landing";
 
 /**
  * Catálogo ÚNICO de eventos del sitio. Nombres de producto en snake_case
- * (los que se ven en PostHog y en el `dataLayer` de GTM); cada entrada
- * decide quién lo manda a PostHog. Cualquier evento nuevo se agrega acá
+ * (los que se ven en PostHog); cada entrada decide además si tiene un
+ * equivalente en Meta y con qué params. Cualquier evento nuevo se agrega acá
  * primero: `track()` (`lib/analytics/track.ts`) no manda nada que no esté en
  * este catálogo.
  *
@@ -21,7 +23,7 @@ export const ANALYTICS_APP = "landing";
  * patente, ni zona, ni lo que la persona escribe.
  */
 export const ANALYTICS_EVENTS = {
-  /** Click en un link de WhatsApp (con `lead_source` en `/pedido`). */
+  /** Click en un link de WhatsApp. Meta: `Lead` si trae `lead_source`, si no `Contact`. */
   whatsappClicked: "whatsapp_clicked",
   /**
    * Click en una acción del perfil de un proveedor (llamar, cómo llegar,
@@ -40,12 +42,12 @@ export const ANALYTICS_EVENTS = {
   quoteCtaClicked: "quote_cta_clicked",
   /**
    * Empezó un pedido de presupuesto (form de `/pedido` o pestaña Taller del
-   * módulo de pedido, con `tab` y `placement`).
+   * módulo de pedido, con `tab` y `placement`). Meta: `QuoteStart`.
    */
   quoteStarted: "quote_started",
   /**
    * Vio un paso del modal de presupuesto o el paso 2 del módulo de pedido
-   * (con `tab` y `placement`).
+   * (con `tab` y `placement`). Meta: `PedidoPaso`.
    */
   quoteStepViewed: "quote_step_viewed",
   /**
@@ -64,8 +66,8 @@ export const ANALYTICS_EVENTS = {
   quotePartnerClicked: "quote_partner_clicked",
   /**
    * Pedido registrado por el backend. En PostHog lo manda el SERVER (ver
-   * `app/api/presupuesto/route.ts`); el navegador sólo lo empuja al
-   * `dataLayer` de GTM.
+   * `app/api/presupuesto/route.ts`); el navegador sólo manda el `Lead` de Meta
+   * con el `eventID` compartido con la Conversions API.
    */
   quoteSubmitted: "quote_submitted",
   /** El envío del pedido falló (red o respuesta de error). Sólo PostHog. */
@@ -97,8 +99,9 @@ export const ANALYTICS_EVENTS = {
    */
   directoryEmptyQuoteClicked: "directory_empty_quote_clicked",
   /**
-   * Embudo de contratación online (spec 212). Sólo PostHog (y el `dataLayer`
-   * de GTM, como todo el catálogo).
+   * Embudo de contratación online (spec 212). Sólo PostHog: si marketing
+   * quiere optimizar campañas sobre la suscripción, el que va a Meta es
+   * `plan_checkout_confirmed` (decisión pendiente).
    *
    * Click en un botón de contratar un plan (clickable, con
    * `data-analytics-plan`). Hasta el 2026-11-26 lo mandaban las tarjetas de
@@ -173,7 +176,7 @@ export const ANALYTICS_EVENTS = {
    * (clickable, con `data-analytics-ally` y `data-analytics-placement`),
    * incluido el banner pago ("Publicidad") de La Esquina del Neumático. Fase 0
    * del plan SEO/conversión (2026-11-27). Sólo PostHog: es tráfico que se le
-   * manda a un tercero, no una conversión. Los CTA de aliados
+   * manda a un tercero, no una conversión de la campaña. Los CTA de aliados
    * del módulo de pedido siguen siendo `quote_partner_clicked`.
    */
   allyClicked: "ally_clicked",
@@ -195,9 +198,10 @@ export type AnalyticsEventName =
   (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];
 
 /**
- * De dónde vino una conversión de `/pedido`: viaja como `lead_source`. Es lo
- * que permite separar en los reportes los dos caminos (form y WhatsApp).
- * Cerrado a propósito: el listener de `data-analytics-lead-source`
+ * De dónde vino un `Lead`: viaja como `lead_source`. Los dos caminos de
+ * `/pedido` convierten con el mismo evento estándar de Meta (la campaña
+ * optimiza sobre `Lead`) y este param es lo que permite separarlos en los
+ * reportes. Cerrado a propósito: el listener de `data-analytics-lead-source`
  * descarta cualquier otro valor.
  */
 export const LEAD_SOURCES = {
@@ -266,7 +270,7 @@ export type QuoteCtaPlacement =
 /**
  * Ubicaciones del layout compartido (header, menú de cuenta, barra fija,
  * footer y botón flotante). Viajan como `placement` de `whatsapp_clicked`
- * (WhatsApp de AutoLibre, sin `lead_source`) y de
+ * (WhatsApp de AutoLibre, sin `lead_source`: en Meta es `Contact`) y de
  * `partner_register_started` ("Sumá tu negocio"). Son strings libres en el
  * listener; esta lista es la referencia para no inventar variantes.
  */
@@ -438,7 +442,7 @@ export type AnalyticsEventProps = {
   whatsapp_clicked: {
     /** Ubicación del botón (`header`, `hero`, `sticky_bar`, `confirmation`…). */
     placement?: string;
-    /** Sólo en `/pedido` (salvo la confirmación): de qué camino vino la conversión. */
+    /** Sólo en `/pedido` (salvo la confirmación): convierte como `Lead`. */
     lead_source?: LeadSource;
     /** El click vino después de dejar un pedido. */
     pedido?: true;
@@ -570,6 +574,19 @@ export type AnalyticsEventProps = {
 
 export type AnalyticsProps = Record<string, string | number | boolean>;
 
+/** Evento de Meta equivalente y qué props de PostHog viajan como sus params. */
+export type MetaMapping = {
+  readonly name: string;
+  /** `trackCustom` en lugar de `track` (eventos que no son estándar de Meta). */
+  readonly custom?: boolean;
+  /**
+   * Props que viajan a Meta, si están. Lista cerrada a propósito: Meta recibe
+   * exactamente los mismos params que recibía antes de unificar la medición,
+   * y un prop nuevo de PostHog no se filtra solo al Pixel.
+   */
+  readonly params: readonly string[];
+};
+
 type CatalogEntry = {
   /**
    * Quién lo manda a PostHog. `client`: `track()` en el navegador. `server`:
@@ -577,6 +594,8 @@ type CatalogEntry = {
    * contaría dos veces). `false`: no va a PostHog.
    */
   readonly posthog: "client" | "server" | false;
+  /** Equivalente en Meta según los props del evento, o `null` si no va. */
+  readonly meta: (props: AnalyticsProps) => MetaMapping | null;
   /**
    * Se puede disparar con `data-analytics-event` desde un Server Component
    * (listener delegado de `AnalyticsEvents`). Allow-list: los demás sólo se
@@ -588,126 +607,179 @@ type CatalogEntry = {
 export const ANALYTICS_CATALOG: Record<AnalyticsEventName, CatalogEntry> = {
   whatsapp_clicked: {
     posthog: "client",
+    // Abrir el chat en `/pedido` es una de las dos conversiones de la campaña
+    // (`Lead` con `lead_source: "whatsapp"`); en el resto del sitio, y después
+    // de dejar un pedido, es un `Contact` (esa persona ya contó como `Lead`).
+    // El WhatsApp del perfil de un proveedor (`provider`) NO va a Meta: es un
+    // contacto con un tercero, no una conversión de la campaña, y más `Contact`
+    // podría diluir las audiencias. Decisión de marketing pendiente (research
+    // D12 de la spec 209): esta es la única línea a cambiar si deciden otra cosa.
+    meta: (props) => {
+      if (props.provider) return null;
+      return props.lead_source
+        ? { name: META_EVENTS.lead, params: ["placement", "lead_source"] }
+        : { name: META_EVENTS.contact, params: ["placement", "pedido"] };
+    },
     clickable: true,
   },
   provider_action_clicked: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   app_store_clicked: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   quote_cta_clicked: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   quote_started: {
     posthog: "client",
+    meta: () => ({ name: META_CUSTOM_EVENTS.quoteStart, custom: true, params: [] }),
     clickable: false,
   },
   quote_step_viewed: {
     posthog: "client",
+    meta: () => ({ name: META_CUSTOM_EVENTS.quoteStep, custom: true, params: ["step"] }),
     clickable: false,
   },
   quote_submitted: {
     posthog: "server",
+    // `lead_source` sólo lo manda `/pedido` (`form`); el modal manda el `Lead`
+    // sin params, como siempre.
+    // Consultas de Seguros y Financiación (2026-11-27): heredan la semántica
+    // del WhatsApp que reemplazan. En `/pedido` son `Lead`; en el Home,
+    // `Contact`. Taller no cambia: siempre `Lead`. La route de `/api/consulta`
+    // usa esta misma función para el nombre del evento de la Conversions API.
+    meta: (props) =>
+      (props.tab === QUOTE_TABS.seguros || props.tab === QUOTE_TABS.financiacion) &&
+      props.placement === QUOTE_MODULE_PLACEMENTS.home
+        ? { name: META_EVENTS.contact, params: ["placement"] }
+        : { name: META_EVENTS.lead, params: ["lead_source"] },
     clickable: false,
   },
   quote_failed: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   quote_tab_selected: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   pedido_app_promo_view: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   cta_download_click: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   qr_view: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   quote_chip_clicked: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   quote_partner_clicked: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   directory_empty_quote_clicked: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   plan_checkout_started: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   plan_checkout_redirected: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   plan_checkout_confirmed: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   subscription_cancel_requested: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   subscription_cancel_succeeded: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   subscription_cancel_failed: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   partner_register_started: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   partner_claim_started: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   partner_claim_redeemed: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   partner_register_step_completed: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   partner_register_submitted: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   signup_intent_selected: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   signup_intent_saved: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   ally_clicked: {
     posthog: "client",
+    meta: () => null,
     clickable: true,
   },
   support_submitted: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
   account_deletion_submitted: {
     posthog: "client",
+    meta: () => null,
     clickable: false,
   },
 };

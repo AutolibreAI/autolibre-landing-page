@@ -15,6 +15,7 @@ import {
   type QuoteModulePlacement,
   type QuoteTab,
 } from "@/lib/analytics/events";
+import { createMetaEventId } from "@/lib/analytics/meta-pixel";
 import { getPostHogIds } from "@/lib/analytics/posthog";
 import { track } from "@/lib/analytics/track";
 import {
@@ -148,8 +149,8 @@ function messageValue(field: ConsultaField, raw: string): string {
  * el doble click/Enter, y tras un éxito el form ya no está.
  *
  * Medición: `quote_started` en la primera interacción, `quote_submitted`
- * (PostHog desde la route; acá sólo al `dataLayer` de GTM), `quote_failed`
- * y, en la salida de error,
+ * (PostHog desde la route; acá el Pixel de Meta con el `eventID` compartido
+ * con la Conversions API), `quote_failed` y, en la salida de error,
  * `whatsapp_clicked` con `fallback`. Todos con `tab` y `placement`; nunca
  * viaja el valor de un campo (y el form va con `ph-no-capture`: tiene
  * nombre, CUIT, WhatsApp y email).
@@ -308,6 +309,8 @@ export function ModuloConsultaForm({
     setSubmit({ kind: "sending" });
     setServerErrors({});
 
+    // Mismo ID para el evento del Pixel y el de la Conversions API.
+    const metaEventId = createMetaEventId();
     const posthogIds = getPostHogIds();
     const request: InquiryRequest = {
       kind,
@@ -315,6 +318,7 @@ export function ModuloConsultaForm({
       consent,
       // Solo medición (los consume la route; al backend no llegan).
       placement,
+      metaEventId,
       posthogDistinctId: posthogIds?.distinctId,
       posthogSessionId: posthogIds?.sessionId,
     };
@@ -334,8 +338,9 @@ export function ModuloConsultaForm({
     sendingRef.current = false;
 
     if (response?.ok) {
-      // `quote_submitted` al `dataLayer` de GTM. En PostHog lo manda la
-      // route: `track` no lo repite.
+      // Meta, con el `eventID` de la Conversions API (`Lead` en `/pedido`,
+      // `Contact` en el Home: lo decide el catálogo). En PostHog
+      // `quote_submitted` lo manda la route.
       track(
         ANALYTICS_EVENTS.quoteSubmitted,
         {
@@ -346,6 +351,7 @@ export function ModuloConsultaForm({
             ? { lead_source: LEAD_SOURCES.form }
             : {}),
         },
+        { metaEventId },
       );
       setSubmit({
         kind: "done",

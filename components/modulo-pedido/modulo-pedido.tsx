@@ -75,8 +75,8 @@ export function ModuloPedido({
 }: ModuloPedidoProps) {
   const Heading = headingLevel;
   const taller = copy.taller;
-  // Igual que los WhatsApp de `/pedido`: abrir el chat ahí es una conversión
-  // (`lead_source: "whatsapp"`); en el resto del sitio, un click sin él.
+  // Igual que los WhatsApp de `/pedido`: abrir el chat ahí es la conversión
+  // de la campaña (`Lead`); en el resto del sitio es un `Contact`.
   const leadSource =
     placement === QUOTE_MODULE_PLACEMENTS.pedido ? LEAD_SOURCES.whatsapp : undefined;
 

@@ -1,5 +1,7 @@
 import { after, NextRequest, NextResponse } from "next/server";
+import { sendMetaCapiEvent } from "@/lib/analytics/meta-capi";
 import {
+  ANALYTICS_CATALOG,
   ANALYTICS_EVENTS,
   LEAD_SOURCES,
   QUOTE_FLOWS,
@@ -11,8 +13,12 @@ import { capturePostHogServerEvent, posthogIdOrNull } from "@/lib/analytics/post
 import { apiBaseUrl } from "@/lib/autolibre-api";
 import { inquiryRejection, parseInquiry, type InquiryError } from "@/lib/consulta-inquiry";
 import { moduloPedidoContent } from "@/lib/content/modulo-pedido";
+import { siteConfig } from "@/lib/seo/config";
 
 const errors = moduloPedidoContent.consultaErrors;
+
+/** Mismo criterio que `/api/presupuesto`: sin ID razonable, no hay evento server-side. */
+const META_EVENT_ID_PATTERN = /^[A-Za-z0-9-]{8,64}$/;
 
 const QUOTE_MODULE_PLACEMENT_VALUES = new Set<string>(Object.values(QUOTE_MODULE_PLACEMENTS));
 
@@ -20,6 +26,12 @@ function placementOrNull(raw: unknown): QuoteModulePlacement | null {
   return typeof raw === "string" && QUOTE_MODULE_PLACEMENT_VALUES.has(raw)
     ? (raw as QuoteModulePlacement)
     : null;
+}
+
+/** Primer hop de `x-forwarded-for` (el cliente real detrás del proxy). */
+function clientIpFrom(req: NextRequest): string | undefined {
+  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return forwarded || req.headers.get("x-real-ip")?.trim() || undefined;
 }
 
 function failure(body: InquiryError, status: number) {
@@ -31,7 +43,7 @@ function failure(body: InquiryError, status: number) {
  * `autolibre-backend-hex`: `POST /api/v1/inquiries/insurance` o
  * `/financing` (públicos, sin auth). Recibe `{ kind, values, consent }` del
  * form del módulo de pedido (`ModuloConsultaForm`), más datos de medición
- * opcionales (`placement`, ids anónimos de PostHog), y
+ * opcionales (`placement`, `metaEventId`, ids anónimos de PostHog), y
  * responde `{ success, id, publicCode }` (`SG-1001` / `FN-1001`) o
  * `{ error, field? }`.
  *
@@ -45,7 +57,7 @@ function failure(body: InquiryError, status: number) {
  *   `field` es el campo del form al que se le atribuye, si se pudo.
  * - Datos personales (CUIT, sexo, edad, monto, email, WhatsApp): el body NO se
  *   loguea ni se manda a analytics. A PostHog va `quote_submitted` con
- *   `tab` y `placement`, nada más.
+ *   `tab` y `placement`; a Meta, el WhatsApp hasheado, igual que Taller.
  */
 export async function POST(req: NextRequest) {
   const raw: unknown = await req.json().catch(() => null);
@@ -104,6 +116,29 @@ export async function POST(req: NextRequest) {
       properties,
     };
     after(() => capturePostHogServerEvent(posthogEvent));
+
+    // Conversions API: el mismo evento que manda el Pixel del navegador
+    // (`Lead` en `/pedido`, `Contact` en el Home: lo decide el catálogo), con
+    // su `eventID` para deduplicar. Sin ubicación o sin ID no se manda.
+    const metaEventId =
+      typeof extra.metaEventId === "string" && META_EVENT_ID_PATTERN.test(extra.metaEventId)
+        ? extra.metaEventId
+        : null;
+    const metaEvent = placement ? ANALYTICS_CATALOG.quote_submitted.meta(properties) : null;
+    if (metaEventId && metaEvent) {
+      const capiEvent = {
+        eventName: metaEvent.name,
+        eventId: metaEventId,
+        eventSourceUrl: req.headers.get("referer") || `${siteConfig.url}/pedido`,
+        clientIp: clientIpFrom(req),
+        userAgent: req.headers.get("user-agent") || undefined,
+        fbp: req.cookies.get("_fbp")?.value,
+        fbc: req.cookies.get("_fbc")?.value,
+        // Se hashea en `sendMetaCapiEvent`: a Meta solo llega el SHA-256.
+        phone: parsed.body.contactPhone,
+      };
+      after(() => sendMetaCapiEvent(capiEvent));
+    }
 
     return NextResponse.json({ success: true, id, publicCode });
   } catch (error) {

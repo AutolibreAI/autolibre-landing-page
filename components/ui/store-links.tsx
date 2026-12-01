@@ -76,7 +76,7 @@ const hiddenOnOtherPlatform: Record<StoreId, string> = {
  *
  * Medición: `app_store_clicked` con `store` y `placement` por atributos
  * `data-analytics-*`, que lee el listener delegado de `AnalyticsEvents`. Así
- * sigue siendo server.
+ * sigue siendo server. Sólo PostHog: no tiene equivalente en Meta.
  */
 export function StoreLinks({
   tone = "light",

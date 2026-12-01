@@ -35,7 +35,7 @@ const schema = graph(
 export default function PrivacidadPage() {
   return (
     <>
-      <LegalPage title={TITLE} updatedAt="30 de noviembre de 2026">
+      <LegalPage title={TITLE} updatedAt="noviembre 2026">
         <h2>1. Responsable del tratamiento</h2>
         <p>
           AutoLibre (en adelante &ldquo;la empresa&rdquo;,
@@ -87,7 +87,9 @@ export default function PrivacidadPage() {
         </p>
         <p>
           Además, al navegar el sitio se registran datos técnicos para medir
-          nuestros anuncios y el uso del sitio (ver los puntos 7 y 8).
+          nuestros anuncios y el uso del sitio y, cuando enviás un pedido de
+          presupuesto, tu WhatsApp se comparte con Meta cifrado de forma
+          irreversible (ver los puntos 7, 8 y 9).
         </p>
 
         <h2>3. Finalidad del tratamiento</h2>
@@ -150,17 +152,75 @@ export default function PrivacidadPage() {
           Resend.
         </p>
         <p>
+          <strong>Meta.</strong> Para medir nuestros anuncios recibe datos
+          técnicos de tu visita y, cuando enviás un pedido de presupuesto, tu
+          WhatsApp cifrado de forma irreversible (hash), según se detalla en
+          el punto 7.
+        </p>
+        <p>
           <strong>{thirdParty.name}</strong> {thirdParty.body}
         </p>
         <p>
           <strong>{gtmThirdParty.name}</strong> {gtmThirdParty.body}
         </p>
         <p>
-          Algunos de estos proveedores (Vercel, Google, Resend y PostHog, ver
-          los puntos 7 y 8) pueden tratar datos fuera de Argentina, lo que puede implicar
+          Algunos de estos proveedores (Vercel, Google, Resend, Meta y PostHog,
+          ver los puntos 7, 8 y 9) pueden tratar datos fuera de Argentina, lo que puede implicar
           una transferencia internacional de datos.
         </p>
         <p>No vendemos ni cedemos tus datos a terceros con fines comerciales.</p>
+
+        <h2>7. Medición de anuncios con Meta</h2>
+        <p>
+          Este sitio usa el <strong>Píxel de Meta</strong> y la{" "}
+          <strong>API de Conversiones de Meta</strong> (Meta Platforms, Inc.)
+          para medir la efectividad de nuestros anuncios.
+        </p>
+        <p>
+          Registramos estas acciones: las visitas a las páginas del sitio, el
+          clic en el botón de contacto por WhatsApp, el inicio de un pedido de
+          presupuesto (cuando completás el primer paso), tu avance por cada
+          paso del formulario de presupuesto (solo qué paso viste, sin los
+          datos que cargás) y el envío de ese pedido.
+        </p>
+        <p>
+          Para eso se usan datos técnicos: tu dirección IP, información de tu
+          navegador y dispositivo (el &ldquo;user agent&rdquo;) y las cookies
+          propias de Meta (<code>_fbp</code> y <code>_fbc</code>).
+        </p>
+        <p>
+          Cuando enviás un pedido de presupuesto, además le mandamos a Meta tu
+          número de WhatsApp <strong>cifrado de forma irreversible (hash)</strong>:
+          Meta no recibe el número en sí, solo códigos que le permiten asociar
+          el envío del pedido con una cuenta suya, si la tenés. La patente, la
+          zona, el correo electrónico y la descripción que cargás en el
+          formulario de presupuesto <strong>no se envían a Meta</strong>.
+        </p>
+        <p>
+          Meta puede tratar estos datos según su propia{" "}
+          <a
+            href="https://www.facebook.com/privacy/policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Política de privacidad
+          </a>
+          , lo que puede implicar una transferencia internacional de datos.
+        </p>
+        <p>
+          Si no querés que se haga esta medición, podés bloquear o borrar las
+          cookies desde la configuración de tu navegador y ajustar tus{" "}
+          <a
+            href="https://www.facebook.com/adpreferences"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            preferencias de anuncios en Meta
+          </a>
+          . También podés ejercer los derechos que te da la Ley 25.326 (ver el
+          punto 4) escribiendo a{" "}
+          <a href="mailto:contact@autolibre.ai">contact@autolibre.ai</a>.
+        </p>
 
         <h2>{posthog.title}</h2>
         {posthog.paragraphs.map((paragraph) => (
@@ -186,7 +246,7 @@ export default function PrivacidadPage() {
           {gtm.policy.tail}
         </p>
 
-        <h2>9. Contacto</h2>
+        <h2>10. Contacto</h2>
         <p>
           Para cualquier consulta sobre esta política escribí a{" "}
           <a href="mailto:contact@autolibre.ai">contact@autolibre.ai</a>.

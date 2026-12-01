@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import {
   ALLIES,
   APP_STORES,
@@ -14,6 +15,7 @@ import {
   type AnalyticsEventName,
   type AnalyticsProps,
 } from "@/lib/analytics/events";
+import { META_PIXEL_ID, trackMetaPageView } from "@/lib/analytics/meta-pixel";
 import { parseProviderAction, parseProviderAttr } from "@/lib/analytics/provider-attrs";
 import { trackUnchecked } from "@/lib/analytics/track";
 
@@ -29,15 +31,19 @@ const DOWNLOAD_SECTION_VALUES = new Set<string>(Object.values(DOWNLOAD_SECTIONS)
 const ALLY_VALUES = new Set<string>(Object.values(ALLIES));
 
 /**
- * Isla hoja de la medición. No renderiza nada: sólo engancha lo que un
- * Server Component no puede hacer. Sin pageviews: PostHog los cuenta solo
- * (`capture_pageview: "history_change"`, ver `lib/analytics/posthog.ts`) y
- * GTM con su trigger de History Change (ver `lib/analytics/gtm.ts`).
+ * Isla hoja de la medición. No renderiza nada: sólo engancha dos cosas que
+ * un Server Component no puede hacer.
  *
+ * - `PageView` de Meta en cada navegación del router. El de la carga inicial
+ *   ya lo mandó el stub del layout, así que el primer pathname se saltea.
+ *   Sólo `usePathname` y NO `useSearchParams`: éste obliga a un `<Suspense>`
+ *   y hace bailout a CSR, y los cambios de query no son páginas nuevas.
+ *   PostHog NO pasa por acá: cuenta sus pageviews solo
+ *   (`capture_pageview: "history_change"`, ver `lib/analytics/posthog.ts`).
  * - UN listener delegado de click: cualquier elemento con
  *   `data-analytics-event="whatsapp_clicked"` (o otro evento marcado
  *   `clickable` en el catálogo de `lib/analytics/events.ts`) sale por
- *   `track()` a PostHog y a GTM. Así los links medidos siguen siendo Server
+ *   `track()` a PostHog y a Meta. Así los links medidos siguen siendo Server
  *   Components. En captura para que un `stopPropagation` ajeno no se coma el
  *   evento. Atributos opcionales que suman props:
  *   - `data-analytics-placement="hero"` → `placement` (qué ubicación del CTA
@@ -45,7 +51,7 @@ const ALLY_VALUES = new Set<string>(Object.values(ALLIES));
  *   - `data-analytics-pedido` → `pedido: true` (el click vino después de
  *     dejar un pedido).
  *   - `data-analytics-lead-source="whatsapp"` → `lead_source` (de qué camino
- *     vino la conversión).
+ *     vino el `Lead`).
  *   - `data-analytics-store="app_store"` → `store`.
  *   - `data-analytics-quote-placement="hero"` → `placement` de
  *     `quote_cta_clicked` (CTA de presupuesto). Sólo acepta los valores de
@@ -74,6 +80,15 @@ const ALLY_VALUES = new Set<string>(Object.values(ALLIES));
  *   Nunca datos personales.
  */
 export function AnalyticsEvents() {
+  const pathname = usePathname();
+  const lastPathname = useRef(pathname);
+
+  useEffect(() => {
+    if (lastPathname.current === pathname) return;
+    lastPathname.current = pathname;
+    if (META_PIXEL_ID) trackMetaPageView();
+  }, [pathname]);
+
   useEffect(() => {
     function onClick(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;

@@ -24,7 +24,7 @@ type PageShellProps = {
   readonly actionBarQuoteHref?: string;
   /** Nombre del landmark de la barra (ver `MobileActionBar`). */
   readonly actionBarLabel?: string;
-  /** El WhatsApp de la barra cuenta como conversión, con `lead_source` (solo `/pedido`). */
+  /** El WhatsApp de la barra cuenta como `Lead` (solo `/pedido`). */
   readonly actionBarWhatsappLead?: boolean;
   /** Resto de las opciones de la barra (perfil de proveedor, entrada al scrollear). */
   readonly actionBarOptions?: Pick<MobileActionBarProps, "quoteLabel" | "provider" | "revealOnScroll">;
