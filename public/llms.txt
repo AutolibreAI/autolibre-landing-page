@@ -15,7 +15,7 @@ Datos clave:
 - Cómo conoce AutoLibre a los proveedores: el equipo habla con cada negocio de la red por WhatsApp y por teléfono, y cuando puede visita el taller y conoce al dueño.
 - Seguros: AutoLibre no vende seguros: deriva a las personas a aseguradoras con las que trabaja. Hoy su aliada de seguros es Intēgrity, que es quien vende la póliza. Desde la web (pestaña Seguros del pedido) se puede dejar una consulta de seguros con un formulario y AutoLibre contacta a la persona.
 - Financiación: desde la web (pestaña Financiación del pedido) se puede dejar una consulta de financiación para un gasto del vehículo; AutoLibre contacta a la persona por el WhatsApp o el email que dejó. AutoLibre no otorga créditos y el financiamiento todavía no está disponible como producto.
-- Otros servicios que se pueden pedir: multas (pago con descuento o presentación del descargo, con el aliado Sin Fotomultas), repuestos y auxilio mecánico con el aliado Asistir24.
+- Otros servicios que se pueden pedir: multas (pago con descuento o presentación del descargo, con el aliado Sin Fotomultas), repuestos y auxilio mecánico con el aliado Asistir24. Para comprar un usado: el informe del auto (situación del dominio, con radicación, prendas y embargos, y deudas de patente y multas, en un solo lugar) y la verificación precompra, en la que un verificador revisa el auto y entrega un informe antes de comprar.
 
 La app (gratis, iOS en App Store y Android en Google Play):
 

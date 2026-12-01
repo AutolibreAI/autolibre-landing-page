@@ -122,6 +122,10 @@ Capacidades confirmadas (`homeContent.features`, `lib/content/faq.ts`):
 - Pedidos de presupuesto por vertical: Talleres, Seguros, Multas y Repuestos
   (Financiamiento todavía no; ver Product Purpose).
 - Consulta de deuda de patente y turnos de VTV (operativas desde 2026-10-03).
+- Para comprar un usado (confirmado por el owner el 2026-12-01), por
+  autolibre.ai/pedido: informe del auto (situación del dominio: radicación,
+  prendas y embargos, más deudas de patente y multas, en un solo lugar) y
+  verificación precompra (un verificador revisa el auto y entrega un informe).
 - Varios autos en una sola cuenta.
 - Gratis. Disponible hoy en App Store y Google Play.
 
