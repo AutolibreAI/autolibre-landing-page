@@ -64,6 +64,8 @@ Secundarias:
 
 Sin esto no se puede demostrar qué movió la aguja.
 
+**KPI principal (desde el 2026-12-01): pedidos.** Se cuentan como `quote_submitted` con `lead_source: "form"` más `whatsapp_clicked` con `lead_source: "whatsapp"`. Los clicks a tienda se miden aparte: ya no son la conversión principal del Home (el foco del rediseño pasó de descargas a pedidos). En PostHog: "KPI: pedidos web por semana" (`si8lv2er`).
+
 - [x] **S** · Deployar `development` a producción (2026-11-30).
 - [x] **S** · Reenviar el sitemap en Search Console y pedir inspección de algunos perfiles de proveedor (2026-11-30, a mano: el MCP `gsc` es de solo lectura). Pedida la indexación de las 3 notas y de `/proveedores`.
 - [x] **S** · Conseguir acceso a Search Console (MCP `gsc`, propiedad `sc-domain:autolibre.ai`).
@@ -142,6 +144,7 @@ Lo que más pesa para GEO.
 
 ## Fase 3: conversión
 
+- [x] **S** · **Prioridad alta:** darle más peso al WhatsApp del módulo de Taller en `/pedido` (`41303a7`). El botón existe desde `5084aa5`, pero quedó relegado frente al hero viejo (era el CTA principal, con 15-22 leads por semana): ahora es de 56px y lleva "Lo más rápido: hablás directo con nosotros.", solo en `/pedido`. El QR de escritorio queda diferido hasta ver qué parte del tráfico de Meta llega desde la compu. Medir una semana antes contra una después: `whatsapp_clicked` con `placement: "modulo_pedido"`, el KPI `si8lv2er` y los pedidos totales del backend, normalizados por sesiones (Meta cayó ~60%). Si no se recupera, discutir volver a la jerarquía del hero viejo (WhatsApp arriba del form).
 - [ ] **S** · **Primero diagnosticar:** revisar session replays de `/pedido` para ver dónde se cae el formulario.
 - [ ] **S** · Revisar las 254 sesiones con excepciones JS (30d) y las 215 con dead clicks.
 - [ ] **M** · Precargar el servicio cuando se llega desde los 15 links de la sección Servicios (`components/sections/home/services.tsx:31-64`).
@@ -150,7 +153,7 @@ Lo que más pesa para GEO.
 - [ ] **L** · URL propia para el pedido enviado (`/pedido/enviado`, `noindex`, fuera del sitemap). Implica rehacer el estado "enviado" del overlay y mover el `Lead` de Meta. Decisión de producto.
 - [ ] **M** · Bajar el JS de `/proveedores/registro` (17 scripts, 973 KB sin comprimir).
 - [ ] **M** · CTA contextual a `/pedido` dentro del cuerpo de las notas del blog.
-- [ ] **S** · Seguir la serie de click a tienda del Home tras el rediseño del 24/11 (el placement `hero` concentraba 334 de 404 clicks).
+- [x] **S** · Seguir la serie de click a tienda del Home tras el rediseño del 24/11 (el placement `hero` concentraba 334 de 404 clicks). Resuelto el 2026-12-01: no es una regresión, el foco del hero pasó de descargas a pedidos (ver registro).
 - [ ] **S** · Investigar la diferencia iPhone vs. Android (52,5% vs. 32% de bounce) separando artefacto de `$pageleave` de rebote real.
 
 **Cómo se mide:** `quote_submitted` y `whatsapp_clicked` por sesión de entrada a `/pedido`; alta de proveedor por sesión de entrada a `/proveedores/registro`.
@@ -209,3 +212,4 @@ Cada ítem L va con su propio SDD.
 | 2026-11-30 | Deploy a producción; sitemap reenviado e indexación pedida a mano | Sitemap: 36 de 202 URLs indexadas (última descarga 24/11). Los perfiles de proveedor están "Descubierta: actualmente sin indexar" y sin página de referencia: Google no les encuentra links internos. `/proveedores` no se rastreaba desde el 24/11 |
 | 2026-11-30 | Causa de los perfiles sin indexar: tenían `noindex` hasta el 24/11 (`9640bd8`), Google los rastreó así en octubre y el `lastmod` del sitemap (el `updatedAt` del backend, a veces anterior a ese rastreo) no le avisaba del cambio. Piso de `lastmod` 2026-11-30 en los perfiles (`app/sitemap.ts`) | Requiere deploy y reenviar el sitemap. Re-inspeccionar una muestra de perfiles a 1-2 semanas |
 | 2026-11-30 | Tablero "Conversión web" en PostHog (6 insights). Conversión = sesiones con click a tienda, WhatsApp, pedido enviado, alta o reclamo de negocio sobre sesiones con pageview | 30 días: `/` 29,9%, `/pedido` 14,9%, `/proveedores/registro` 1,5%, notas del blog ~0%. Semanal: ~24% en octubre, 6,7% la semana del 22/11. Los clicks a tienda del hero (57-105 por semana) desaparecen con el rediseño del 24/11. Embudo del pedido: 50 empiezan, 12 llegan al paso 2 (24%), 6 envían |
+| 2026-12-01 | Diagnóstico de la caída de conversión. El rediseño llegó a producción el 27/11, no el 24/11. Bajaron los clicks a tienda del hero del Home (esperado: el foco pasó de descargas a pedidos) y desapareció el WhatsApp del hero de /pedido (15-22 leads por semana). El tráfico de Meta cayó ~60% por el recorte de campañas. Pedidos totales del backend: de 3,4 a 3,0 por día; los pedidos web pasaron de 0 a 1,8 por día. KPI nuevo en PostHog: 'KPI: pedidos web por semana' (si8lv2er). | Medir una semana antes y una después del WhatsApp con más peso en `/pedido` (`41303a7`), ver Fase 3 |
