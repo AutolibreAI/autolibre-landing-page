@@ -287,7 +287,7 @@ La Conversions API de Meta sale en paralelo con el mismo `eventID` que el Pixel,
 
 **Envío:** los dos clientes de `/api/presupuesto` (módulo de pedido y flujo del modal) leen lo guardado recién al enviar y lo mandan como `attribution`. La route lo vuelve a sanear con `sanitizeAttribution` (allow-list de las 10 claves, solo strings, mismos topes, `captured_at` tiene que parsear como fecha y sale en ISO) y lo reenvía al backend como `attribution` solo si es válido; si no, el body va sin la clave. Una atribución inválida nunca hace fallar el pedido. `/api/consulta` (seguro y financiación) no la manda.
 
-**Kill switch:** `QUOTE_ATTRIBUTION_ENABLED=true` (env solo de server) prende el reenvío al backend. Apagado o sin la variable, la route descarta `attribution`: el DTO del backend tiene `forbidNonWhitelisted` y, hasta que el campo esté desplegado, uno desconocido daría 400. Se prende cuando el backend que lo acepta esté en producción.
+**Orden de deploy:** sin interruptor. El DTO del backend tiene `forbidNonWhitelisted`: un backend sin el campo `attribution` responde 400 y el pedido no se crea. Por eso el backend que lo acepta (`feat/quote-request-attribution` de `autolibre-backend-hex`) se despliega SIEMPRE antes que esta landing.
 
 **Pruebas:** `npm run test:attribution` y `npm run typecheck:attribution` (`scripts/attribution/`).
 

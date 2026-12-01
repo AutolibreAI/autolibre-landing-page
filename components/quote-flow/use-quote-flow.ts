@@ -285,8 +285,8 @@ export function useQuoteFlow(): QuoteFlowController {
           posthogDistinctId: posthogIds?.distinctId,
           posthogSessionId: posthogIds?.sessionId,
           // Atribución de campaña guardada al entrar (`lib/attribution.ts`),
-          // leída recién al enviar. La route la sanea y solo la pasa al
-          // backend con `QUOTE_ATTRIBUTION_ENABLED`.
+          // leída recién al enviar. La route la sanea antes de pasarla al
+          // backend.
           attribution: readStoredAttribution() ?? undefined,
         }),
       });

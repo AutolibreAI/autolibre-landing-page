@@ -73,17 +73,6 @@ function quoteDetailsEnabled(): boolean {
   return process.env.QUOTE_DETAILS_ENABLED === "true";
 }
 
-/**
- * `QUOTE_ATTRIBUTION_ENABLED=true` prende el reenvío de la atribución de
- * campaña (`attribution`: UTM, gclid, fbclid, referrer, landing) al backend.
- * Mismo motivo que `QUOTE_DETAILS_ENABLED`: el DTO tiene
- * `forbidNonWhitelisted` y un backend sin el campo desplegado respondería 400.
- * Apagado (o sin la variable), el body que sale es el de antes. Solo server.
- */
-function quoteAttributionEnabled(): boolean {
-  return process.env.QUOTE_ATTRIBUTION_ENABLED === "true";
-}
-
 /** Primer hop de `x-forwarded-for` (el cliente real detrás del proxy). */
 function clientIpFrom(req: NextRequest): string | undefined {
   const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
@@ -324,8 +313,11 @@ export async function POST(req: NextRequest) {
   const vehicleLookup = buildVehicleLookup(rawVehicleLookup, plate);
   // Atribución de campaña (`lib/attribution.ts`): dato del cliente, se vuelve
   // a sanear (allow-list de las 10 claves, solo strings, mismos topes). Una
-  // inválida nunca hace fallar el pedido: viaja sin el campo.
-  const attribution = quoteAttributionEnabled() ? sanitizeAttribution(rawAttribution) : null;
+  // inválida nunca hace fallar el pedido: viaja sin el campo. El backend
+  // acepta `attribution` desde `feat/quote-request-attribution`: tiene que
+  // estar desplegado ANTES que esta route (con `forbidNonWhitelisted`, un
+  // backend sin el campo responde 400).
+  const attribution = sanitizeAttribution(rawAttribution);
 
   try {
     const response = await fetch(`${apiUrl}/api/v1/quote-requests`, {
