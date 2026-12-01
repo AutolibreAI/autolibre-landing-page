@@ -47,6 +47,19 @@ type CompareStageProps = {
 const STILL = { clip: 1, time: 21 } as const;
 /** Pausa en el último cuadro antes de volver a empezar (ms). */
 const LOOP_HOLD_MS = 1800;
+/**
+ * Velocidad de los videos (2026-12-01: a 1x el recorrido aburría). Como el
+ * chat lee `currentTime`, acelerar el video acelera los dos lados juntos, sin
+ * tocar `start`/`end`/`cues` (que siguen en segundos del video). Va también en
+ * `defaultPlaybackRate`: al cargar el `src`, el navegador vuelve
+ * `playbackRate` a ese valor.
+ */
+const PLAYBACK_RATE = 1.75;
+
+function applyRate(video: HTMLVideoElement) {
+  video.defaultPlaybackRate = PLAYBACK_RATE;
+  video.playbackRate = PLAYBACK_RATE;
+}
 
 /** Paso del chat para un momento del recorrido: el último cue que ya pasó. */
 function stepAt(
@@ -271,6 +284,7 @@ export function CompareStage({
                 key={video.src}
                 ref={(element) => {
                   videoRefs.current[index] = element;
+                  if (element) applyRate(element);
                 }}
                 src={near ? video.src : undefined}
                 poster={video.poster}
@@ -280,6 +294,7 @@ export function CompareStage({
                 disablePictureInPicture
                 aria-label={video.label}
                 onLoadedMetadata={(event) => {
+                  applyRate(event.currentTarget);
                   event.currentTarget.currentTime = wanted.current[index];
                 }}
                 onPlay={() => index === clipRef.current && setPlaying(true)}
