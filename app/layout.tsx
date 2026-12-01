@@ -3,6 +3,7 @@ import { DM_Sans, Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { AnalyticsEvents } from "@/components/analytics/analytics-events";
+import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { LAYOUT_IDS } from "@/components/layout/ids";
 import { WhatsappFab } from "@/components/layout/whatsapp-fab";
 import { REGISTRO_FLOW_SCRIPT } from "@/components/proveedores/registro/registro-flow-loading";
@@ -242,6 +243,8 @@ export default function RootLayout({
           <script dangerouslySetInnerHTML={{ __html: deferredScriptsLoader }} />
         )}
         {(metaPixelScript || gtmStubScript || POSTHOG_ENABLED) && <AnalyticsEvents />}
+        {/* Atribución de campaña del pedido (UTM, gclid, fbclid): siempre. */}
+        <AttributionCapture />
         <Analytics />
         <SpeedInsights />
       </body>

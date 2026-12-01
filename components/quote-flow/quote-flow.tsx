@@ -13,11 +13,7 @@ import { cn } from "@/lib/utils";
 import { PlateField } from "./plate-field";
 import { QuoteProgress } from "./quote-progress";
 import { QuoteSuccess } from "./quote-success";
-import {
-  GOOGLE_MAPS_API_KEY,
-  useQuoteFlow,
-  type QuoteFlowAttribution,
-} from "./use-quote-flow";
+import { GOOGLE_MAPS_API_KEY, useQuoteFlow } from "./use-quote-flow";
 // Estilos del dropdown de Google Places. Es CSS global y no un Module
 // porque Google cuelga el listbox de <body>, fuera del arbol de React.
 import "./places-autocomplete.css";
@@ -30,7 +26,6 @@ type QuoteFlowProps = {
   /** Qué chrome lo envuelve. No cambia una sola regla del flujo, solo su escala. */
   readonly layout: QuoteFlowLayout;
   readonly onClose?: () => void;
-  readonly attribution?: QuoteFlowAttribution;
 };
 
 /**
@@ -39,8 +34,8 @@ type QuoteFlowProps = {
  * `/pedido`; lo único que cambia entre los dos es la escala de la tipografía
  * y dónde se apoya el CTA.
  */
-export function QuoteFlow({ layout, onClose, attribution }: QuoteFlowProps) {
-  const flow = useQuoteFlow({ attribution });
+export function QuoteFlow({ layout, onClose }: QuoteFlowProps) {
+  const flow = useQuoteFlow();
   const {
     step,
     totalSteps,

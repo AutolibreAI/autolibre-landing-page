@@ -25,6 +25,7 @@ import {
 import { createMetaEventId } from "@/lib/analytics/meta-pixel";
 import { getPostHogIds } from "@/lib/analytics/posthog";
 import { track } from "@/lib/analytics/track";
+import { readStoredAttribution } from "@/lib/attribution";
 import type { moduloPedidoContent } from "@/lib/content/modulo-pedido";
 import type { RequestFlowContent } from "@/lib/content/request-flow";
 import { whatsappErrorMessage } from "@/lib/content/whatsapp-errors";
@@ -408,6 +409,10 @@ export function ModuloForm({
       quotePlacement: placement,
       posthogDistinctId: posthogIds?.distinctId,
       posthogSessionId: posthogIds?.sessionId,
+      // Atribución de campaña guardada al entrar (`lib/attribution.ts`),
+      // leída recién al enviar. La route la sanea y solo la pasa al backend
+      // con `QUOTE_ATTRIBUTION_ENABLED`.
+      attribution: readStoredAttribution() ?? undefined,
     });
 
     if (!result.ok) {

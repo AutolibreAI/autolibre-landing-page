@@ -9,6 +9,12 @@
  * sostener.
  */
 export const privacidadContent = {
+  /**
+   * Atribución de campaña del pedido (`lib/attribution.ts`, punto 2). Si
+   * cambian las claves, el plazo o a dónde viaja, se actualiza esto también.
+   */
+  attribution:
+    "Si llegás al sitio desde un enlace con parámetros de campaña (por ejemplo, un anuncio con parámetros UTM o los identificadores de clic gclid de Google y fbclid de Meta), guardamos esos parámetros, la página desde la que llegaste (solo si es de otro sitio) y la página por la que entraste en el almacenamiento local de tu navegador durante 30 días. Si en ese plazo enviás un pedido de presupuesto, viajan con el pedido para saber qué canal lo trajo. No incluyen tu nombre ni tus datos de contacto, y podés borrarlos borrando el almacenamiento local de este sitio desde la configuración de tu navegador.",
   /** Entrada de PostHog en la lista de terceros (punto 6). */
   thirdParty: {
     name: "PostHog.",

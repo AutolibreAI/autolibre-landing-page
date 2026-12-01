@@ -1,0 +1,19 @@
+{
+  // Typecheck de la atribución de campaña del pedido (`lib/attribution.ts`,
+  // 2026-12-01) y sus pruebas. Corren con `node --test` (type stripping de
+  // Node): solo sintaxis TS borrable e imports relativos con extensión `.ts`.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["./**/*.ts", "../../lib/attribution.ts"]
+}

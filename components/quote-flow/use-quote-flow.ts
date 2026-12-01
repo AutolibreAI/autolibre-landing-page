@@ -5,6 +5,7 @@ import { ANALYTICS_EVENTS, QUOTE_FLOWS } from "@/lib/analytics/events";
 import { createMetaEventId } from "@/lib/analytics/meta-pixel";
 import { getPostHogIds } from "@/lib/analytics/posthog";
 import { track } from "@/lib/analytics/track";
+import { readStoredAttribution } from "@/lib/attribution";
 import { presupuestoContent } from "@/lib/content/presupuesto";
 import { isValidPlate, normalizePlateInput, PLATE_PATTERNS } from "@/lib/plate";
 import { isValidArWhatsapp } from "@/lib/phone";
@@ -68,9 +69,6 @@ export type SubmitState =
   | { kind: "success"; id: string }
   | { kind: "error"; message: string };
 
-/** UTMs / referrer / campaña con los que llegó la persona al flujo. */
-export type QuoteFlowAttribution = Record<string, string>;
-
 export type QuoteFlowController = {
   // ── Estado ──
   readonly step: number;
@@ -122,9 +120,7 @@ export type QuoteFlowController = {
  * patente contra clasific.ar, el Autocomplete de Google Places y el submit
  * viven acá; quien lo consume solo pinta.
  */
-export function useQuoteFlow(options?: {
-  attribution?: QuoteFlowAttribution;
-}): QuoteFlowController {
+export function useQuoteFlow(): QuoteFlowController {
   const [step, setStep] = useState(1);
   const [plate, setPlateState] = useState("");
   const [lookup, setLookup] = useState<LookupState>({ kind: "idle" });
@@ -157,16 +153,6 @@ export function useQuoteFlow(options?: {
     trackedStepsRef.current.add(step);
     track(ANALYTICS_EVENTS.quoteStepViewed, { flow: QUOTE_FLOWS.modal, step });
   }, [step]);
-
-  // En un ref y no en estado: la atribución no pinta nada, no tiene que
-  // provocar un render, y tiene que sobrevivir a un `reset()`.
-  const attributionRef = useRef<QuoteFlowAttribution>(
-    options?.attribution ?? {},
-  );
-  const attribution = options?.attribution;
-  useEffect(() => {
-    if (attribution) attributionRef.current = attribution;
-  }, [attribution]);
 
   // El input de direccion se monta y desmonta con el step (cada paso es su
   // propio <form>), asi que el Autocomplete se reengancha cada vez que se
@@ -298,11 +284,10 @@ export function useQuoteFlow(options?: {
           quoteFlow: QUOTE_FLOWS.modal,
           posthogDistinctId: posthogIds?.distinctId,
           posthogSessionId: posthogIds?.sessionId,
-          // TODO(attribution): los UTMs viajan en `attributionRef.current` y están listos para
-          // mandarse acá. Bloqueado: el DTO del backend usa forbidNonWhitelisted, así que un campo
-          // desconocido devuelve 400. Requiere agregar el campo en
-          // autolibre-backend-hex/src/quotes/quote-request/presentation/dtos/create-quote-request.dto.ts
-          // y propagarlo en app/api/presupuesto/route.ts. NO meterlo en `description` ni en `contactName`.
+          // Atribución de campaña guardada al entrar (`lib/attribution.ts`),
+          // leída recién al enviar. La route la sanea y solo la pasa al
+          // backend con `QUOTE_ATTRIBUTION_ENABLED`.
+          attribution: readStoredAttribution() ?? undefined,
         }),
       });
       responseStatus = response.status;

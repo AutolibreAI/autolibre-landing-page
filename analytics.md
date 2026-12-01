@@ -264,6 +264,35 @@ Los dos formularios mandan su evento solo cuando el backend respondió OK (no en
 
 La Conversions API de Meta sale en paralelo con el mismo `eventID` que el Pixel, así que Meta cuenta un solo Lead. El teléfono viaja hasheado con SHA-256.
 
+### Atribución de campaña con el pedido (desde 2026-12-01)
+
+**Para qué:** que cada pedido llegue al backend con el canal que lo trajo (campaña "Antes de la ruta"), sin depender de PostHog.
+
+**Captura:** `AttributionCapture` (isla sin UI en `app/layout.tsx`, siempre montada) corre una vez después de hidratar, en la página de entrada, y llama a `captureOnEntry()` de `lib/attribution.ts`. Lee `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid` y `fbclid` de la URL, más `document.referrer` y la URL de entrada.
+
+**Guardado:** `localStorage`, clave `al_attribution`, un JSON con esta forma (lo que falta va `null`):
+
+```json
+{"utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","fbclid","referrer","landing_url","captured_at"}
+```
+
+**Reglas:**
+
+- La visita trae algún `utm_*`, `gclid` o `fbclid` → se pisa el registro entero (last touch) con `captured_at` = ahora.
+- No trae ninguno → lo guardado queda intacto (nunca se pisa con un referrer suelto). Sin nada guardado no se guarda nada: orgánico o directo = sin atribución.
+- Más de 30 días desde `captured_at` → se descarta (y se borra en la próxima entrada).
+- Valores con trim y topes: `utm_*` 100, `utm_term` 200, `gclid`/`fbclid` 500, URLs 2000. `utm_source`/`medium`/`campaign`/`content` en minúsculas (convención: minúsculas con guiones); `utm_term` y los click IDs tal cual.
+- `landing_url` = `origin + pathname + search` de la entrada. `referrer` solo si es de otro host; si no, `null`.
+- Todo el acceso a `localStorage` va en try/catch: sin almacenamiento, el pedido sale sin atribución.
+
+**Envío:** los dos clientes de `/api/presupuesto` (módulo de pedido y flujo del modal) leen lo guardado recién al enviar y lo mandan como `attribution`. La route lo vuelve a sanear con `sanitizeAttribution` (allow-list de las 10 claves, solo strings, mismos topes, `captured_at` tiene que parsear como fecha y sale en ISO) y lo reenvía al backend como `attribution` solo si es válido; si no, el body va sin la clave. Una atribución inválida nunca hace fallar el pedido. `/api/consulta` (seguro y financiación) no la manda.
+
+**Kill switch:** `QUOTE_ATTRIBUTION_ENABLED=true` (env solo de server) prende el reenvío al backend. Apagado o sin la variable, la route descarta `attribution`: el DTO del backend tiene `forbidNonWhitelisted` y, hasta que el campo esté desplegado, uno desconocido daría 400. Se prende cuando el backend que lo acepta esté en producción.
+
+**Pruebas:** `npm run test:attribution` y `npm run typecheck:attribution` (`scripts/attribution/`).
+
+A PostHog no le llega nada nuevo por esto: la atribución viaja solo al backend.
+
 ---
 
 ## 5. Lo que no se mide hoy
@@ -271,4 +300,3 @@ La Conversions API de Meta sale en paralelo con el mismo `eventID` que el Pixel,
 - **Abrir el modal** no tiene evento propio: se aproxima con `quote_step_viewed step: 1`.
 - **Envío del formulario de proveedores (`/proveedores/registro`):** no tiene evento propio; se aproxima con el `$pageview` de la página. Desde el 2026-11-05 el formulario vive otra vez en `/proveedores/registro` (la página ES el formulario); entre la spec 212 y esa fecha vivió en `/proveedores/registro/formulario`, que hoy redirige (301) a `/proveedores/registro`. Hasta el release de AUT-137 el formulario vivía en `/proveedores`: los `$pageview` de esa ruta anteriores a la fecha de salida (completar al deployar: ____) son del formulario y los posteriores son del directorio; la serie nueva arranca en `/proveedores/registro`.
 - **Links de navegación** (los links de página del header y del menú, y las opciones del menú de cuenta salvo "Sumá tu negocio"): solo se ve el `$pageview` de destino.
-- **UTMs dentro del pedido:** hay un TODO porque el DTO del backend rechaza campos desconocidos. Igual, PostHog guarda los UTMs de la sesión, así que el funnel sí se puede cortar por campaña.

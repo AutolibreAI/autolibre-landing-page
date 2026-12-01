@@ -15,7 +15,7 @@ const DESCRIPTION =
   "Política de privacidad de AutoLibre según la Ley 25.326 de Argentina: qué datos piden los formularios del sitio, para qué se usan, tus derechos y la analítica.";
 const PATH = "/privacidad";
 
-const { posthog, thirdParty, gtm, gtmThirdParty } = privacidadContent;
+const { attribution, posthog, thirdParty, gtm, gtmThirdParty } = privacidadContent;
 
 export const metadata: Metadata = createMetadata({
   title: TITLE,
@@ -35,7 +35,7 @@ const schema = graph(
 export default function PrivacidadPage() {
   return (
     <>
-      <LegalPage title={TITLE} updatedAt="noviembre 2026">
+      <LegalPage title={TITLE} updatedAt="diciembre 2026">
         <h2>1. Responsable del tratamiento</h2>
         <p>
           AutoLibre (en adelante &ldquo;la empresa&rdquo;,
@@ -91,6 +91,7 @@ export default function PrivacidadPage() {
           presupuesto, tu WhatsApp se comparte con Meta cifrado de forma
           irreversible (ver los puntos 7, 8 y 9).
         </p>
+        <p>{attribution}</p>
 
         <h2>3. Finalidad del tratamiento</h2>
         <p>

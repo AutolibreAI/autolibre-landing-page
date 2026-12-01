@@ -13,6 +13,7 @@ import {
 } from "@/lib/analytics/events";
 import { META_EVENTS } from "@/lib/analytics/meta-pixel";
 import { capturePostHogServerEvent, posthogIdOrNull } from "@/lib/analytics/posthog-server";
+import { sanitizeAttribution } from "@/lib/attribution";
 import { whatsappErrorMessage } from "@/lib/content/presupuesto";
 import { requestFlowContent } from "@/lib/content/request-flow";
 import { parseArWhatsapp } from "@/lib/phone";
@@ -70,6 +71,17 @@ function quotePlacementOrNull(raw: unknown): QuoteModulePlacement | null {
  */
 function quoteDetailsEnabled(): boolean {
   return process.env.QUOTE_DETAILS_ENABLED === "true";
+}
+
+/**
+ * `QUOTE_ATTRIBUTION_ENABLED=true` prende el reenvío de la atribución de
+ * campaña (`attribution`: UTM, gclid, fbclid, referrer, landing) al backend.
+ * Mismo motivo que `QUOTE_DETAILS_ENABLED`: el DTO tiene
+ * `forbidNonWhitelisted` y un backend sin el campo desplegado respondería 400.
+ * Apagado (o sin la variable), el body que sale es el de antes. Solo server.
+ */
+function quoteAttributionEnabled(): boolean {
+  return process.env.QUOTE_ATTRIBUTION_ENABLED === "true";
 }
 
 /** Primer hop de `x-forwarded-for` (el cliente real detrás del proxy). */
@@ -246,6 +258,7 @@ export async function POST(req: NextRequest) {
     preferredDate: rawPreferredDate,
     partsSupply: rawPartsSupply,
     mileageKm: rawMileageKm,
+    attribution: rawAttribution,
   } = body;
 
   const plate = parsePlate(rawPlate);
@@ -309,6 +322,10 @@ export async function POST(req: NextRequest) {
   // Snapshot del lookup que hizo el browser (modal: auto confirmado; Taller:
   // patente validada). Solo si es de la misma patente (`buildVehicleLookup`).
   const vehicleLookup = buildVehicleLookup(rawVehicleLookup, plate);
+  // Atribución de campaña (`lib/attribution.ts`): dato del cliente, se vuelve
+  // a sanear (allow-list de las 10 claves, solo strings, mismos topes). Una
+  // inválida nunca hace fallar el pedido: viaja sin el campo.
+  const attribution = quoteAttributionEnabled() ? sanitizeAttribution(rawAttribution) : null;
 
   try {
     const response = await fetch(`${apiUrl}/api/v1/quote-requests`, {
@@ -329,6 +346,8 @@ export async function POST(req: NextRequest) {
         ...(details.preferredDate ? { preferredDate: details.preferredDate } : {}),
         ...(details.partsSupply ? { partsSupply: details.partsSupply } : {}),
         ...(details.mileageKm !== undefined ? { mileageKm: details.mileageKm } : {}),
+        // Solo con el flag prendido y una atribución válida; si no, sin la clave.
+        ...(attribution ? { attribution } : {}),
       }),
     });
 
