@@ -368,7 +368,14 @@ export function validateDraft(input: ValidationInput): ValidationResult {
     if (href.startsWith("/blog/")) {
       const slug = href.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop() ?? "";
       const target = findPost(input.plan, slug);
-      if (!target || target.status !== "published") {
+      if (target?.status === "hygraph-draft") {
+        // Cola de DRAFTs que el owner publica día a día: el destino ya está en Hygraph y sale antes que este post.
+        warnings.push({
+          rule: "links-draft",
+          line: link.line,
+          message: `link a "${href}": ese post está en DRAFT; publicalo antes que este`,
+        });
+      } else if (!target || target.status !== "published") {
         errors.push({ rule: "links", line: link.line, message: `link a "${href}": ese post no está publicado según plan.yaml` });
       }
       continue;
