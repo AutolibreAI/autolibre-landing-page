@@ -381,6 +381,16 @@ export const moduloPedidoContent = {
           unverified: "No pudimos validarla, podés enviar igual.",
         },
       },
+      // Fotos del problema: opcional, suben solas apenas se eligen (ver
+      // `useQuotePhotos`). Nunca bloquean el envío salvo mientras suben.
+      fotos: {
+        label: "Fotos del problema",
+        optionalHint: "Hasta 6 fotos. Ayudan a los proveedores a cotizar mejor.",
+        addLabel: "Agregar fotos",
+        removeLabel: "Quitar foto",
+        uploadingLabel: "Subiendo foto…",
+        errorLabel: "No se pudo subir",
+      },
       submit: "Enviar pedido",
       submitting: "Enviando…",
       /**
