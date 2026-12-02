@@ -10,6 +10,7 @@ import {
   usePlacesAutocomplete,
   usePlateLookup,
 } from "@/components/pedido/pedido-client";
+import { useQuotePhotos } from "@/components/pedido/use-quote-photos";
 // Estilos del dropdown de Google Places: CSS global porque Google cuelga el
 // listbox de <body>, fuera del árbol de React.
 import "@/components/quote-flow/places-autocomplete.css";
@@ -186,6 +187,7 @@ export function ModuloForm({
   });
   const { plateCheck, startPlateLookup, snapshotForSubmit, abortPlateLookup } =
     usePlateLookup(values.patente);
+  const photos = useQuotePhotos();
 
   // Estable: la capa lo usa en su listener de resize.
   const getBarRect = useCallback(() => barRef.current?.getBoundingClientRect() ?? null, []);
@@ -342,7 +344,7 @@ export function ModuloForm({
 
   /** Valida el contacto y, si está todo bien, envía con los detalles. */
   async function submitRequest(details: QuoteDetails): Promise<RequestFlowSubmitResult> {
-    if (status.kind === "submitting") return { ok: false };
+    if (status.kind === "submitting" || photos.isUploading) return { ok: false };
     setAttempted((current) => ({ ...current, contact: true }));
     const invalid: ContactField | undefined =
       CONTACT_FIELDS.find((name) => allErrors[name]) ?? (consent ? undefined : "consent");
@@ -359,6 +361,7 @@ export function ModuloForm({
     setPublicCode(null);
     setConsent(false);
     setStatus({ kind: "idle" });
+    photos.reset();
   }
 
   function onOverlayClosed(reason: RequestFlowCloseReason) {
@@ -390,6 +393,9 @@ export function ModuloForm({
       plate: plateValue,
       ...(vehicleLookup ? { vehicleLookup } : {}),
       description: values.problema.trim(),
+      // Solo las que ya terminaron de subir: el submit queda deshabilitado
+      // mientras alguna sigue `uploading` (ver `photos.uploading`).
+      ...(photos.fileIds.length > 0 ? { problemPhotoFileIds: photos.fileIds } : {}),
       contactPhone: values.whatsapp.trim(),
       address: values.zona.trim(),
       // Solo si vinieron de una sugerencia elegida de Google Places.
@@ -552,6 +558,12 @@ export function ModuloForm({
           barLabels={{ problema: copy.problema.label, zona: copy.zona.label }}
           problema={values.problema.trim()}
           zona={values.zona.trim()}
+          photos={{
+            list: photos.photos,
+            onAddFiles: photos.addFiles,
+            onRemove: photos.remove,
+            uploading: photos.isUploading,
+          }}
           contact={{
             whatsapp: values.whatsapp,
             onWhatsappChange: (value) => setField("whatsapp", value),
