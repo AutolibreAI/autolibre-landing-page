@@ -117,6 +117,18 @@ function prefersReducedMotion() {
 }
 
 /**
+ * Termina las animaciones en curso dentro de `element`. Las infinitas (los
+ * `animate-spin` de la patente y de las fotos) se saltean: `finish()` tira
+ * `InvalidStateError` con ellas.
+ */
+function finishAnimations(element: Element) {
+  element.getAnimations({ subtree: true }).forEach((animation) => {
+    if (animation.effect?.getComputedTiming().endTime === Infinity) return;
+    animation.finish();
+  });
+}
+
+/**
  * Paso final del pedido en el Home. Al tocar "Pedir presupuestos", la página
  * "se limpia": una capa fija de `bg-card` tapa todo (header incluido), la
  * barra del hero sube con una animación FLIP hasta arriba (ya como resumen,
@@ -294,7 +306,7 @@ function RequestFlowSurface({
         done();
         return;
       }
-      root.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
+      finishAnimations(root);
       const animations: Animation[] = [];
       const barVisible = (barRef.current?.getBoundingClientRect().bottom ?? 0) > 0;
 
@@ -389,7 +401,7 @@ function RequestFlowSurface({
       setPhase("sent");
       return;
     }
-    form.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
+    finishAnimations(form);
     const animations = Array.from(form.querySelectorAll<HTMLElement>("[data-stagger]")).map(
       (element, index) =>
         element.animate(
