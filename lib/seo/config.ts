@@ -32,7 +32,7 @@ export const siteConfig = {
     "mantenimiento preventivo auto",
   ],
   ogImage: {
-    url: "/brand/og-image.png",
+    url: "/brand/og-image.png?v=2026-12-02",
     width: 1200,
     height: 630,
     alt: "AutoLibre — Todo para tu auto, en un solo lugar",
