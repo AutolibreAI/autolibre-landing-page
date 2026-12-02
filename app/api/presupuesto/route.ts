@@ -145,6 +145,16 @@ function buildLocation(
   };
 }
 
+/**
+ * `fileId`s de `POST /api/presupuesto/fotos`. El formato y el tope (6) los
+ * valida el backend; acá solo se filtra a un array de strings no vacío.
+ */
+function problemPhotoFileIdsOrUndefined(raw: unknown): string[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const ids = raw.filter((id): id is string => typeof id === "string" && id.trim() !== "");
+  return ids.length > 0 ? ids : undefined;
+}
+
 function boundedOrNull(raw: unknown, max: number): string | null {
   const value = trimmedOrNull(raw);
   return value !== null && value.length <= max ? value : null;
@@ -248,6 +258,7 @@ export async function POST(req: NextRequest) {
     partsSupply: rawPartsSupply,
     mileageKm: rawMileageKm,
     attribution: rawAttribution,
+    problemPhotoFileIds: rawProblemPhotoFileIds,
   } = body;
 
   const plate = parsePlate(rawPlate);
@@ -318,6 +329,7 @@ export async function POST(req: NextRequest) {
   // estar desplegado ANTES que esta route (con `forbidNonWhitelisted`, un
   // backend sin el campo responde 400).
   const attribution = sanitizeAttribution(rawAttribution);
+  const problemPhotoFileIds = problemPhotoFileIdsOrUndefined(rawProblemPhotoFileIds);
 
   try {
     const response = await fetch(`${apiUrl}/api/v1/quote-requests`, {
@@ -340,6 +352,7 @@ export async function POST(req: NextRequest) {
         ...(details.mileageKm !== undefined ? { mileageKm: details.mileageKm } : {}),
         // Solo con el flag prendido y una atribución válida; si no, sin la clave.
         ...(attribution ? { attribution } : {}),
+        ...(problemPhotoFileIds ? { problemPhotoFileIds } : {}),
       }),
     });
 

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { PlateCheck } from "@/components/pedido/pedido-client";
+import { PhotoUpload } from "@/components/pedido/photo-upload";
+import type { QuotePhoto } from "@/components/pedido/use-quote-photos";
 import { Button } from "@/components/ui/button";
 import { chipVariants } from "@/components/ui/chip";
 import {
@@ -46,6 +48,18 @@ export type RequestFlowSubmitResult =
  * Lo que la persona carga en el contacto vive en `ModuloForm` (lo usa su
  * envío, el lookup de la patente y su validación): acá llega controlado.
  */
+/**
+ * Fotos del problema, controladas en `ModuloForm` (`useQuotePhotos`): suben
+ * solas apenas se eligen, nunca esperan al submit.
+ */
+type PhotosState = {
+  readonly list: readonly QuotePhoto[];
+  readonly onAddFiles: (files: FileList) => void;
+  readonly onRemove: (localId: string) => void;
+  /** Mientras haya alguna subiendo, el submit queda deshabilitado. */
+  readonly uploading: boolean;
+};
+
 type ContactState = {
   readonly whatsapp: string;
   readonly onWhatsappChange: (value: string) => void;
@@ -72,6 +86,7 @@ type RequestFlowOverlayProps = {
   readonly problema: string;
   readonly zona: string;
   readonly contact: ContactState;
+  readonly photos: PhotosState;
   /** Links a `/terminos` y `/privacidad` del consentimiento (server, con `key`). */
   readonly consentLinks: { readonly terms: React.ReactNode; readonly privacy: React.ReactNode };
   readonly submitting: boolean;
@@ -136,6 +151,7 @@ function RequestFlowSurface({
   problema,
   zona,
   contact,
+  photos,
   consentLinks,
   submitting,
   errorMessage,
@@ -408,7 +424,7 @@ function RequestFlowSurface({
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting || closingRef.current || succeededRef.current) return;
+    if (submitting || closingRef.current || succeededRef.current || photos.uploading) return;
     const quoteTiming = quoteTimingFor(timing);
     const details: QuoteDetails = {
       ...(quoteTiming ? { timing: quoteTiming } : {}),
@@ -644,6 +660,15 @@ function RequestFlowSurface({
               </div>
             </fieldset>
 
+            <div data-stagger>
+              <PhotoUpload
+                copy={contactCopy.fotos}
+                photos={photos.list}
+                onAddFiles={photos.onAddFiles}
+                onRemove={photos.onRemove}
+              />
+            </div>
+
             <div data-stagger className="grid gap-5 md:grid-cols-2">
               {/* Kilometraje: entero, con separador de miles de es-AR. */}
               <div className="flex min-w-0 flex-col gap-1.5">
@@ -820,7 +845,7 @@ function RequestFlowSurface({
                 variant="primary"
                 size="56"
                 className="max-md:w-full md:shrink-0"
-                disabled={submitting}
+                disabled={submitting || photos.uploading}
                 aria-busy={submitting || undefined}
               >
                 {submitting ? contactCopy.submitting : contactCopy.submit}
