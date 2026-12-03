@@ -38,6 +38,12 @@ function newLocalId(): string {
  */
 export function useQuotePhotos() {
   const [photos, setPhotos] = useState<QuotePhoto[]>([]);
+  /**
+   * Espejo de qué fotos hay (no de su estado de subida), para que `addFiles`
+   * y `remove` decidan sin leer adentro de un updater. Lo mantienen al día
+   * `addFiles`, `remove` y `reset`, los únicos que agregan o sacan fotos.
+   */
+  const photosRef = useRef<readonly QuotePhoto[]>([]);
   const inFlightRef = useRef<Map<string, InFlight>>(new Map());
   const previewUrlsRef = useRef<Set<string>>(new Set());
 
@@ -107,32 +113,33 @@ export function useQuotePhotos() {
     }
   }, []);
 
+  /**
+   * Los efectos (preview `blob:` y subida) van FUERA del updater de
+   * `setPhotos`: React puede correr un updater dos veces (StrictMode) o
+   * diferirlo al próximo render. Diferido, leía un `FileList` que el input ya
+   * había vaciado (`value = ""`), y la foto nunca se agregaba (pasaba al
+   * agregar otra después de quitar una). Por eso los archivos se copian a un
+   * array acá mismo, en el momento del evento.
+   */
   const addFiles = useCallback(
     (files: FileList | readonly File[]) => {
-      setPhotos((current) => {
-        const room = MAX_QUOTE_PHOTOS - current.length;
-        if (room <= 0) return current;
+      const room = MAX_QUOTE_PHOTOS - photosRef.current.length;
+      if (room <= 0) return;
 
-        const accepted = Array.from(files)
-          .filter((file) => file.type.startsWith("image/"))
-          .slice(0, room);
-
-        const added = accepted.map((file) => {
+      const added: QuotePhoto[] = Array.from(files)
+        .filter((file) => file.type.startsWith("image/"))
+        .slice(0, room)
+        .map((file) => {
           const localId = newLocalId();
           const previewUrl = URL.createObjectURL(file);
           previewUrlsRef.current.add(previewUrl);
           void upload(localId, file);
-          return {
-            localId,
-            previewUrl,
-            status: "uploading" as const,
-            fileId: null,
-            error: null,
-          };
+          return { localId, previewUrl, status: "uploading", fileId: null, error: null };
         });
+      if (added.length === 0) return;
 
-        return [...current, ...added];
-      });
+      photosRef.current = [...photosRef.current, ...added];
+      setPhotos((current) => [...current, ...added]);
     },
     [upload],
   );
@@ -141,14 +148,13 @@ export function useQuotePhotos() {
     inFlightRef.current.get(localId)?.controller.abort();
     inFlightRef.current.delete(localId);
 
-    setPhotos((current) => {
-      const target = current.find((photo) => photo.localId === localId);
-      if (target) {
-        URL.revokeObjectURL(target.previewUrl);
-        previewUrlsRef.current.delete(target.previewUrl);
-      }
-      return current.filter((photo) => photo.localId !== localId);
-    });
+    const target = photosRef.current.find((photo) => photo.localId === localId);
+    if (target) {
+      URL.revokeObjectURL(target.previewUrl);
+      previewUrlsRef.current.delete(target.previewUrl);
+    }
+    photosRef.current = photosRef.current.filter((photo) => photo.localId !== localId);
+    setPhotos((current) => current.filter((photo) => photo.localId !== localId));
   }, []);
 
   /** Vuelve todo a cero: para cuando el módulo reinicia tras un envío. */
@@ -157,6 +163,7 @@ export function useQuotePhotos() {
     inFlightRef.current.clear();
     previewUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
     previewUrlsRef.current.clear();
+    photosRef.current = [];
     setPhotos([]);
   }, []);
 

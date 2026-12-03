@@ -29,7 +29,7 @@ export function PhotoUpload({
 }: {
   readonly copy: FotosCopy;
   readonly photos: readonly QuotePhoto[];
-  readonly onAddFiles: (files: FileList) => void;
+  readonly onAddFiles: (files: readonly File[]) => void;
   readonly onRemove: (localId: string) => void;
 }) {
   const labelId = useId();
@@ -118,9 +118,10 @@ export function PhotoUpload({
         tabIndex={-1}
         aria-hidden="true"
         onChange={(event) => {
-          if (event.target.files && event.target.files.length > 0) {
-            onAddFiles(event.target.files);
-          }
+          // Copia a un array ANTES de limpiar el input: el `FileList` es una
+          // referencia viva y `value = ""` lo vacía.
+          const files = Array.from(event.target.files ?? []);
+          if (files.length > 0) onAddFiles(files);
           // Permite re-elegir el mismo archivo (si se sacó y se quiere volver
           // a sumar): sin esto, `onChange` no dispara dos veces con el mismo valor.
           event.target.value = "";
