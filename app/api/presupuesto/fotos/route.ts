@@ -44,17 +44,19 @@ export async function POST(req: NextRequest) {
   }
 
   const data = (await response.json().catch(() => null)) as {
-    error?: unknown;
-    message?: unknown;
     fileId?: unknown;
   } | null;
 
+  // El `message` del backend es técnico y en inglés ("Unsupported file type:
+  // image/heic"): no se reenvía. El status alcanza para elegir el copy.
   if (!response.ok) {
-    const message = data?.message ?? errors.rejected;
-    return NextResponse.json(
-      { error: Array.isArray(message) ? message.join(" ") : message },
-      { status: response.status >= 500 ? 502 : 400 },
-    );
+    if (response.status === 413) {
+      return NextResponse.json({ error: errors.tooLarge }, { status: 413 });
+    }
+    if (response.status === 400) {
+      return NextResponse.json({ error: errors.unsupportedType }, { status: 400 });
+    }
+    return NextResponse.json({ error: errors.unavailable }, { status: 502 });
   }
 
   if (typeof data?.fileId !== "string") {

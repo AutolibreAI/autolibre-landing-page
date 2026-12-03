@@ -391,12 +391,16 @@ export const moduloPedidoContent = {
         uploadingLabel: "Subiendo foto…",
         errorLabel: "No se pudo subir",
         // Mensajes de error de la subida: los devuelve el proxy
-        // `app/api/presupuesto/fotos` y los guarda `useQuotePhotos`.
+        // `app/api/presupuesto/fotos` (mapeados por status, nunca el texto
+        // técnico en inglés del backend) y los muestra `PhotoUpload`.
         errors: {
           missingFile: "Subí una imagen.",
           unavailable: "No pudimos subir la foto. Probá de nuevo.",
-          rejected: "No pudimos subir la foto. Probá con otra imagen.",
+          unsupportedType: "Formato no admitido. Usá una foto JPG, PNG o WebP.",
+          tooLarge: "La foto pesa demasiado. Probá con otra.",
           uploadFailed: "No pudimos subir esta foto.",
+          /** Prefijo de cada error bajo las miniaturas: "Foto 2: …". */
+          photoPrefix: "Foto",
         },
       },
       submit: "Enviar pedido",

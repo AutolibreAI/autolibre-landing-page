@@ -36,10 +36,13 @@ function newLocalId(): string {
  * pedido no puede salir con una foto todavía subiendo, porque su `fileId`
  * todavía no existe.
  *
- * `uploadFailedMessage` viene del copy (`taller.contact.fotos.errors`): el
- * hook es client y no importa `lib/content`, igual que el resto del módulo.
+ * `messages` viene del copy (`taller.contact.fotos.errors`): el hook es
+ * client y no importa `lib/content`, igual que el resto del módulo.
  */
-export function useQuotePhotos(uploadFailedMessage: string) {
+export function useQuotePhotos(messages: {
+  readonly uploadFailed: string;
+  readonly tooLarge: string;
+}) {
   const [photos, setPhotos] = useState<QuotePhoto[]>([]);
   /**
    * Espejo de qué fotos hay (no de su estado de subida), para que `addFiles`
@@ -84,10 +87,14 @@ export function useQuotePhotos(uploadFailedMessage: string) {
               ? {
                   ...photo,
                   status: "failed",
+                  // Un 413 sin JSON lo corta la plataforma (límite de body
+                  // de Vercel) antes de llegar al proxy.
                   error:
                     typeof data?.error === "string"
                       ? data.error
-                      : uploadFailedMessage,
+                      : response.status === 413
+                        ? messages.tooLarge
+                        : messages.uploadFailed,
                 }
               : photo,
           ),
@@ -107,14 +114,14 @@ export function useQuotePhotos(uploadFailedMessage: string) {
       setPhotos((current) =>
         current.map((photo) =>
           photo.localId === localId
-            ? { ...photo, status: "failed", error: uploadFailedMessage }
+            ? { ...photo, status: "failed", error: messages.uploadFailed }
             : photo,
         ),
       );
     } finally {
       inFlightRef.current.delete(localId);
     }
-  }, [uploadFailedMessage]);
+  }, [messages]);
 
   /**
    * Los efectos (preview `blob:` y subida) van FUERA del updater de

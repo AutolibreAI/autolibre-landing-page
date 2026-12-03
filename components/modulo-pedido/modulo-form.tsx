@@ -187,7 +187,7 @@ export function ModuloForm({
   });
   const { plateCheck, startPlateLookup, snapshotForSubmit, abortPlateLookup } =
     usePlateLookup(values.patente);
-  const photos = useQuotePhotos(copy.contact.fotos.errors.uploadFailed);
+  const photos = useQuotePhotos(copy.contact.fotos.errors);
 
   // Estable: la capa lo usa en su listener de resize.
   const getBarRect = useCallback(() => barRef.current?.getBoundingClientRect() ?? null, []);
