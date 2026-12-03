@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiBaseUrl } from "@/lib/autolibre-api";
+import { moduloPedidoContent } from "@/lib/content/modulo-pedido";
+
+const errors = moduloPedidoContent.taller.contact.fotos.errors;
 
 /**
  * Proxea la foto de un pedido al unico upload publico del backend
@@ -15,12 +18,12 @@ export async function POST(req: NextRequest) {
   try {
     formData = await req.formData();
   } catch {
-    return NextResponse.json({ error: "Subí una imagen." }, { status: 400 });
+    return NextResponse.json({ error: errors.missingFile }, { status: 400 });
   }
 
   const file = formData.get("file");
   if (!(file instanceof File)) {
-    return NextResponse.json({ error: "Subí una imagen." }, { status: 400 });
+    return NextResponse.json({ error: errors.missingFile }, { status: 400 });
   }
 
   const upstream = new FormData();
@@ -35,28 +38,30 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("[presupuesto/fotos] error al llamar al backend", error);
     return NextResponse.json(
-      { error: "No pudimos subir la foto. Probá de nuevo." },
+      { error: errors.unavailable },
       { status: 502 },
     );
   }
 
   const data = (await response.json().catch(() => null)) as {
-    error?: unknown;
-    message?: unknown;
     fileId?: unknown;
   } | null;
 
+  // El `message` del backend es técnico y en inglés ("Unsupported file type:
+  // image/heic"): no se reenvía. El status alcanza para elegir el copy.
   if (!response.ok) {
-    const message = data?.message ?? "No pudimos subir la foto. Probá con otra imagen.";
-    return NextResponse.json(
-      { error: Array.isArray(message) ? message.join(" ") : message },
-      { status: response.status >= 500 ? 502 : 400 },
-    );
+    if (response.status === 413) {
+      return NextResponse.json({ error: errors.tooLarge }, { status: 413 });
+    }
+    if (response.status === 400) {
+      return NextResponse.json({ error: errors.unsupportedType }, { status: 400 });
+    }
+    return NextResponse.json({ error: errors.unavailable }, { status: 502 });
   }
 
   if (typeof data?.fileId !== "string") {
     return NextResponse.json(
-      { error: "No pudimos subir la foto. Probá de nuevo." },
+      { error: errors.unavailable },
       { status: 502 },
     );
   }

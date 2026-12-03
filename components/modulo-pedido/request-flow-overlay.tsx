@@ -54,7 +54,7 @@ export type RequestFlowSubmitResult =
  */
 type PhotosState = {
   readonly list: readonly QuotePhoto[];
-  readonly onAddFiles: (files: FileList) => void;
+  readonly onAddFiles: (files: readonly File[]) => void;
   readonly onRemove: (localId: string) => void;
   /** Mientras haya alguna subiendo, el submit queda deshabilitado. */
   readonly uploading: boolean;
