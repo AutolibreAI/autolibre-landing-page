@@ -390,6 +390,14 @@ export const moduloPedidoContent = {
         removeLabel: "Quitar foto",
         uploadingLabel: "Subiendo foto…",
         errorLabel: "No se pudo subir",
+        // Mensajes de error de la subida: los devuelve el proxy
+        // `app/api/presupuesto/fotos` y los guarda `useQuotePhotos`.
+        errors: {
+          missingFile: "Subí una imagen.",
+          unavailable: "No pudimos subir la foto. Probá de nuevo.",
+          rejected: "No pudimos subir la foto. Probá con otra imagen.",
+          uploadFailed: "No pudimos subir esta foto.",
+        },
       },
       submit: "Enviar pedido",
       submitting: "Enviando…",

@@ -35,8 +35,11 @@ function newLocalId(): string {
  * El submit del form tiene que esperar a que `isUploading` sea `false`: un
  * pedido no puede salir con una foto todavía subiendo, porque su `fileId`
  * todavía no existe.
+ *
+ * `uploadFailedMessage` viene del copy (`taller.contact.fotos.errors`): el
+ * hook es client y no importa `lib/content`, igual que el resto del módulo.
  */
-export function useQuotePhotos() {
+export function useQuotePhotos(uploadFailedMessage: string) {
   const [photos, setPhotos] = useState<QuotePhoto[]>([]);
   /**
    * Espejo de qué fotos hay (no de su estado de subida), para que `addFiles`
@@ -84,7 +87,7 @@ export function useQuotePhotos() {
                   error:
                     typeof data?.error === "string"
                       ? data.error
-                      : "No pudimos subir esta foto.",
+                      : uploadFailedMessage,
                 }
               : photo,
           ),
@@ -104,14 +107,14 @@ export function useQuotePhotos() {
       setPhotos((current) =>
         current.map((photo) =>
           photo.localId === localId
-            ? { ...photo, status: "failed", error: "No pudimos subir esta foto." }
+            ? { ...photo, status: "failed", error: uploadFailedMessage }
             : photo,
         ),
       );
     } finally {
       inFlightRef.current.delete(localId);
     }
-  }, []);
+  }, [uploadFailedMessage]);
 
   /**
    * Los efectos (preview `blob:` y subida) van FUERA del updater de
