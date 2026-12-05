@@ -316,9 +316,21 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 04/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmx4p8qqaau1a06lqa97mkpn9
+
+  - slug: transferir-auto-online-arancel-mas-barato
+    title: "Transferir un auto o una moto online ahora cuesta 20% menos"
+    category: compra-y-venta
+    tags: [cedula, transferencia]
+    priority: P1
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 05/12/2026 (normativa: lo antes posible)
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxavugavokdx07n0ks8sj3jn
 
   - slug: antes-de-salir-a-la-ruta
     title: "Antes de salir a la ruta: qué revisar del auto y qué llevar"
