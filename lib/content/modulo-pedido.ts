@@ -89,16 +89,43 @@ export type ConsultaField =
       readonly hint?: string;
     };
 
+/** Campo de la barra de una consulta: `name` de uno de sus `fields`. */
+export type ConsultaBarField = {
+  readonly name: string;
+  /** Label corto de la barra (el del campo es para el form completo). */
+  readonly label: string;
+};
+
 /**
  * Copy de una pestaña de consulta: panel (server) + form (isla). La consulta
  * se envía por formulario (`/api/consulta`) y se guarda en el backend.
+ *
+ * Dos pasos, como Taller (pedido de producto, 2026-12-04): en la página, una
+ * barra con dos campos (`bar`) y su botón; el resto (los demás `fields`, el
+ * contacto y el consentimiento) en la pantalla limpia (`flow`).
  */
 export type ConsultaContent = {
-  readonly title: string;
-  /** Bajada del panel. */
-  readonly body: string;
-  /** Datos propios de la pestaña. */
+  /** Datos propios de la pestaña (los de la barra incluidos). */
   readonly fields: readonly ConsultaField[];
+  /**
+   * Paso 1, en la página: los dos campos de la barra (el primero ancho, el
+   * segundo angosto) y el botón que abre el paso 2.
+   */
+  readonly bar: {
+    readonly fields: readonly [ConsultaBarField, ConsultaBarField];
+    readonly next: string;
+  };
+  /** Paso 2, en la pantalla limpia (`CleanScreen`). */
+  readonly flow: {
+    readonly title: string;
+    readonly subtitle: string;
+    /** `aria-label` de la X. */
+    readonly close: string;
+    /** Botón de la barra resumen: vuelve a la barra. */
+    readonly change: string;
+    /** Lo que lee un lector de pantalla antes del resumen. */
+    readonly summaryLabel: string;
+  };
   /** Contacto (WhatsApp y email): va después, en su propia fila. */
   readonly contact: readonly ConsultaField[];
   /**
@@ -130,8 +157,8 @@ export type ConsultaContent = {
      * negrita entre `before` y `after`. Sin código, la oración no va.
      */
     readonly code: { readonly before: string; readonly after: string };
-    /** Vuelve al form vacío. */
-    readonly again: string;
+    /** Cierra la pantalla limpia y deja la barra vacía para otra consulta. */
+    readonly back: string;
   };
   readonly errors: {
     /** 5xx, 503 o sin red: no se pudo enviar. */
@@ -156,10 +183,17 @@ const consultaForm = {
   submit: "Enviar consulta",
   submitting: "Enviando…",
   retry: "Reintentar",
+  flow: {
+    title: "Contanos un poco más",
+    subtitle: "Con estos datos te contactamos por tu consulta.",
+    close: "Cerrar y volver al inicio",
+    change: "Cambiar",
+    summaryLabel: "Tu consulta:",
+  },
   success: {
     title: "Recibimos tu consulta",
     code: { before: "Tu número de consulta es ", after: "." },
-    again: "Hacer otra consulta",
+    back: "Volver al inicio",
   },
   errors: {
     failed: "No pudimos enviar tu consulta. Tus datos siguen cargados: probá de nuevo.",
@@ -491,6 +525,22 @@ export const moduloPedidoContent = {
     },
   },
 
+  /**
+   * "¿Preferís chatear?" del resto de las pestañas (pedido de producto,
+   * 2026-12-04): mismo bloque que el de Taller (`taller.whatsapp`), debajo del
+   * panel, con "Escribinos" en vez de "Pedilo por WhatsApp" y un mensaje
+   * precargado por pestaña. El `prompt` y la línea de `/pedido` son los de Taller.
+   */
+  chat: {
+    label: "Escribinos",
+    text: {
+      auxilio: "¡Hola! Necesito auxilio para mi auto.",
+      multas: "¡Hola! Quiero consultar por mis multas.",
+      seguros: "¡Hola! Quiero consultar por un seguro para mi vehículo.",
+      financiacion: "¡Hola! Quiero consultar por financiación para un gasto de mi vehículo.",
+    },
+  },
+
   auxilio: {
     title: "¿Te quedaste en el camino?",
     body: "La grúa de Asistir24 te lleva directo a un taller de la red AutoLibre. Atención las 24 horas.",
@@ -520,8 +570,6 @@ export const moduloPedidoContent = {
 
   /** Pestaña Seguros: consulta por formulario (ver arriba). */
   seguros: {
-    title: "¿Buscás seguro para tu vehículo?",
-    body: "Contanos qué cobertura te interesa y dejanos tus datos para que te contactemos.",
     fields: [
       consultaNombre,
       // Edad y código postal: requeridos (pedido de producto, 2026-11-27).
@@ -582,6 +630,14 @@ export const moduloPedidoContent = {
         error: "Elegí qué cobertura buscás.",
       },
     ],
+    // Paso 1 (decisión de producto, 2026-12-04): cobertura y patente.
+    bar: {
+      fields: [
+        { name: "cobertura", label: "¿Qué cobertura buscás?" },
+        { name: "patente", label: "Patente" },
+      ],
+      next: "Consultar seguro",
+    },
     contact: consultaContacto,
     consent: consultaConsent,
     messageIntro: "¡Hola! Quiero consultar por un seguro para mi vehículo.",
@@ -601,8 +657,6 @@ export const moduloPedidoContent = {
    * producto de crédito: nada de "te aprobamos" ni tasas o plazos.
    */
   financiacion: {
-    title: "¿Necesitás financiar un gasto del vehículo?",
-    body: "Contanos para qué lo necesitás y dejanos tus datos para que te contactemos.",
     fields: [
       consultaNombre,
       {
@@ -676,6 +730,14 @@ export const moduloPedidoContent = {
         messagePrefix: "$ ",
       },
     ],
+    // Paso 1 (decisión de producto, 2026-12-04): motivo y monto.
+    bar: {
+      fields: [
+        { name: "motivo", label: "¿Para qué lo necesitás?" },
+        { name: "monto", label: "¿Cuánto necesitás?" },
+      ],
+      next: "Consultar financiación",
+    },
     contact: consultaContacto,
     consent: consultaConsent,
     messageIntro: "¡Hola! Quiero consultar por financiación para un gasto de mi vehículo.",
