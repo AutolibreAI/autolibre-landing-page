@@ -20,6 +20,8 @@
  * - `QuoteStart` (custom): `quote_started`.
  * - `PedidoPaso` (custom): `quote_step_viewed`. Desde la fase 4a del rediseño
  *   lo manda el módulo de pedido (Home y `/pedido`, `step: 2`); antes, solo el modal.
+ *   Desde el 2026-12-04 también Seguros y Financiación (dos pasos, como
+ *   Taller): el `tab` del evento distingue los tres.
  *
  * Sin `NEXT_PUBLIC_META_PIXEL_ID` no se carga nada y todo es no-op: en dev
  * sin la variable no se ensucian los datos del Pixel real.
