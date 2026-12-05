@@ -60,6 +60,8 @@ type ModuloPedidoProps = {
  *   tiendas) se arma acá y la isla solo lo monta al enviar.
  * - `ModuloConsultaForm`: el form de Seguros y el de Financiación (una
  *   instancia por pestaña; el título y la bajada del panel salen de acá).
+ *   Dos pasos como Taller: barra en la página y el resto en la pantalla
+ *   limpia (`CleanScreen`, la misma de Taller).
  *
  * Mapeo con el backend: solo Taller registra un pedido (`/api/presupuesto`).
  * Auxilio y Multas llevan a los aliados del Home (Asistir24 y Sin
@@ -133,27 +135,22 @@ export function ModuloPedido({
   });
 
   /**
-   * Panel de una pestaña de consulta (Seguros, Financiación): título y bajada
-   * en el server, y el form como isla hoja. A la isla le llegan datos y un
-   * solo elemento como prop: el link a `/privacidad` del consentimiento.
+   * Panel de una pestaña de consulta (Seguros, Financiación): el form como
+   * isla hoja. A la isla le llegan datos y un solo elemento como prop: el
+   * link a `/privacidad` del consentimiento.
+   * Sin tarjeta ni título (2026-12-04): la consulta arranca con una barra
+   * igual a la de Taller, en el mismo lugar y al mismo ancho, así cambiar de
+   * pestaña no corre nada.
    */
   function consultaPanel(tab: InquiryTab, panel: ConsultaContent) {
-    // El título y la bajada se quedan en el server; a la isla va el resto.
-    const { title, body, ...formCopy } = panel;
     return (
-      <div className="flex flex-col gap-5 rounded-panel border border-control-line bg-card p-5 text-left md:p-7">
-        <div>
-          <Heading className="font-display text-xl font-bold text-fg md:text-2xl">
-            {title}
-          </Heading>
-          <p className="mt-1 text-base text-fg-muted">{body}</p>
-        </div>
+      <div className="text-left">
         <ModuloConsultaForm
           idPrefix={idPrefix}
           tab={tab}
           placement={placement}
           kind={INQUIRY_KINDS[tab]}
-          copy={formCopy}
+          copy={panel}
           // `key`: slot que la isla monta entre hermanos (ver AGENTS.md, "Slots").
           // En otra pestaña: salir de acá perdería lo que la persona cargó.
           privacyLink={
@@ -176,28 +173,56 @@ export function ModuloPedido({
   }
 
   /**
-   * "¿Preferís chatear?" + WhatsApp, entre la barra y "Lo más pedido". En
+   * "¿Preferís chatear?" + WhatsApp, en todas las pestañas (2026-12-04). En
+   * Taller va entre la barra y "Lo más pedido" con "Pedilo por WhatsApp"; en
+   * el resto, debajo del panel con "Escribinos" y un mensaje por pestaña. En
    * `/pedido` pesa más (botón de 56px y "Lo más rápido…" debajo): ahí abrir el
    * chat es la conversión de la campaña de Meta y, hasta el 27/11, era el CTA
    * principal del hero. Se decide en el server por `placement`: sin CLS.
-   * `key`: en el Home este `<p>` es el slot mismo (ver AGENTS.md, "Slots").
+   * `key`: en el Home de Taller este `<p>` es el slot mismo (ver AGENTS.md,
+   * "Slots").
    */
-  const whatsappPrompt = (key?: string) => (
-    <p key={key} className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-control text-fg-muted">
-      {taller.whatsapp.prompt}
-      <ButtonAnchor
-        href={whatsappUrl(taller.whatsapp.text)}
-        variant="whatsapp"
-        size={isPedido ? "56" : "44"}
-        className={isPedido ? "max-sm:w-full" : undefined}
-        {...whatsappProps(QUOTE_TABS.taller)}
-      >
-        <Icon name="whatsapp" size={isPedido ? 22 : 20} strokeWidth={1.8} />
-        {taller.whatsapp.label}
-        {externalHint}
-      </ButtonAnchor>
-    </p>
-  );
+  function whatsappPrompt(tab: QuoteTab, label: string, text: string, key?: string) {
+    return (
+      <p key={key} className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-control text-fg-muted">
+        {taller.whatsapp.prompt}
+        <ButtonAnchor
+          href={whatsappUrl(text)}
+          variant="whatsapp"
+          size={isPedido ? "56" : "44"}
+          className={isPedido ? "max-sm:w-full" : undefined}
+          {...whatsappProps(tab)}
+        >
+          <Icon name="whatsapp" size={isPedido ? 22 : 20} strokeWidth={1.8} />
+          {label}
+          {externalHint}
+        </ButtonAnchor>
+      </p>
+    );
+  }
+
+  function whatsappBlock(tab: QuoteTab, label: string, text: string, key?: string) {
+    if (!isPedido) return whatsappPrompt(tab, label, text, key);
+    return (
+      <div key={key} className="flex flex-col items-center gap-2.5">
+        {whatsappPrompt(tab, label, text)}
+        <p className="flex items-center justify-center gap-2 text-sm text-fg-muted">
+          <Icon name="clock" size={16} className="shrink-0 text-brand-hover" />
+          {taller.whatsapp.pedidoNote}
+        </p>
+      </div>
+    );
+  }
+
+  /** Las pestañas que no son Taller: el panel y, debajo, el chat. */
+  function withChat(tab: Exclude<QuoteTab, "taller">, panel: React.ReactNode) {
+    return (
+      <div className="flex flex-col gap-4.5">
+        {panel}
+        {whatsappBlock(tab, copy.chat.label, copy.chat.text[tab])}
+      </div>
+    );
+  }
 
   // Todo elemento que viaja como prop a `ModuloForm` lleva `key`: la isla los
   // monta entre hermanos y RSC los valida como hijos de una lista (ver
@@ -231,20 +256,12 @@ export function ModuloPedido({
           />
         ),
       }))}
-      whatsapp={
-        isPedido ? (
-          <div key="whatsapp" className="flex flex-col items-center gap-2.5">
-            {whatsappPrompt()}
-            <p className="flex items-center justify-center gap-2 text-sm text-fg-muted">
-              <Icon name="clock" size={16} className="shrink-0 text-brand-hover" />
-              {taller.whatsapp.pedidoNote}
-            </p>
-          </div>
-        ) : (
-          // El Home queda igual que antes.
-          whatsappPrompt("whatsapp")
-        )
-      }
+      whatsapp={whatsappBlock(
+        QUOTE_TABS.taller,
+        taller.whatsapp.label,
+        taller.whatsapp.text,
+        "whatsapp",
+      )}
       consentLinks={{
         // En otra pestaña: salir de acá perdería lo que la persona cargó.
         terms: (
@@ -293,10 +310,16 @@ export function ModuloPedido({
 
   const panels: Record<QuoteTab, React.ReactNode> = {
     taller: tallerPanel,
-    auxilio: partnerPanel(copy.auxilio, partnerCtaProps(QUOTE_TABS.auxilio), { whatsapp: true }),
-    multas: partnerPanel(copy.multas, partnerCtaProps(QUOTE_TABS.multas)),
-    seguros: consultaPanel(QUOTE_TABS.seguros, copy.seguros),
-    financiacion: consultaPanel(QUOTE_TABS.financiacion, copy.financiacion),
+    auxilio: withChat(
+      QUOTE_TABS.auxilio,
+      partnerPanel(copy.auxilio, partnerCtaProps(QUOTE_TABS.auxilio), { whatsapp: true }),
+    ),
+    multas: withChat(QUOTE_TABS.multas, partnerPanel(copy.multas, partnerCtaProps(QUOTE_TABS.multas))),
+    seguros: withChat(QUOTE_TABS.seguros, consultaPanel(QUOTE_TABS.seguros, copy.seguros)),
+    financiacion: withChat(
+      QUOTE_TABS.financiacion,
+      consultaPanel(QUOTE_TABS.financiacion, copy.financiacion),
+    ),
   };
 
   return (
