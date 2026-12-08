@@ -367,3 +367,15 @@ posts:
     status: hygraph-draft
     blockedBy: null
     hygraphId: cmx4pkc30biyh07n6mjb6cfwg
+
+  - slug: peajes-sin-efectivo-rutas-nacionales-2027
+    title: "Peajes en rutas nacionales: qué cambia el 31 de diciembre y por qué conviene el TelePASE"
+    category: manejo-y-seguridad
+    tags: [telepase]
+    priority: P1
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 07/12/2026 (normativa: urgente, ya atrasada)
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxf88vuzbhpw07liw4wn8i2b
