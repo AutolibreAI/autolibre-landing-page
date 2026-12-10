@@ -1,7 +1,8 @@
 import { parsePartnerDetailResponse, type PartnerProfileResult } from "@/lib/account/partner-profile";
 import { parsePlanLimits } from "@/lib/account/plan-state";
 import { parsePlans, type BillingPlan } from "@/lib/partner-billing/checkout";
-import { apiBaseUrl, readJson } from "@/lib/partner-claims/client";
+import { apiBaseUrl, readJson, type GetToken } from "@/lib/partner-claims/client";
+import { parseSealRedemptionResponse, type SealRedemptionResult } from "@/lib/proveedores/seals";
 
 /**
  * Lecturas de "Mi negocio" DESDE EL BROWSER, como las de la contratación
@@ -59,5 +60,40 @@ export async function fetchPlanCatalog(): Promise<PlanCatalog | null> {
   } catch (error) {
     console.error(`${LOG} no se pudieron leer los planes:`, error);
     return null;
+  }
+}
+
+/**
+ * `POST /partners/{partnerId}/seal-redemptions` con el Bearer de Clerk: canjea
+ * el código de un sello (folleto de Autodiagnóstico) para ese negocio. Nunca
+ * tira. El código NUNCA se loguea: es un secreto de un solo uso (el backend
+ * también lo saca de sus logs).
+ */
+export async function redeemSealCode(partnerId: string, code: string, getToken: GetToken): Promise<SealRedemptionResult> {
+  const base = apiBaseUrl();
+  if (!base) {
+    console.error(`${LOG} falta NEXT_PUBLIC_AUTOLIBRE_API_URL: no se puede canjear el sello.`);
+    return { kind: "unknown" };
+  }
+  try {
+    const token = await getToken();
+    if (!token) return { kind: "unauthenticated" };
+    const response = await fetch(`${base}/partners/${encodeURIComponent(partnerId)}/seal-redemptions`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ code }),
+      credentials: "omit",
+      cache: "no-store",
+    });
+    const result = parseSealRedemptionResponse(response.status, await readJson(response));
+    if (result.kind === "unknown" || result.kind === "forbidden") {
+      console.error(`${LOG} canje de sello rechazado (${response.status}, ${result.kind})`, {
+        requestId: response.headers.get("x-request-id"),
+      });
+    }
+    return result;
+  } catch (error) {
+    console.error(`${LOG} no se pudo llamar al canje de sello:`, error);
+    return { kind: "unknown" };
   }
 }

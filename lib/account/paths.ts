@@ -19,3 +19,10 @@ export const ACCOUNT_PATH = "/cuenta";
  */
 export const ACCOUNT_SIGN_OUT_PARAM = "salir";
 export const ACCOUNT_SIGN_OUT_PATH = `${ACCOUNT_PATH}?${ACCOUNT_SIGN_OUT_PARAM}=1`;
+
+/**
+ * Ancla de la tarjeta "Sellos" del Resumen (canje del código del folleto de
+ * Autodiagnóstico). El alta manda acá a quien ya tiene un negocio aprobado.
+ */
+export const ACCOUNT_SEALS_ANCHOR = "sellos";
+export const ACCOUNT_SEALS_HREF = `${ACCOUNT_PATH}#${ACCOUNT_SEALS_ANCHOR}`;

@@ -15,6 +15,8 @@ type ExistingBusinessProps = {
   readonly checkout: { readonly href: string; readonly planName: string } | null;
   /** Abre el formulario para registrar un negocio más. */
   readonly onRegisterAnother: () => void;
+  /** El código de sello del QR para canjear en "Mi negocio" (o nada). */
+  readonly sealNotice?: React.ReactNode;
 };
 
 /**
@@ -25,7 +27,7 @@ type ExistingBusinessProps = {
  *
  * El foco va al título al aparecer, como en el resto de los resultados del flujo.
  */
-export function ExistingBusiness({ names, checkout, onRegisterAnother }: ExistingBusinessProps) {
+export function ExistingBusiness({ names, checkout, onRegisterAnother, sealNotice }: ExistingBusinessProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -49,6 +51,8 @@ export function ExistingBusiness({ names, checkout, onRegisterAnother }: Existin
           ))}
         </ul>
       </section>
+
+      {sealNotice}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {checkout ? (

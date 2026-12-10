@@ -11,6 +11,7 @@ import {
   validBrandSelection,
   parseProviderProfileFields,
 } from "@/lib/proveedores/registration";
+import { sendableSealCode, sendableUtm } from "@/lib/proveedores/seals";
 
 /**
  * Alta de un taller que quiere ser partner.
@@ -234,6 +235,15 @@ export async function POST(req: NextRequest) {
     locality !== undefined &&
     province !== undefined;
 
+  // Código del folleto y UTM del QR: opcionales y NUNCA frenan el alta. Lo
+  // que no se puede mandar (vacío, más de 32 caracteres, caracteres raros) se
+  // omite: el backend respondería 400 y se perdería el registro entero. Sin
+  // código, la respuesta sale con `sealCodeApplied: false` y el formulario
+  // avisa que se puede canjear después.
+  const sealCode = sendableSealCode(asOptionalString(body.seal_code));
+  const utmSource = sendableUtm(asOptionalString(body.utm_source));
+  const utmMedium = sendableUtm(asOptionalString(body.utm_medium));
+
   const result = await submitPartnerApplication({
     businessName,
     whatsapp,
@@ -254,10 +264,13 @@ export async function POST(req: NextRequest) {
     ...(hasGeo ? { latitude, longitude, locality, province } : {}),
     hours,
     modality: asOptionalModality(body.modality),
+    ...(sealCode ? { sealCode } : {}),
+    ...(utmSource ? { utmSource } : {}),
+    ...(utmMedium ? { utmMedium } : {}),
   }, { authorization: forwardableAuthorization(req.headers.get("authorization")) });
 
   if (result.ok) {
-    return NextResponse.json({ success: true, id: result.id });
+    return NextResponse.json({ success: true, id: result.id, sealCodeApplied: result.sealCodeApplied });
   }
 
   // El 409 del backend sale de acá como EXITO con un mensaje. Para la persona

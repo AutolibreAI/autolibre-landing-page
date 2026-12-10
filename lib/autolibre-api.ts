@@ -17,6 +17,10 @@
  * para poder marcar un rubro.
  */
 
+// Solo el tipo (se borra en tiempo de ejecución): este módulo no importa nada
+// porque lo corren tal cual las pruebas de `scripts/proveedores` (`node --test`).
+import type { PartnerSeal } from "./proveedores/seals";
+
 /**
  * Base del backend. Server-side a proposito (sin `NEXT_PUBLIC_`): esta URL no
  * tiene por que viajar al bundle del cliente.
@@ -195,10 +199,24 @@ export interface PartnerApplicationSubmission {
   readonly province?: string;
   readonly hours?: string;
   readonly modality?: "en_local" | "a_domicilio" | "ambas";
+  /**
+   * Código de sello del folleto (QR de Autodiagnóstico o cargado a mano),
+   * normalizado y de hasta 32 caracteres (`sendableSealCode`). Uno que no se
+   * puede aplicar NO es un 400: el alta se guarda igual y la respuesta trae
+   * `sealCodeApplied: false`.
+   */
+  readonly sealCode?: string;
+  /** `utm_source` / `utm_medium` con los que llegó la persona (medición del canal). */
+  readonly utmSource?: string;
+  readonly utmMedium?: string;
 }
 
 export type SubmitPartnerApplicationResult =
-  | { readonly ok: true; readonly id: string }
+  /**
+   * `sealCodeApplied`: `true` solo si vino `sealCode` y el backend lo reservó
+   * para esta solicitud (el sello se otorga al aprobarla).
+   */
+  | { readonly ok: true; readonly id: string; readonly sealCodeApplied: boolean }
   /**
    * `kind` existe para que la ruta pueda elegir el mensaje sin leer el texto
    * que devuelve el backend. Ese texto esta en ingles y es del dominio, no de
@@ -318,8 +336,8 @@ export async function submitPartnerApplication(
   });
 
   if (response.ok) {
-    const payload = (await response.json()) as { id: string };
-    return { ok: true, id: payload.id };
+    const payload = (await response.json()) as { id: string; sealCodeApplied?: unknown };
+    return { ok: true, id: payload.id, sealCodeApplied: payload.sealCodeApplied === true };
   }
 
   const body: unknown = await response.json().catch(() => null);
@@ -414,6 +432,12 @@ export interface PartnerSummary {
    * del directorio deja de depender de leer cada perfil.
    */
   readonly geo: { readonly latitude: number; readonly longitude: number } | null;
+  /**
+   * Sellos otorgados por socios (`seals: [{ slug, name }]`, ej. «Equipado
+   * por Autodiagnóstico»). `[]` si no tiene o si la respuesta no los trae
+   * (backend viejo o cache): nunca rompe la tarjeta ni el perfil.
+   */
+  readonly seals: readonly PartnerSeal[];
 }
 
 export interface PartnersPage {
@@ -595,6 +619,21 @@ function parsePartnerZones(value: unknown): PartnerZone[] {
 }
 
 /**
+ * `seals: [{ slug, name }]` ⇒ lista sin duplicados; `[]` si falta o tiene
+ * otra forma. Misma regla que `parseSeals` de `lib/proveedores/seals.ts`.
+ */
+function sealsOf(value: unknown): PartnerSeal[] {
+  const seen = new Set<string>();
+  return records(value).flatMap((raw): PartnerSeal[] => {
+    const slug = text(raw.slug);
+    const name = text(raw.name);
+    if (!slug || !name || seen.has(slug)) return [];
+    seen.add(slug);
+    return [{ slug, name }];
+  });
+}
+
+/**
  * Parseo defensivo: un negocio sin `slug` o sin `name` no puede tener tarjeta
  * (no hay a donde linkear ni que mostrar), asi que se descarta en vez de
  * romper la grilla.
@@ -635,6 +674,7 @@ function parsePartnersPage(value: unknown): PartnersPage {
         indexable: raw.indexable === true,
         updatedAt: isoDate(raw.updatedAt),
         geo: geoOf(raw),
+        seals: sealsOf(raw.seals),
       };
     })
     .filter((partner): partner is PartnerSummary => partner !== null);
@@ -893,5 +933,6 @@ function parsePartnerProfile(value: unknown): PartnerDetail | null {
       FUEL_TYPES.some((known) => known === fuel),
     ),
     links,
+    seals: sealsOf(value.seals),
   };
 }

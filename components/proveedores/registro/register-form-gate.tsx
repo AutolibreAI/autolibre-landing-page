@@ -7,6 +7,7 @@ import { useSignInRedirect } from "@/components/auth/use-sign-in-redirect";
 import { PROVIDER_FORM_STEPS, ProviderForm } from "@/components/forms/provider-form";
 import { ExistingBusiness } from "@/components/proveedores/registro/existing-business";
 import { RegistrationStatus } from "@/components/proveedores/registro/registration-status";
+import { SealCodeLater } from "@/components/proveedores/registro/seal-code";
 import { fetchOwnerPartners } from "@/lib/partner-billing/client";
 import { clearApplicationSent, hasSentApplication, markApplicationSent } from "@/lib/proveedores/application-hint";
 import { FlowMain, FlowShell } from "@/components/proveedores/flow/flow-shell";
@@ -172,9 +173,15 @@ export function RegisterFormGate({ serviceFamilies, next }: RegisterFormGateProp
                 setAnother(true);
                 setEntry({ kind: "form" });
               }}
+              // Vino por el QR del folleto con un negocio ya aprobado: el
+              // código se canjea en "Mi negocio", no en un alta nueva.
+              sealNotice={<SealCodeLater variant="existing" />}
             />
           ) : (
-            <RegistrationStatus alreadyRegisteredMessage={flow.pendingBody} checkout={checkout} />
+            <div className="flex max-w-160 flex-col gap-6">
+              <RegistrationStatus alreadyRegisteredMessage={flow.pendingBody} checkout={checkout} />
+              <SealCodeLater variant="pending" />
+            </div>
           )}
         </FlowMain>
       </FlowShell>

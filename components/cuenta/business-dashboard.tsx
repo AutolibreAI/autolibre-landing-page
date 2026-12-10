@@ -20,6 +20,8 @@ import {
   PlanTabSkeleton,
   ProfileSkeleton,
 } from "@/components/cuenta/skeletons";
+import { SealsCard } from "@/components/cuenta/seals";
+import { AutodiagnosticoBanner } from "@/components/proveedores/autodiagnostico-banner";
 import { PRIVATE_FLOW_TITLE_ID } from "@/components/proveedores/account/private-flow";
 import { Section } from "@/components/ui/section";
 import type { AccountFeatures } from "@/lib/account/features";
@@ -28,6 +30,7 @@ import type { OwnerPartnerProfile } from "@/lib/account/partner-profile";
 import { livePlanCode } from "@/lib/account/plan-state";
 import { ACCOUNT_SECTIONS, accountSectionHref, type AccountSection } from "@/lib/account/sections";
 import { accountContent } from "@/lib/content/account";
+import { sealsContent } from "@/lib/content/seals";
 
 const { business } = accountContent;
 
@@ -183,6 +186,14 @@ const dashboardClasses = {
   main: "flex flex-col gap-5 lg:col-start-1 lg:row-start-1",
   aside: "flex flex-col gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1",
   help: "lg:col-start-1 lg:row-start-2",
+  /**
+   * Banner de Autodiagnóstico: en el DOM va justo después de la columna del
+   * plan, así en celular queda pegado a "Sellos" (la tarjeta con la que se
+   * cierra la historia: compra con 5% ⇒ código ⇒ sello). Desde `lg`, una
+   * tercera fila a todo el ancho del Resumen, debajo de "Sellos": la pieza
+   * ancha (2000×420) no entra en la columna de 22rem.
+   */
+  offer: "lg:col-span-2 lg:row-start-3",
 } as const;
 
 /**
@@ -336,7 +347,16 @@ function Summary({
           {features.referralCode && data.referral ? (
             <ReferralCodeCard code={data.referral.code} savedCount={data.referral.savedCount} />
           ) : null}
+          {/* Sellos de socios y canje del código del folleto (Autodiagnóstico).
+              Siempre a la vista: el canje no depende de que el perfil cargue. */}
+          <SealsCard
+            partnerId={data.partner.partnerId}
+            seals={data.profile.kind === "ok" ? data.profile.profile.seals : null}
+          />
         </div>
+        <aside aria-label={sealsContent.offer.accountLabel} className={dashboardClasses.offer}>
+          <AutodiagnosticoBanner placement="cuenta" linked />
+        </aside>
         <HelpLink partnerName={data.partner.name} className={dashboardClasses.help} />
       </div>
     </div>
