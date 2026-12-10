@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { SEAL_CODE_PREFIXES } from "@/lib/content/seals";
 import { normalizeSealCode, sendableUtm, SEAL_CODE_MAX_LENGTH } from "@/lib/proveedores/seals";
 
 /**
@@ -82,7 +83,7 @@ export function captureSealFlow(params: { get(name: string): string | null }) {
   const rawCode = params.get("code");
   // Se guarda aunque no se pueda mandar (más largo que el tope): así la
   // persona lo ve y lo corrige. Se corta igual para no guardar basura.
-  const code = rawCode ? normalizeSealCode(rawCode).slice(0, STORED_CODE_MAX_LENGTH) || null : null;
+  const code = rawCode ? normalizeSealCode(rawCode, SEAL_CODE_PREFIXES).slice(0, STORED_CODE_MAX_LENGTH) || null : null;
   const utmSource = sendableUtm(params.get("utm_source"));
   const utmMedium = sendableUtm(params.get("utm_medium"));
   if (!code && !utmSource && !utmMedium) return;
@@ -98,7 +99,7 @@ export function captureSealFlow(params: { get(name: string): string | null }) {
 
 /** El código que cargó la persona a mano (vacío = sin código). */
 export function setSealFlowCode(raw: string) {
-  const code = normalizeSealCode(raw) || null;
+  const code = normalizeSealCode(raw, SEAL_CODE_PREFIXES) || null;
   const current = readSealFlow();
   if (current.code === code) return;
   write({ ...current, code });

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { PillInput } from "@/components/ui/pill-input";
 import { redeemSealCode } from "@/lib/account/client";
 import { ACCOUNT_SEALS_ANCHOR } from "@/lib/account/paths";
-import { sealsContent } from "@/lib/content/seals";
+import { SEAL_CODE_PREFIXES, sealsContent } from "@/lib/content/seals";
 import { clearSealFlowCode, readSealFlow } from "@/lib/proveedores/seal-flow";
 import { normalizeSealCode, sendableSealCode, withSeal, type PartnerSeal } from "@/lib/proveedores/seals";
 import { cn } from "@/lib/utils";
@@ -68,7 +68,7 @@ export function SealsCard({
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
-    const normalized = normalizeSealCode(code);
+    const normalized = normalizeSealCode(code, SEAL_CODE_PREFIXES);
     setCode(normalized);
     if (!normalized) {
       setFeedback({ kind: "error", message: account.errors.empty });
@@ -131,13 +131,12 @@ export function SealsCard({
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}
-          placeholder={account.form.placeholder}
           value={code}
           onChange={(event) => {
             setCode(event.target.value.replace(/\s+/g, "").toUpperCase());
             if (feedback?.kind === "error") setFeedback(null);
           }}
-          onBlur={() => setCode((value) => normalizeSealCode(value))}
+          onBlur={() => setCode((value) => normalizeSealCode(value, SEAL_CODE_PREFIXES))}
           hint={prefilled && code === prefilled ? account.form.prefilledHint : undefined}
           error={errorMessage}
           inputClassName="tracking-wide"

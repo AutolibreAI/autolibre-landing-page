@@ -1288,7 +1288,7 @@ export function ProviderForm({
             ) : null}
           </section>
 
-          {/* Código de Autodiagnóstico: aplicado si vino del QR; si no, un
+          {/* Código de un sello (el socio sale del prefijo): aplicado si vino del QR; si no, un
               desplegable discreto para cargarlo a mano. Nunca bloquea. */}
           <SealCodeField />
 

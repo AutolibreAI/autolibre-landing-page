@@ -7,21 +7,28 @@ import { ButtonLink } from "@/components/ui/button";
 import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/components/ui/icon";
 import { ACCOUNT_SEALS_HREF } from "@/lib/account/paths";
-import { SEAL_VISUALS, sealsContent } from "@/lib/content/seals";
+import { SEAL_CODE_PREFIXES, SEAL_VISUALS, sealsContent } from "@/lib/content/seals";
 import { setSealFlowCode, useSealFlow } from "@/lib/proveedores/seal-flow";
-import { AUTODIAGNOSTICO_SEAL_SLUG, normalizeSealCode, sendableSealCode, type PartnerSeal } from "@/lib/proveedores/seals";
+import { findSealByCode, normalizeSealCode, sendableSealCode, type PartnerSeal } from "@/lib/proveedores/seals";
 import { cn } from "@/lib/utils";
 
 const { registro } = sealsContent;
 
+/** Un código reconocido por su prefijo: el sello (para la píldora) y el socio (para el copy). */
+type KnownSeal = { readonly seal: PartnerSeal; readonly partner: string; readonly label: string };
+
 /**
- * El sello que activa el código del folleto. Hoy hay un solo socio con
- * códigos (Autodiagnóstico); el nombre sale del registro de visuales.
+ * El sello de un código según su prefijo (`ADX-…` ⇒ «Equipado por
+ * Autodiagnóstico»), o `null` si es de un socio que el registro no conoce:
+ * entonces el copy es genérico y no hay píldora. El código se manda igual;
+ * el backend decide.
  */
-const AUTODIAGNOSTICO_SEAL: PartnerSeal = {
-  slug: AUTODIAGNOSTICO_SEAL_SLUG,
-  name: SEAL_VISUALS[AUTODIAGNOSTICO_SEAL_SLUG]?.label ?? "",
-};
+function knownSealFor(code: string | null | undefined): KnownSeal | null {
+  const found = findSealByCode(code, SEAL_VISUALS);
+  if (!found) return null;
+  const { label, partner } = found.entry;
+  return { seal: { slug: found.slug, name: label }, partner, label };
+}
 
 /** Mientras se tipea: mayúsculas y sin espacios (los guiones se reponen al salir). */
 function typedCode(value: string): string {
@@ -41,16 +48,17 @@ function typedCode(value: string): string {
 export function SealCodeBanner() {
   const { code } = useSealFlow();
   if (!code) return null;
+  const known = knownSealFor(code);
   return (
     <div role="status" className="flex flex-col gap-3 rounded-card border border-card-line bg-brand-50 p-4 sm:p-5">
-      <SealBadge seal={AUTODIAGNOSTICO_SEAL} className="self-start" />
+      {known ? <SealBadge seal={known.seal} className="self-start" /> : null}
       <div className="flex flex-col gap-1">
-        <p className="font-display text-lg leading-snug font-semibold text-fg">{registro.banner.title}</p>
+        <p className="font-display text-lg leading-snug font-semibold text-fg">{registro.banner.title(known)}</p>
         <p className="text-base text-fg-muted">
           {registro.banner.codeLabel}:{" "}
           <strong className="font-semibold tracking-wide text-fg tabular-nums">{code}</strong>
         </p>
-        <p className="text-base text-fg-muted">{registro.banner.body}</p>
+        <p className="text-base text-fg-muted">{registro.banner.body(known)}</p>
       </div>
     </div>
   );
@@ -77,14 +85,15 @@ export function SealCodeField() {
   const invalid = value !== "" && sendableSealCode(value) === null;
 
   if (showApplied) {
+    const known = knownSealFor(code);
     return (
       <section aria-labelledby="alta-sello" className="flex flex-col gap-3 rounded-card bg-brand-50 p-4 sm:p-5">
-        <SealBadge seal={AUTODIAGNOSTICO_SEAL} className="self-start" />
+        {known ? <SealBadge seal={known.seal} className="self-start" /> : null}
         <div className="flex flex-col gap-1">
           <h2 id="alta-sello" className="flex items-center gap-2 text-base font-semibold text-fg">
             <Icon name="check" size={18} strokeWidth={2.4} className="shrink-0 text-brand-hover" />
             <span>
-              {registro.field.appliedTitle}:{" "}
+              {registro.field.appliedTitle(known)}:{" "}
               <span className="tracking-wide tabular-nums">{code}</span>
             </span>
           </h2>
@@ -133,7 +142,7 @@ export function SealCodeField() {
       <AltaField
         label={registro.field.label}
         htmlFor="prov-seal-code"
-        error={invalid ? registro.field.tooLong : null}
+        error={invalid ? registro.field.invalid : null}
         errorId="prov-seal-code-error"
         className="mt-2"
       >
@@ -144,7 +153,6 @@ export function SealCodeField() {
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}
-          placeholder={registro.field.placeholder}
           value={value}
           onChange={(event) => {
             const next = typedCode(event.target.value);
@@ -152,7 +160,7 @@ export function SealCodeField() {
             setSealFlowCode(next);
           }}
           onBlur={() => {
-            const next = normalizeSealCode(value);
+            const next = normalizeSealCode(value, SEAL_CODE_PREFIXES);
             setDraft(next);
             setSealFlowCode(next);
           }}
@@ -179,13 +187,14 @@ export type SealOutcome =
  */
 export function SealCodeResult({ outcome }: { readonly outcome: SealOutcome }) {
   if (outcome.kind === "applied") {
+    const known = knownSealFor(outcome.code);
     return (
       <section aria-labelledby="alta-sello-resultado" className="flex flex-col gap-3 rounded-card bg-brand-50 p-4 sm:p-5">
-        <SealBadge seal={AUTODIAGNOSTICO_SEAL} className="self-start" />
+        {known ? <SealBadge seal={known.seal} className="self-start" /> : null}
         <h2 id="alta-sello-resultado" className="text-base font-semibold text-fg">
-          {registro.result.appliedTitle}
+          {registro.result.appliedTitle(known)}
         </h2>
-        <p className="text-base text-fg-muted">{registro.result.appliedBody(outcome.code)}</p>
+        <p className="text-base text-fg-muted">{registro.result.appliedBody(outcome.code, known)}</p>
       </section>
     );
   }
@@ -198,7 +207,7 @@ export function SealCodeResult({ outcome }: { readonly outcome: SealOutcome }) {
       <Icon name="info" size={20} strokeWidth={1.8} className="mt-0.5 shrink-0 text-fg-muted" />
       <div className="flex flex-col gap-1">
         <h2 id="alta-sello-resultado" className="text-base font-semibold text-fg">
-          {already ? registro.later.pendingTitle : registro.result.notAppliedTitle}
+          {already ? registro.later.pendingTitle(knownSealFor(outcome.code)) : registro.result.notAppliedTitle}
         </h2>
         <p className="text-base text-fg-muted">
           {already ? registro.later.pendingBody(outcome.code) : registro.result.notAppliedBody}
@@ -218,14 +227,15 @@ export function SealCodeLater({ variant }: { readonly variant: "existing" | "pen
   const { code } = useSealFlow();
   if (!code) return null;
   const existing = variant === "existing";
+  const known = knownSealFor(code);
   return (
     <section
       aria-labelledby="alta-sello-despues"
       className={cn("flex flex-col gap-3 rounded-card p-4 sm:p-5", existing ? "bg-brand-50" : "border border-card-line bg-card")}
     >
-      <SealBadge seal={AUTODIAGNOSTICO_SEAL} className="self-start" />
+      {known ? <SealBadge seal={known.seal} className="self-start" /> : null}
       <h2 id="alta-sello-despues" className="text-base font-semibold text-fg">
-        {existing ? registro.later.existingTitle : registro.later.pendingTitle}
+        {existing ? registro.later.existingTitle(known) : registro.later.pendingTitle(known)}
       </h2>
       <p className="text-base text-fg-muted">
         {existing ? registro.later.existingBody(code) : registro.later.pendingBody(code)}
