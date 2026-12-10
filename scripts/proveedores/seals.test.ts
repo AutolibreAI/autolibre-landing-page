@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  autodiagnosticoUrl,
   findSealByCode,
   normalizeSealCode,
   parseSealRedemptionResponse,
@@ -118,5 +119,22 @@ describe("withSeal", () => {
     const seal = { slug: "s", name: "S" };
     assert.deepEqual(withSeal([seal], seal), [seal]);
     assert.deepEqual(withSeal([], seal), [seal]);
+  });
+});
+
+describe("autodiagnosticoUrl", () => {
+  it("manda a la tienda con las UTMs de cada ubicación del banner", () => {
+    assert.equal(
+      autodiagnosticoUrl("cuenta"),
+      "https://autodiagnostico.com.ar/?utm_source=autolibre&utm_medium=banner&utm_content=cuenta",
+    );
+    assert.equal(
+      autodiagnosticoUrl("registro-exito"),
+      "https://autodiagnostico.com.ar/?utm_source=autolibre&utm_medium=banner&utm_content=registro-exito",
+    );
+    assert.equal(
+      new URL(autodiagnosticoUrl("registro")).searchParams.get("utm_content"),
+      "registro",
+    );
   });
 });

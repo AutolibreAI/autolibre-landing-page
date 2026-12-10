@@ -404,7 +404,8 @@ export type SignupIntentPlacement =
   (typeof SIGNUP_INTENT_PLACEMENTS)[keyof typeof SIGNUP_INTENT_PLACEMENTS];
 
 /**
- * Aliados del carrusel "Beneficios" del Home. Viaja como `ally` de
+ * Aliados del carrusel "Beneficios" del Home (y Autodiagnóstico, el socio
+ * del sello, que tiene su banner para proveedores). Viaja como `ally` de
  * `ally_clicked`; el listener de `data-analytics-ally` descarta cualquier
  * otro valor. Un aliado nuevo en el carrusel se suma acá primero.
  */
@@ -416,6 +417,12 @@ export const ALLIES = {
   esquinaNeumatico: "esquina_neumatico",
   /** Banner de imagen con link a WhatsApp (2026-11-30). */
   mostajo: "mostajo",
+  /**
+   * Banner de la tienda de Autodiagnóstico (5% para la red, 2026-12-10). No
+   * está en el carrusel del Home: solo lo ven proveedores (`/cuenta` y el
+   * final del alta). Ver `AutodiagnosticoBanner`.
+   */
+  autodiagnostico: "autodiagnostico",
 } as const;
 
 export type Ally = (typeof ALLIES)[keyof typeof ALLIES];
@@ -433,6 +440,15 @@ export const ALLY_PLACEMENTS = {
   homeAlliesMobile: "home_allies_mobile",
   /** Pieza de escritorio de un banner de imagen (desde 1440px). */
   homeAlliesDesktop: "home_allies_desktop",
+  /** Banner de Autodiagnóstico en el Resumen de "Mi negocio", junto a "Sellos". */
+  cuenta: "cuenta",
+  /** Banner de Autodiagnóstico en la pantalla de estado del alta enviada. */
+  registroExito: "registro_exito",
+  /**
+   * Banner de Autodiagnóstico en la landing "Sumá tu negocio". Hoy va SIN
+   * link (no se pierden altas por un click afuera), así que no dispara.
+   */
+  registro: "registro",
 } as const;
 
 export type AllyPlacement = (typeof ALLY_PLACEMENTS)[keyof typeof ALLY_PLACEMENTS];

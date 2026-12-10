@@ -106,6 +106,38 @@ export const sealsContent = {
     },
   },
 
+  /**
+   * Banner de la tienda de Autodiagnóstico: 5% de descuento para los
+   * proveedores de la red (lo aplica Autodiagnóstico de su lado, no hay cupón).
+   * Cierra la historia del sello: compra el escáner con descuento ⇒ viene el
+   * folleto con el código ⇒ lo canjea en "Sellos" ⇒ el sello en el perfil.
+   * Lo dibuja `AutodiagnosticoBanner`; solo para proveedores.
+   */
+  offer: {
+    /**
+     * El texto está horneado en la pieza: el `alt` dice la oferta entera
+     * (sin el botón de la pieza, que solo es link en `/cuenta` y el alta).
+     */
+    alt: "Autodiagnóstico × AutoLibre.AI. Escáneres originales, con 5% de descuento. Para proveedores de AutoLibre, en todo autodiagnostico.com.ar: escáneres, programadores, testers de batería y cerrajería automotriz. Asesoramiento técnico, hasta 12 cuotas y envíos a todo el país. Solo red AutoLibre.",
+    /** Se suma al `alt` cuando la pieza es link (lo que dice su botón). */
+    cta: "Ver escáneres",
+    /** Pieza ancha (desde `md`) y pieza 16:9 (celular y columnas angostas). */
+    desktop: { src: "/brand/aliados/autodiagnostico-desktop.png", width: 2000, height: 420 },
+    mobile: { src: "/brand/aliados/autodiagnostico-mobile.png", width: 1200, height: 675 },
+    /** Nombre del `<aside>` del Resumen de "Mi negocio". */
+    accountLabel: "Beneficio de la red: 5% en Autodiagnóstico",
+    /** Pantalla de estado del alta, debajo de la confirmación y del código. */
+    registroExito: {
+      title: "Mientras aprobamos tu negocio, equipate",
+    },
+    /** Landing "Sumá tu negocio": un beneficio más de sumarse, sin link. */
+    registro: {
+      eyebrow: "Beneficio de la red",
+      title: "5% de descuento en escáneres de Autodiagnóstico",
+      body: "Los proveedores de AutoLibre tienen 5% de descuento en todo autodiagnostico.com.ar, con asesoramiento técnico, hasta 12 cuotas y envíos a todo el país. Con la compra de un escáner viene un código para sumar el sello «Equipado por Autodiagnóstico» a tu perfil.",
+    },
+  },
+
   /** Tarjeta "Sellos" de "Mi negocio" (`/cuenta`). */
   account: {
     title: "Sellos",

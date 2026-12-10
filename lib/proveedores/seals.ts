@@ -152,3 +152,36 @@ export function parseSealRedemptionResponse(status: number, body: unknown): Seal
 export function withSeal(seals: readonly PartnerSeal[], seal: PartnerSeal): PartnerSeal[] {
   return seals.some((item) => item.slug === seal.slug) ? [...seals] : [...seals, seal];
 }
+
+/**
+ * Tienda de Autodiagnóstico, el socio del sello: los proveedores de la red
+ * tienen 5% de descuento en todo el sitio. El descuento lo aplica
+ * Autodiagnóstico de su lado (no hay cupón que mostrar); de este lado solo
+ * se manda al proveedor con UTMs para medir cada ubicación del banner.
+ */
+export const AUTODIAGNOSTICO_STORE_URL = "https://autodiagnostico.com.ar/";
+
+/**
+ * Dónde se muestra el banner de Autodiagnóstico. Viaja como `utm_content`.
+ * Solo para proveedores: nunca en el Home, `/pedido`, `/descarga`, el blog,
+ * el directorio ni los perfiles públicos.
+ */
+export const AUTODIAGNOSTICO_PLACEMENTS = {
+  /** Resumen de "Mi negocio" (`/cuenta`), junto a "Sellos". */
+  cuenta: "cuenta",
+  /** Pantalla de estado después de enviar el alta. */
+  registroExito: "registro-exito",
+  /** Landing "Sumá tu negocio" (`/proveedores/registro`), como beneficio: sin link. */
+  registro: "registro",
+} as const;
+
+export type AutodiagnosticoPlacement = (typeof AUTODIAGNOSTICO_PLACEMENTS)[keyof typeof AUTODIAGNOSTICO_PLACEMENTS];
+
+/** Link a la tienda con `utm_source=autolibre&utm_medium=banner&utm_content={placement}`. */
+export function autodiagnosticoUrl(placement: AutodiagnosticoPlacement): string {
+  const url = new URL(AUTODIAGNOSTICO_STORE_URL);
+  url.searchParams.set("utm_source", "autolibre");
+  url.searchParams.set("utm_medium", "banner");
+  url.searchParams.set("utm_content", placement);
+  return url.toString();
+}
