@@ -27,8 +27,8 @@ export const SEAL_CODE_MAX_LENGTH = 32;
 /** Tope de `utmSource` / `utmMedium` en el backend (`@MaxLength(100)`). */
 export const UTM_MAX_LENGTH = 100;
 
-/** Código impreso: prefijo de 3 letras + 8 símbolos (`ADX-7KQ4-M9P2`). */
-const PRINTED_CODE = /^([A-Z]{3})([A-Z0-9]{4})([A-Z0-9]{4})$/;
+/** Lo que va después del prefijo en un código impreso: 8 símbolos (`7KQ4M9P2`). */
+const PRINTED_BODY = /^([A-Z0-9]{4})([A-Z0-9]{4})$/;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -53,25 +53,65 @@ export function parseSeals(value: unknown): PartnerSeal[] {
   return seals;
 }
 
-/**
- * Lo que tipeó o escaneó la persona ⇒ el código a mandar: mayúsculas y sin
- * espacios. Si sin guiones tiene la forma impresa (3 + 8), se devuelve con
- * los guiones de la tarjeta (`adx 7kq4m9p2` ⇒ `ADX-7KQ4-M9P2`), así se ve
- * igual que en el papel. El backend acepta igual cualquier variante.
- */
-export function normalizeSealCode(raw: string | null | undefined): string {
-  const compact = (raw ?? "").replace(/\s+/g, "").toUpperCase();
-  const match = PRINTED_CODE.exec(compact.replace(/-/g, ""));
-  return match ? `${match[1]}-${match[2]}-${match[3]}` : compact;
+/** Mayúsculas y sin espacios: la forma en que se compara y se manda un código. */
+function compactSealCode(raw: string | null | undefined): string {
+  return (raw ?? "").replace(/\s+/g, "").toUpperCase();
 }
 
 /**
- * El código normalizado si se puede mandar, o `null`: vacío, más largo que
- * el tope del backend o con caracteres que ningún código tiene. `null` en el
+ * Lo que tipeó o escaneó la persona ⇒ el código a mandar: mayúsculas y sin
+ * espacios. Si empieza con el prefijo de un socio conocido (`knownPrefixes`,
+ * ej. `["ADX"]`) y sin guiones tiene la forma impresa (prefijo + 8), se
+ * devuelve con los guiones del folleto (`adx 7kq4m9p2` ⇒ `ADX-7KQ4-M9P2`),
+ * así se ve igual que en el papel. Cualquier otro código queda tal cual: la
+ * forma la decide cada socio y el backend acepta igual cualquier variante.
+ */
+export function normalizeSealCode(raw: string | null | undefined, knownPrefixes: readonly string[] = []): string {
+  const compact = compactSealCode(raw);
+  const bare = compact.replace(/-/g, "");
+  for (const rawPrefix of knownPrefixes) {
+    const prefix = rawPrefix.toUpperCase();
+    if (!prefix || !bare.startsWith(prefix)) continue;
+    const match = PRINTED_BODY.exec(bare.slice(prefix.length));
+    if (match) return `${prefix}-${match[1]}-${match[2]}`;
+  }
+  return compact;
+}
+
+/**
+ * El sello de un código según su prefijo, o `null` si no es de ningún socio
+ * conocido. Matchea `PREFIJO-…` o, en un código sin guiones, el prefijo al
+ * principio (`ADX7KQ4M9P2`). Es solo para mostrar el sello antes de mandar:
+ * el backend es el que decide si el código vale y qué sello otorga.
+ *
+ * `registry` es el registro slug ⇒ visual (`SEAL_VISUALS`); se recibe por
+ * parámetro para que este módulo siga sin imports de la app.
+ */
+export function findSealByCode<T extends { readonly codePrefix?: string }>(
+  raw: string | null | undefined,
+  registry: Readonly<Record<string, T>>,
+): { readonly slug: string; readonly entry: T } | null {
+  const code = compactSealCode(raw);
+  if (!code) return null;
+  const dashless = !code.includes("-");
+  for (const [slug, entry] of Object.entries(registry)) {
+    const prefix = entry.codePrefix?.toUpperCase();
+    if (!prefix) continue;
+    if (code.startsWith(`${prefix}-`) || (dashless && code.length > prefix.length && code.startsWith(prefix))) {
+      return { slug, entry };
+    }
+  }
+  return null;
+}
+
+/**
+ * El código si se puede mandar (mayúsculas, sin espacios), o `null`: vacío,
+ * más largo que el tope del backend o con algo que no sea letras, números o
+ * guiones. Genérico a propósito: no exige la forma de ningún socio. `null` en el
  * alta = no se manda (y se avisa que no se aplicó); nunca frena el registro.
  */
 export function sendableSealCode(raw: string | null | undefined): string | null {
-  const code = normalizeSealCode(raw);
+  const code = compactSealCode(raw);
   if (!code || code.length > SEAL_CODE_MAX_LENGTH) return null;
   return /^[A-Z0-9-]+$/.test(code) ? code : null;
 }

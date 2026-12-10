@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  findSealByCode,
   normalizeSealCode,
   parseSealRedemptionResponse,
   parseSeals,
@@ -10,15 +11,43 @@ import {
 } from "../../lib/proveedores/seals.ts";
 
 describe("normalizeSealCode", () => {
-  it("pasa a mayúsculas, saca espacios y repone los guiones del folleto", () => {
-    assert.equal(normalizeSealCode(" adx 7kq4 m9p2 "), "ADX-7KQ4-M9P2");
-    assert.equal(normalizeSealCode("ADX7KQ4M9P2"), "ADX-7KQ4-M9P2");
-    assert.equal(normalizeSealCode("adx-7kq4-m9p2"), "ADX-7KQ4-M9P2");
+  it("con un prefijo conocido: mayúsculas, sin espacios y con los guiones del folleto", () => {
+    assert.equal(normalizeSealCode(" adx 7kq4 m9p2 ", ["ADX"]), "ADX-7KQ4-M9P2");
+    assert.equal(normalizeSealCode("ADX7KQ4M9P2", ["ADX"]), "ADX-7KQ4-M9P2");
+    assert.equal(normalizeSealCode("adx-7kq4-m9p2", ["ADX"]), "ADX-7KQ4-M9P2");
   });
 
-  it("deja tal cual (en mayúsculas) lo que no tiene la forma impresa", () => {
-    assert.equal(normalizeSealCode("abc-12"), "ABC-12");
+  it("deja tal cual (en mayúsculas) lo que no es de un prefijo conocido o no tiene la forma impresa", () => {
+    assert.equal(normalizeSealCode("abc12345678", ["ADX"]), "ABC12345678");
+    assert.equal(normalizeSealCode("adx7kq4m9p2"), "ADX7KQ4M9P2");
+    assert.equal(normalizeSealCode("adx-12", ["ADX"]), "ADX-12");
     assert.equal(normalizeSealCode(null), "");
+  });
+});
+
+describe("findSealByCode", () => {
+  const registry = {
+    "equipped-by-autodiagnostico": { label: "Equipado por Autodiagnóstico", codePrefix: "ADX" },
+    "sin-codigos": { label: "Otro sello" },
+  };
+
+  it("reconoce el prefijo con o sin guiones", () => {
+    assert.equal(findSealByCode("ADX-7KQ4-M9P2", registry)?.slug, "equipped-by-autodiagnostico");
+    assert.equal(findSealByCode("ADX7KQ4M9P2", registry)?.slug, "equipped-by-autodiagnostico");
+  });
+
+  it("normaliza minúsculas y espacios antes de comparar", () => {
+    const found = findSealByCode(" adx-7kq4 m9p2", registry);
+    assert.equal(found?.slug, "equipped-by-autodiagnostico");
+    assert.equal(found?.entry.label, "Equipado por Autodiagnóstico");
+  });
+
+  it("devuelve null con un prefijo desconocido o sin código", () => {
+    assert.equal(findSealByCode("ABC-1234-5678", registry), null);
+    assert.equal(findSealByCode("ADXX-1234", registry), null);
+    assert.equal(findSealByCode("ADX", registry), null);
+    assert.equal(findSealByCode("", registry), null);
+    assert.equal(findSealByCode(null, registry), null);
   });
 });
 
@@ -27,7 +56,12 @@ describe("sendableSealCode", () => {
     assert.equal(sendableSealCode("   "), null);
     assert.equal(sendableSealCode("A".repeat(33)), null);
     assert.equal(sendableSealCode("ADX-7KQ4-M9P2<script>"), null);
-    assert.equal(sendableSealCode("adx7kq4m9p2"), "ADX-7KQ4-M9P2");
+  });
+
+  it("acepta cualquier código de letras, números y guiones, sin exigir la forma de un socio", () => {
+    assert.equal(sendableSealCode("adx 7kq4m9p2"), "ADX7KQ4M9P2");
+    assert.equal(sendableSealCode("abc-12"), "ABC-12");
+    assert.equal(sendableSealCode("A".repeat(32)), "A".repeat(32));
   });
 });
 
