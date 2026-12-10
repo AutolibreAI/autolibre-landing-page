@@ -20,6 +20,7 @@ import {
   PlanTabSkeleton,
   ProfileSkeleton,
 } from "@/components/cuenta/skeletons";
+import { SealsCard } from "@/components/cuenta/seals";
 import { PRIVATE_FLOW_TITLE_ID } from "@/components/proveedores/account/private-flow";
 import { Section } from "@/components/ui/section";
 import type { AccountFeatures } from "@/lib/account/features";
@@ -336,6 +337,12 @@ function Summary({
           {features.referralCode && data.referral ? (
             <ReferralCodeCard code={data.referral.code} savedCount={data.referral.savedCount} />
           ) : null}
+          {/* Sellos de socios y canje del código del folleto (Autodiagnóstico).
+              Siempre a la vista: el canje no depende de que el perfil cargue. */}
+          <SealsCard
+            partnerId={data.partner.partnerId}
+            seals={data.profile.kind === "ok" ? data.profile.profile.seals : null}
+          />
         </div>
         <HelpLink partnerName={data.partner.name} className={dashboardClasses.help} />
       </div>

@@ -6,7 +6,7 @@ import { SealBadge } from "@/components/proveedores/seal-badge";
 import { ButtonLink } from "@/components/ui/button";
 import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/components/ui/icon";
-import { ACCOUNT_PATH } from "@/lib/account/paths";
+import { ACCOUNT_SEALS_HREF } from "@/lib/account/paths";
 import { SEAL_VISUALS, sealsContent } from "@/lib/content/seals";
 import { setSealFlowCode, useSealFlow } from "@/lib/proveedores/seal-flow";
 import { AUTODIAGNOSTICO_SEAL_SLUG, normalizeSealCode, sendableSealCode, type PartnerSeal } from "@/lib/proveedores/seals";
@@ -22,10 +22,6 @@ const AUTODIAGNOSTICO_SEAL: PartnerSeal = {
   slug: AUTODIAGNOSTICO_SEAL_SLUG,
   name: SEAL_VISUALS[AUTODIAGNOSTICO_SEAL_SLUG]?.label ?? "",
 };
-
-/** Ancla del canje en "Mi negocio" (la tarjeta Sellos del Resumen). */
-export const ACCOUNT_SEALS_ANCHOR = "sellos";
-const ACCOUNT_SEALS_HREF = `${ACCOUNT_PATH}#${ACCOUNT_SEALS_ANCHOR}`;
 
 /** Mientras se tipea: mayúsculas y sin espacios (los guiones se reponen al salir). */
 function typedCode(value: string): string {
