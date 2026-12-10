@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { AutodiagnosticoBanner } from "@/components/proveedores/autodiagnostico-banner";
 import { SuccessHead } from "@/components/proveedores/flow/flow-result";
 import { FlowSteps } from "@/components/proveedores/flow/flow-steps";
 import { SealCodeResult, type SealOutcome } from "@/components/proveedores/registro/seal-code";
@@ -8,8 +9,10 @@ import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 import { providersContent } from "@/lib/content/providers";
+import { sealsContent } from "@/lib/content/seals";
 import { siteContent } from "@/lib/content/site";
 import { PROVEEDORES_PLANES_PATH } from "@/lib/proveedores/query";
+import type { AutodiagnosticoPlacement } from "@/lib/proveedores/seals";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const { success } = providersContent.form;
@@ -27,6 +30,11 @@ type RegistrationStatusProps = {
   readonly checkout: { readonly href: string; readonly planName: string } | null;
   /** Qué pasó con el código de sello del folleto, si hubo uno. */
   readonly sealOutcome?: SealOutcome | null;
+  /**
+   * `utm_content` del banner de Autodiagnóstico: `registro-exito` (el alta);
+   * `/cuenta` la muestra para la solicitud en revisión y pasa `cuenta`.
+   */
+  readonly offerPlacement?: Extract<AutodiagnosticoPlacement, "registro-exito" | "cuenta">;
 };
 
 /**
@@ -34,7 +42,10 @@ type RegistrationStatusProps = {
  * "Enviado"): una pantalla de ESTADO, no un "gracias" con un botón al inicio.
  * Línea de tiempo de tres pasos (enviada ✓ → en revisión, ahora →
  * publicada) y qué puede hacer mientras tanto (precios, o volver a la
- * contratación si vino de ahí).
+ * contratación si vino de ahí). Al final, el banner de Autodiagnóstico (5%
+ * para la red): "mientras aprobamos tu negocio, equipate". Va después de los
+ * próximos pasos y no antes: no compite con los precios ni con la vuelta a
+ * la contratación.
  *
  * El 409 "ya te teníamos anotado" usa la misma pantalla: la solicitud existe
  * y alguien la va a mirar. Mostrarlo como error haría que la persona
@@ -43,7 +54,12 @@ type RegistrationStatusProps = {
  * El `<h1>` es el de la pantalla (el del paso se fue con el formulario). El
  * foco va al título al aparecer: el lector de pantalla arranca desde acá.
  */
-export function RegistrationStatus({ alreadyRegisteredMessage, checkout, sealOutcome = null }: RegistrationStatusProps) {
+export function RegistrationStatus({
+  alreadyRegisteredMessage,
+  checkout,
+  sealOutcome = null,
+  offerPlacement = "registro-exito",
+}: RegistrationStatusProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -107,6 +123,13 @@ export function RegistrationStatus({ alreadyRegisteredMessage, checkout, sealOut
           {success.help.label}
           <span className="sr-only"> {siteContent.nav.externalHint}</span>
         </a>
+      </section>
+
+      <section aria-labelledby="alta-beneficio" className="flex flex-col gap-3">
+        <h2 id="alta-beneficio" className="font-display text-lg font-semibold text-fg">
+          {sealsContent.offer.registroExito.title}
+        </h2>
+        <AutodiagnosticoBanner placement={offerPlacement} linked layout="compact" />
       </section>
     </div>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Breadcrumbs, type Crumb } from "@/components/marketing/breadcrumbs";
 import { FaqAccordion } from "@/components/marketing/faq-accordion";
+import { AutodiagnosticoBanner } from "@/components/proveedores/autodiagnostico-banner";
 import { FlowSteps } from "@/components/proveedores/flow/flow-steps";
 import { SealCodeBanner } from "@/components/proveedores/registro/seal-code";
 import { SumateChatExample } from "@/components/proveedores/registro/sumate-chat-example";
@@ -11,6 +12,7 @@ import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 import { buildSignInHref } from "@/lib/auth/sign-in-redirect";
 import { providersContent } from "@/lib/content/providers";
 import { providersPlansContent } from "@/lib/content/providers-plans";
+import { sealsContent } from "@/lib/content/seals";
 import { siteContent } from "@/lib/content/site";
 import {
   PROVEEDORES_PATH,
@@ -191,9 +193,16 @@ export function SumateListed() {
   );
 }
 
-/** "Qué tenés al sumarte": cuatro columnas abiertas, sin tarjetas. */
+/**
+ * "Qué tenés al sumarte": cuatro columnas abiertas, sin tarjetas. Abajo, el
+ * beneficio de Autodiagnóstico (5% en su tienda): rótulo, `h3` y una línea en
+ * texto (la pieza tiene el texto horneado, así queda indexable) y la pieza
+ * SIN link, a propósito: esta página existe para registrar negocios y no se
+ * pierde un alta por un click afuera. Lazy: lejos del hero, nunca la LCP.
+ */
 export function SumateBenefits() {
   const { benefits } = sumate;
+  const offer = sealsContent.offer.registro;
   return (
     <Section tone="canvas" spacing="md" aria-labelledby="sumate-beneficios">
       <h2 id="sumate-beneficios" className={sectionTitle}>
@@ -208,6 +217,14 @@ export function SumateBenefits() {
           </li>
         ))}
       </ul>
+      <div className="mt-14 flex flex-col gap-5 md:mt-16">
+        <div className="flex max-w-180 flex-col gap-2">
+          <p className="text-sm font-semibold text-brand-hover">{offer.eyebrow}</p>
+          <h3 className="font-display text-2xl font-bold tracking-tight text-balance text-fg">{offer.title}</h3>
+          <p className="text-base text-fg-muted">{offer.body}</p>
+        </div>
+        <AutodiagnosticoBanner placement="registro" linked={false} />
+      </div>
     </Section>
   );
 }
