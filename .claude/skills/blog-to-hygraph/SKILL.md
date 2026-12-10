@@ -17,7 +17,8 @@ metadata:
 - Tool: `mcp__claude_ai_Hygraph_MCP__execute_graphql` con `project: "cmtyo12sl01cp07w0ym4p6a5a"`, `environment: "master"` en CADA llamada.
 - Payload: `content-pipeline/out/<slug>.json` (`mutation`, `variables`, `hash`, `contentHash`, `faqCount`), lo genera `scripts/blog/build-payload.ts`.
   El de update de un post publicado va aparte: `content-pipeline/out/<slug>.update.json` (ver "Actualizar un post publicado").
-- Cover: el archivo local `content-pipeline/images/<slug>-cover.webp` (1200×630) aprobado en el GATE 3. No hace falta URL pública.
+- Cover: el archivo local `content-pipeline/images/<slug>-cover.webp` (1200×630) elegido en el GATE 3. No hace falta URL pública.
+- Permitidas además de las del flujo: `createTag` (ver paso 2). El resto de los `create*` sigue prohibido.
 
 ## Prohibido (sin excepción)
 
@@ -45,7 +46,14 @@ metadata:
    }
    ```
    - `posts` no vacío → **STOP** (slug duplicado, informá el id).
-   - Categoría ausente o tags con menos resultados que el frontmatter → STOP e informá cuáles faltan (los crea el humano).
+   - Categoría ausente → STOP e informá cuál falta (la crea el humano).
+   - Tag ausente → **lo creás vos** en DRAFT (decisión del owner, 2026-12-10: "ya venís creando tags y yo luego los
+     voy publicando"; así nacieron `transferencia` el 05/12 y `bateria` el 10/12). Nombre visible con tildes y
+     mayúscula inicial, slug sin tildes. Primero con `dry_run: true` y después real, una mutation por llamada:
+     ```graphql
+     mutation { createTag(data: {name: "<Nombre>", slug: "<slug>"}) { id slug name stage } }
+     ```
+     Anotalo en el reporte final: el owner lo publica junto con el Post.
    - **Hygraph devuelve los tags en otro orden**: armá `tagIds` en el orden de `tags` del frontmatter.
      Los IDs de engram (`sdd/blog-content-pipeline/decisions-2`) son solo referencia: manda la query.
 3. Dry run del Asset (valida input y selección; no persiste nada ni devuelve datos de upload útiles):
@@ -64,20 +72,23 @@ metadata:
    `variables: {data: {fileName: "<slug>-cover.webp", altText: "<cover.alt>"}}` (sin `uploadUrl`), `dry_run: true`.
    `altText` vacío → STOP (P7).
 
-**B. 🛑 GATE 4** — Mostrá: slug libre, categoryId, tagIds (en orden), archivo de la cover (dimensiones/peso), altText,
-resultado del dry run del Asset, y que el Post va a quedar en DRAFT. STOP. Sin un "sí" explícito no se escribe NADA en Hygraph.
+**B. GATE 4 (checkpoint)** — Dentro de `/blog-post` (modo autónomo): si el slug está libre, la categoría existe, los
+tags existen o se crearon y el dry run del Asset dio bien, **seguí a escribir sin preguntar** y registrá esos datos
+para el reporte final. Corriendo suelto (fuera de `/blog-post`), mostralos y esperá el sí antes de escribir.
 
-**C. Escritura (después del sí)**
+**C. Escritura**
 
 4. `createAsset` real con la misma mutation y variables. Guardá `id` y `upload.requestPostData`.
 5. **Upload presignado, ENSEGUIDA** (los datos vencen en `upload.expiresAt`; si vencieron, el Asset queda huérfano → reportalo):
    ```bash
    curl -sS -o /dev/null -w "%{http_code}\n" -X POST "<requestPostData.url>" \
-     -F "X-Amz-Date=<date>" -F "key=<key>" -F "X-Amz-Signature=<signature>" \
-     -F "X-Amz-Algorithm=<algorithm>" -F "policy=<policy>" -F "X-Amz-Credential=<credential>" \
-     -F "X-Amz-Security-Token=<securityToken>" \
+     --form-string "X-Amz-Date=<date>" --form-string "key=<key>" --form-string "X-Amz-Signature=<signature>" \
+     --form-string "X-Amz-Algorithm=<algorithm>" --form-string "policy=<policy>" \
+     --form-string "X-Amz-Credential=<credential>" --form-string "X-Amz-Security-Token=<securityToken>" \
      -F "file=@content-pipeline/images/<slug>-cover.webp"
    ```
+   - Los valores van con `--form-string` (literal: el token trae `+`, `/` y `=`); solo `file` va con `-F`.
+   - Con varios posts: createAsset y upload de cada uno **seguidos** (los datos vencen), un post por vez.
    - Los campos van con esos nombres exactos y `file` **último** (S3 ignora lo que venga después del archivo).
    - Esperado: `204`. Otro código → STOP sin crear el Post; mostrá el body de S3 (sacá `-o /dev/null`) y reportá el Asset huérfano.
 6. Poll: `query A($id: ID!) { asset(where: {id: $id}, stage: DRAFT) { id url width height altText upload { status error { code message } } } }`
@@ -88,6 +99,10 @@ resultado del dry run del Asset, y que el Post va a quedar en DRAFT. STOP. Sin u
    npm run blog:payload -- content-pipeline/drafts/<slug>.md --category-id <categoryId> --tag-ids <id1,id2,...>
    ```
    Exit ≠ 0 → STOP con los errores. Anotá `hash`, `contentHash` y `faq` que imprime.
+   Para pasar el payload al MCP, imprimí las variables con
+   `node -e 'const o=require("./content-pipeline/out/<slug>.json");console.log(JSON.stringify(o.variables))'`
+   y copiá ese JSON tal cual a `variables`. En la selección del `createPost` alcanza con `id slug stage`: el
+   contenido se verifica en el roundtrip (así no se duplica todo el cuerpo en la respuesta).
 8. `execute_graphql` con `query = out.mutation`, `variables = out.variables`, `dry_run: true`. Error → STOP y mostrá el error GraphQL.
 9. La MISMA llamada (mismo `query` y `variables`, leídos del mismo archivo) con `dry_run: false`. Si falla, un único
    reintento solo si el error es transitorio (429/5xx) y después de verificar con la query del paso 2 que el slug sigue libre.
@@ -99,8 +114,11 @@ resultado del dry run del Asset, y que el Post va a quedar en DRAFT. STOP. Sin u
       ```
       Lee `post(where:{id}, stage: DRAFT){ content { raw } }` por la Content API, guarda `out/<slug>.roundtrip.json`
       y compara el sha256 con `contentHash`. Exit 0 = coinciden · 1 = difieren (o error de la API) · 2 = falta token/uso.
-    - Exit 2 (sin token): fallback = comparación visual del `content.raw` que devolvió el createPost contra el payload
-      (headings, párrafos, listas, tablas, FAQ). Reportalo explícitamente como **"roundtrip no automatizado"**.
+    - Exit 2 (sin token; hoy `.env` NO tiene `HYGRAPH_TOKEN`, así que es el caso normal): una sola query por MCP
+      para todos los posts recién creados:
+      `posts(where: {id_in: [...]}, stage: DRAFT) { id slug stage date title seo { metaTitle } category { slug } tags { slug } coverImage { id } content { text } }`.
+      Compará `content.text` contra el draft (headings, párrafos, filas de tablas, FAQ, el texto de los links) y
+      los metadatos contra el payload. Reportalo como **"roundtrip no automatizado (verificado por texto)"**.
     - Difieren → avisá con el diff relevante y dejá el DRAFT sin tocar (no se "arregla" con update).
 11. plan.yaml: `status: hygraph-draft`, `hygraphId: <post id>` (solo esos campos).
 

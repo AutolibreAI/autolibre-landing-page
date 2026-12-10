@@ -3,7 +3,7 @@ name: blog-import
 description: >
   Convierte una nota externa del blog (escrita por el equipo, p. ej. las que manda Nicolás por mail) de
   content-pipeline/inbox/<slug>.md al draft del pipeline (content-pipeline/drafts/<slug>.md) sin reescribir el
-  contenido, y frena en el GATE 1. Reemplaza a blog-brief + blog-draft en los posts con `origin: external`.
+  contenido (GATE 1 = checkpoint en modo autónomo). Reemplaza a blog-brief + blog-draft en los posts con `origin: external`.
   Trigger: paso 1 de /blog-post cuando el post tiene `origin: external`, o cuando se pide "importar la nota <slug>".
 license: Apache-2.0
 metadata:
@@ -29,7 +29,9 @@ el humano en el GATE 1.
   - `# Nota`: el cuerpo, ya en el subset Markdown del pipeline.
 - `PRODUCT.md` → "Capabilities and Constraints": qué funciones de la app se pueden mencionar.
 
-Sin archivo en `inbox/` → STOP y pedile al humano la nota.
+Sin archivo en `inbox/` → buscá el mail en Gmail y armalo (paso 0 de `blog-post`). Solo si no hay mail, pedí la nota.
+
+Dentro de `/blog-post` corre en **modo autónomo**: el GATE 1 es un checkpoint (registrás y seguís), no una parada.
 
 ## Reglas duras
 
@@ -40,8 +42,9 @@ Sin archivo en `inbox/` → STOP y pedile al humano la nota.
      Los comentarios `<!-- … -->` del inbox son notas para vos: leelos, aplicalos y sacalos del draft.
   2. **Links internos**: tienen que apuntar a `/blog/<categoría>/<slug>` de un post de `plan.yaml`.
      Si el destino no existe en el plan, dejá el texto sin link. Si existe pero no está `published`, no lo
-     saques: anotalo en el GATE 1, porque validate lo va a rechazar hasta que ese post se publique (publicar
-     en orden de fecha).
+     saques: chequeá si ya está online (ver "Links a posts que figuran como `hygraph-draft`" en `blog-post`) y,
+     si no lo está, anotalo para el cierre (publicar en orden de fecha).
+     Gmail rompe los links internos (`<javascript:void(0);>`): se resuelven por el texto del ancla.
   3. **metaTitle**: validate exige ≤ 48 caracteres (el layout agrega la marca). Si el de la ficha es más largo,
      proponé el recorte mínimo que conserve la keyword y mostrá el original.
 - No agregues `[src:]`, ni datos, ni secciones. No cambies montos, plazos ni normas.
@@ -53,8 +56,10 @@ Marcá cada oración que mencione algo que hace AutoLibre y comparala con las ca
 - `ok`: figura en Capabilities (documentación, vencimientos incluida la licencia con aviso push, historial,
   diagnóstico OBD2, talleres, pedidos de presupuesto de Talleres/Seguros/Multas/Repuestos, deuda de patente y
   turnos de VTV, varios autos, gratis).
-- `a confirmar`: no figura (p. ej. pedir una grúa, informe de dominio, verificación precompra). No la borres:
-  llevala al GATE 1 para que el humano la confirme con producto o pida sacarla.
+- `ok por precedente`: pedir grúa o asistencia desde la app (aprobado por el owner en testigos, check engine,
+  antes de la ruta, batería y no arranca, 2026-12).
+- `a confirmar`: no figura y no tiene precedente (p. ej. informe de dominio, verificación precompra). No la borres:
+  dejala y listala en el reporte final para que el owner la confirme con producto.
 
 ## Formato del draft (`content-pipeline/drafts/<slug>.md`)
 
@@ -84,12 +89,9 @@ images: []
 1. Preflight: el post existe en plan, `origin: external`, sin `blockedBy`, status `planned`; existe `inbox/<slug>.md`.
 2. Escribí el draft con las reglas de arriba.
 3. Corré `blog-validate` (loop ≤ 3, solo cambios de formato). El warning `external` es esperado.
-4. **🛑 GATE 1 (importación)**: mostrale al humano:
-   - El frontmatter completo.
-   - La lista de cambios contra la nota original (formato, links, metaTitle), o "sin cambios".
-   - Links internos: los que quedaron, los que se sacaron por no tener destino y los que esperan que se publique otro post.
-   - Funciones de la app: tabla `oración · ok / a confirmar`.
-   - Resultado de validate (errores y warnings).
-   STOP. Esperá aprobación explícita. Si pide cambios, aplicalos y volvé a preguntar.
-5. Con el "sí": `status: drafted` en plan.yaml (tocá solo ese campo de ese post). Sigue el paso 3 de `blog-post`
+4. **GATE 1 (importación, checkpoint)**: registrá para el reporte final el frontmatter, los cambios contra la nota
+   original (formato, links, metaTitle) o "sin cambios", los links internos (resueltos, sacados, esperando
+   publicación), las funciones de la app (`ok` / `ok por precedente` / `a confirmar`) y el resultado de validate.
+   Corriendo suelto (fuera de `/blog-post`), mostralo y esperá el sí.
+5. `status: drafted` en plan.yaml (tocá solo ese campo de ese post). Sigue el paso 3 de `blog-post`
    (validate + fact-check en modo externo).
