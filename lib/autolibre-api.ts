@@ -17,7 +17,9 @@
  * para poder marcar un rubro.
  */
 
-import { parseSeals, type PartnerSeal } from "@/lib/proveedores/seals";
+// Solo el tipo (se borra en tiempo de ejecución): este módulo no importa nada
+// porque lo corren tal cual las pruebas de `scripts/proveedores` (`node --test`).
+import type { PartnerSeal } from "./proveedores/seals";
 
 /**
  * Base del backend. Server-side a proposito (sin `NEXT_PUBLIC_`): esta URL no
@@ -617,6 +619,21 @@ function parsePartnerZones(value: unknown): PartnerZone[] {
 }
 
 /**
+ * `seals: [{ slug, name }]` ⇒ lista sin duplicados; `[]` si falta o tiene
+ * otra forma. Misma regla que `parseSeals` de `lib/proveedores/seals.ts`.
+ */
+function sealsOf(value: unknown): PartnerSeal[] {
+  const seen = new Set<string>();
+  return records(value).flatMap((raw): PartnerSeal[] => {
+    const slug = text(raw.slug);
+    const name = text(raw.name);
+    if (!slug || !name || seen.has(slug)) return [];
+    seen.add(slug);
+    return [{ slug, name }];
+  });
+}
+
+/**
  * Parseo defensivo: un negocio sin `slug` o sin `name` no puede tener tarjeta
  * (no hay a donde linkear ni que mostrar), asi que se descarta en vez de
  * romper la grilla.
@@ -657,7 +674,7 @@ function parsePartnersPage(value: unknown): PartnersPage {
         indexable: raw.indexable === true,
         updatedAt: isoDate(raw.updatedAt),
         geo: geoOf(raw),
-        seals: parseSeals(raw.seals),
+        seals: sealsOf(raw.seals),
       };
     })
     .filter((partner): partner is PartnerSummary => partner !== null);
@@ -916,6 +933,6 @@ function parsePartnerProfile(value: unknown): PartnerDetail | null {
       FUEL_TYPES.some((known) => known === fuel),
     ),
     links,
-    seals: parseSeals(value.seals),
+    seals: sealsOf(value.seals),
   };
 }
