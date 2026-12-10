@@ -18,6 +18,7 @@ import {
   altaTextarea,
 } from "@/components/proveedores/registro/alta-controls";
 import { RegistrationStatus } from "@/components/proveedores/registro/registration-status";
+import { SealCodeField, type SealOutcome } from "@/components/proveedores/registro/seal-code";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 import { track } from "@/lib/analytics/track";
 import { whatsappErrorMessage } from "@/lib/content/presupuesto";
@@ -46,6 +47,8 @@ import {
   validProviderLogoSource,
 } from "@/lib/proveedores/registration";
 import { compressProviderLogo } from "@/lib/proveedores/logo-compression";
+import { clearSealFlow, readSealFlow } from "@/lib/proveedores/seal-flow";
+import { sendableSealCode } from "@/lib/proveedores/seals";
 import {
   EMPTY_GEO,
   findAddressComponent,
@@ -132,7 +135,10 @@ function BrandTag({ brand, onRemove }: { readonly brand: string; readonly onRemo
  * Contrato con la API (no cambiar sin migrar `/api/provider`): POST { taller,
  * whatsapp, email, direccion, works_all_brands, brands[], specialized_brands[],
  * logo_data_url (opcional), services[],
- * service_other, vehicle_types[], fuel_types[], how_found, how_found_other }.
+ * service_other, vehicle_types[], fuel_types[], how_found, how_found_other,
+ * seal_code, utm_source, utm_medium (los tres opcionales: el QR del folleto de
+ * Autodiagnóstico, ver `lib/proveedores/seal-flow.ts`) }. La respuesta trae
+ * `sealCodeApplied`.
  *
  * El destino de esos datos ya NO es la Google Sheet: `/api/provider` los manda
  * al backend, que los guarda en `partner_applications`.
@@ -193,6 +199,8 @@ export function ProviderForm({
    * piense que el sitio no anda.
    */
   const [alreadyRegistered, setAlreadyRegistered] = useState<string | null>(null);
+  /** Qué pasó con el código de sello (si hubo): lo dice la pantalla de estado. */
+  const [sealOutcome, setSealOutcome] = useState<SealOutcome | null>(null);
   const [name, setName] = useState("");
   const [worksAllBrands, setWorksAllBrands] = useState(true);
   const [brands, setBrands] = useState<string[]>([]);
@@ -531,6 +539,11 @@ export function ProviderForm({
           return;
         }
       }
+      // El código y las UTM del QR se leen recién al enviar (pueden haberse
+      // cargado o cambiado en cualquier paso). Uno que no se puede mandar no
+      // viaja: el alta sale igual y se avisa que no se aplicó.
+      const sealFlow = readSealFlow();
+      const sealCode = sendableSealCode(sealFlow.code);
       const outcome = await submitWithOwnerToken(
         JSON.stringify({
           taller,
@@ -559,6 +572,9 @@ export function ProviderForm({
             : {}),
           hours: hours || null,
           modality: modality || null,
+          ...(sealCode ? { seal_code: sealCode } : {}),
+          ...(sealFlow.utmSource ? { utm_source: sealFlow.utmSource } : {}),
+          ...(sealFlow.utmMedium ? { utm_medium: sealFlow.utmMedium } : {}),
         }),
         getToken,
       );
@@ -576,6 +592,7 @@ export function ProviderForm({
         error?: string;
         message?: string;
         alreadyRegistered?: boolean;
+        sealCodeApplied?: boolean;
       };
 
       if (!response.ok) {
@@ -587,10 +604,23 @@ export function ProviderForm({
 
       const already = Boolean(payload.alreadyRegistered && payload.message);
       if (already && payload.message) setAlreadyRegistered(payload.message);
+      const sealApplied = !already && sealCode !== null && payload.sealCodeApplied === true;
+      if (sealFlow.code) {
+        setSealOutcome(
+          already
+            ? { kind: "already-registered", code: sealCode ?? sealFlow.code }
+            : sealApplied && sealCode
+              ? { kind: "applied", code: sealCode }
+              : { kind: "not-applied" },
+        );
+      }
+      // El código ya viajó (aplicado o no) y la medición también.
+      clearSealFlow();
       // Fin del registro. Nunca datos del negocio: solo si ya existía y si vino de contratar.
       track(ANALYTICS_EVENTS.partnerRegisterSubmitted, {
         ...(already ? { already_registered: true } : {}),
         ...(checkout ? { from_checkout: true } : {}),
+        ...(sealFlow.code ? { seal_code: sealApplied ? "applied" : "not_applied" } : {}),
       });
       setSubmitState("success");
       onDone?.();
@@ -601,7 +631,7 @@ export function ProviderForm({
   }
 
   if (submitState === "success") {
-    return <RegistrationStatus alreadyRegisteredMessage={alreadyRegistered} checkout={checkout} />;
+    return <RegistrationStatus alreadyRegisteredMessage={alreadyRegistered} checkout={checkout} sealOutcome={sealOutcome} />;
   }
 
   const loading = submitState === "loading";
@@ -1257,6 +1287,10 @@ export function ProviderForm({
               </>
             ) : null}
           </section>
+
+          {/* Código de un sello (el socio sale del prefijo): aplicado si vino del QR; si no, un
+              desplegable discreto para cargarlo a mano. Nunca bloquea. */}
+          <SealCodeField />
 
           {submitState === "error" ? (
             <div className="flex flex-col items-start gap-2">

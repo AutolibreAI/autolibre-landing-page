@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { lazy, Suspense, useEffect } from "react";
 import { REGISTRO_FLOW_ATTR } from "@/components/proveedores/registro/registro-flow-attr";
 import type { ServiceFamilyOption } from "@/lib/autolibre-api";
+import { captureSealFlow } from "@/lib/proveedores/seal-flow";
 import { PROVEEDORES_REGISTRO_FLOW_PARAM } from "@/lib/proveedores/query";
 
 /**
@@ -42,6 +43,13 @@ export function RegistroFlowMount({ serviceFamilies, loading }: RegistroFlowMoun
   const params = useSearchParams();
   const next = params.get("next");
   const open = params.has(PROVEEDORES_REGISTRO_FLOW_PARAM) || next !== null;
+
+  // El QR del folleto (`?code=&utm_source=&utm_medium=`): se guarda en la
+  // pestaña para que llegue al alta aunque en el medio se pase por el login
+  // (ver `lib/proveedores/seal-flow.ts`). Lo muestra `SealCodeBanner`.
+  useEffect(() => {
+    captureSealFlow(params);
+  }, [params]);
 
   useEffect(() => {
     const root = document.documentElement;

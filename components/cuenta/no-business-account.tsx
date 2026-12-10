@@ -71,7 +71,11 @@ export function NoBusinessAccount({ view, firstName, footer }: NoBusinessAccount
   if (view === "partner" && applicationSent) {
     return (
       <div className="flex max-w-180 flex-col gap-6">
-        <RegistrationStatus alreadyRegisteredMessage={providersContent.flow.pendingBody} checkout={null} />
+        <RegistrationStatus
+          alreadyRegisteredMessage={providersContent.flow.pendingBody}
+          checkout={null}
+          offerPlacement="cuenta"
+        />
         {footer}
       </div>
     );

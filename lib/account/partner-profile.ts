@@ -12,6 +12,10 @@
  * `scripts/partner-billing/` con `node --test`.
  */
 
+// Solo el tipo (se borra al correr con `node --test`): el módulo sigue sin
+// imports en tiempo de ejecución.
+import type { PartnerSeal } from "../proveedores/seals";
+
 export type PartnerServiceGroup = {
   readonly slug: string;
   readonly name: string;
@@ -44,6 +48,8 @@ export type OwnerPartnerProfile = {
   readonly coverUrl: string | null;
   readonly rating: { readonly average: number; readonly count: number } | null;
   readonly reviewsCount: number;
+  /** Sellos de socios (`seals`), `[]` si no tiene o la respuesta no los trae. */
+  readonly seals: readonly PartnerSeal[];
 };
 
 export type PartnerProfileResult =
@@ -120,7 +126,25 @@ export function parsePartnerDetail(body: unknown): OwnerPartnerProfile | null {
     coverUrl: cover,
     rating: parseRating(body.rating),
     reviewsCount: Array.isArray(body.reviews) ? body.reviews.length : 0,
+    seals: parseSealList(body.seals),
   };
+}
+
+/**
+ * `seals` ⇒ lista. Misma regla que `parseSeals` de `lib/proveedores/seals.ts`
+ * (este módulo no importa nada en tiempo de ejecución, ver arriba).
+ */
+function parseSealList(value: unknown): PartnerSeal[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  return value.flatMap((raw): PartnerSeal[] => {
+    if (!isRecord(raw)) return [];
+    const slug = text(raw.slug);
+    const name = text(raw.name);
+    if (!slug || !name || seen.has(slug)) return [];
+    seen.add(slug);
+    return [{ slug, name }];
+  });
 }
 
 /** Respuesta HTTP ⇒ resultado. */
