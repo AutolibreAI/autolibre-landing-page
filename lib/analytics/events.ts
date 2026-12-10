@@ -545,6 +545,8 @@ export type AnalyticsEventProps = {
   partner_register_submitted: {
     already_registered?: true;
     from_checkout?: true;
+    /** Traía código de sello (QR del folleto o a mano) y si el backend lo aplicó. */
+    seal_code?: "applied" | "not_applied";
   };
   signup_intent_selected: {
     intent: "partner" | "customer";

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Breadcrumbs, type Crumb } from "@/components/marketing/breadcrumbs";
 import { FaqAccordion } from "@/components/marketing/faq-accordion";
 import { FlowSteps } from "@/components/proveedores/flow/flow-steps";
+import { SealCodeBanner } from "@/components/proveedores/registro/seal-code";
 import { SumateChatExample } from "@/components/proveedores/registro/sumate-chat-example";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -100,6 +101,10 @@ export function SumateHero({ breadcrumbs }: { readonly breadcrumbs: readonly Cru
               {hero.secondary}
             </ButtonLink>
           </div>
+          {/* Isla hoja: solo dibuja algo si llegó por el QR del folleto de
+              Autodiagnóstico (código guardado). Va debajo de los botones para
+              no correr el `h1` ni los CTA cuando aparece. */}
+          <SealCodeBanner />
         </div>
 
         {/* Marco verde suave: el ejemplo es SOLO el chat (una `<figure>` con

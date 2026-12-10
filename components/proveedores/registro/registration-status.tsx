@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { SuccessHead } from "@/components/proveedores/flow/flow-result";
 import { FlowSteps } from "@/components/proveedores/flow/flow-steps";
+import { SealCodeResult, type SealOutcome } from "@/components/proveedores/registro/seal-code";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
@@ -24,6 +25,8 @@ type RegistrationStatusProps = {
   readonly alreadyRegisteredMessage: string | null;
   /** La contratación de la que vino la persona (`?next` ya validado), con su plan. */
   readonly checkout: { readonly href: string; readonly planName: string } | null;
+  /** Qué pasó con el código de sello del folleto, si hubo uno. */
+  readonly sealOutcome?: SealOutcome | null;
 };
 
 /**
@@ -40,7 +43,7 @@ type RegistrationStatusProps = {
  * El `<h1>` es el de la pantalla (el del paso se fue con el formulario). El
  * foco va al título al aparecer: el lector de pantalla arranca desde acá.
  */
-export function RegistrationStatus({ alreadyRegisteredMessage, checkout }: RegistrationStatusProps) {
+export function RegistrationStatus({ alreadyRegisteredMessage, checkout, sealOutcome = null }: RegistrationStatusProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -56,6 +59,8 @@ export function RegistrationStatus({ alreadyRegisteredMessage, checkout }: Regis
         title={alreadyRegisteredMessage ? success.alreadyRegisteredTitle : success.title}
         body={alreadyRegisteredMessage ?? success.description}
       />
+
+      {sealOutcome ? <SealCodeResult outcome={sealOutcome} /> : null}
 
       <section aria-labelledby="alta-estado" className="flex flex-col gap-4 rounded-2xl bg-canvas p-5 sm:p-6">
         <h2 id="alta-estado" className="text-sm font-semibold text-fg">
