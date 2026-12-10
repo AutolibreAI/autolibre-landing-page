@@ -2,7 +2,7 @@
 name: blog-brief
 description: >
   Arma el brief YAML de un post del blog de AutoLibre (content-pipeline/briefs/<slug>.yaml)
-  a partir de plan.yaml y la fuente de verdad, y frena en el GATE 1.
+  a partir de plan.yaml y la fuente de verdad (GATE 1 = checkpoint en modo autónomo).
   Trigger: paso 1 de /blog-post, o cuando se pide "brief" / "outline" de un post del plan.
 license: Apache-2.0
 metadata:
@@ -67,6 +67,6 @@ y H2 final `Fuentes oficiales`.
 
 1. Preflight: post existe en plan, sin `blockedBy`, status `planned` o `briefed`; la fuente existe.
 2. Leé las entradas de `sourceIds` y escribí el YAML.
-3. **🛑 GATE 1**: mostrale al humano ángulo, outline, FAQ, tablas, caveats y CTA. STOP. Esperá aprobación
-   explícita; si pide cambios, editá el brief y volvé a preguntar. Nunca sigas al draft sin un "sí".
-4. Con el "sí": `status: briefed` en plan.yaml (tocá solo ese campo de ese post).
+3. **GATE 1 (checkpoint)**: dentro de `/blog-post` (modo autónomo) registrá ángulo, outline, FAQ, tablas, caveats
+   y CTA para el reporte final y seguí. Corriendo suelto, mostralo y esperá el sí.
+4. `status: briefed` en plan.yaml (tocá solo ese campo de ese post).

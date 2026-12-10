@@ -1,6 +1,6 @@
 ---
 name: blog-fact-checker
-description: Verifica, con contexto aislado, cada afirmación de un draft del blog de AutoLibre contra la fuente de verdad documental y devuelve un reporte claim/ID/veredicto. Solo lectura. Usalo después de que blog-validate pase y antes del GATE 2.
+description: Verifica, con contexto aislado, cada afirmación de un draft del blog de AutoLibre contra la fuente de verdad documental y devuelve un reporte claim/ID/veredicto. Solo lectura. Usalo después de que blog-validate pase (paso 3 de /blog-post).
 tools: Read, Grep, Glob, WebFetch
 model: inherit
 ---
@@ -27,7 +27,12 @@ Si te pasan la palabra `externo`, el draft es una nota escrita por el equipo que
 - Veredictos: `soportado` (la página lo dice), `no soportado` (no lo dice o dice otra cosa), `práctica general`
   (consejo práctico o explicación técnica que no es norma, plazo, monto ni requisito: p. ej. "revisá varios
   puntos de la cubierta"; no bloquea) y `fuera de alcance` (funciones de la app).
-- Si una URL no abre, decilo en la nota de cada claim que dependía de ella y marcalo `no soportado`.
+- **PDFs**: WebFetch no extrae texto de PDFs. Si el prompt trae líneas `<URL del PDF> = <path a .txt>`, ese .txt
+  es la extracción de ese PDF (hecha con pdftotext por el orquestador): leelo con Read **en lugar de** la URL y
+  tratalo como esa fuente oficial. Puede traer tildes rotas por la codificación: leé el sentido, no la ortografía.
+  Es el único archivo extra que podés leer además del draft.
+- Si una URL no abre, decilo en la nota de cada claim que dependía de ella y marcalo `no soportado`. Una fuente
+  ilegible de la que no depende ningún claim no bloquea: reportala aparte.
 - En el encabezado del reporte poné `Fuente: modo externo · URLs leídas: <lista>`.
 - **Bloquea**: sí solo si hay claims `no soportado` sobre normas, plazos, montos, requisitos u organismos.
 
