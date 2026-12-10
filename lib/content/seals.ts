@@ -132,7 +132,7 @@ export const sealsContent = {
     },
     /** Landing "Sumá tu negocio": un beneficio más de sumarse, sin link. */
     registro: {
-      eyebrow: "Beneficio de la red",
+      eyebrow: "Beneficio para nuestra red",
       title: "5% de descuento en escáneres de Autodiagnóstico",
       body: "Los proveedores de AutoLibre tienen 5% de descuento en todo autodiagnostico.com.ar, con asesoramiento técnico, hasta 12 cuotas y envíos a todo el país. Con la compra de un escáner viene un código para sumar el sello «Equipado por Autodiagnóstico» a tu perfil.",
     },
