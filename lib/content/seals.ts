@@ -54,7 +54,6 @@ export const sealsContent = {
       toggle: "¿Tenés un código de Autodiagnóstico?",
       label: "Código de Autodiagnóstico",
       placeholder: "ADX-XXXX-XXXX",
-      hint: "Viene impreso en el folleto de tu escáner. Si no lo tenés a mano, lo podés cargar después desde Mi negocio.",
       appliedTitle: "Código de Autodiagnóstico aplicado",
       appliedBody: "El sello se suma a tu perfil cuando aprobemos tu taller.",
       change: "Cambiar código",

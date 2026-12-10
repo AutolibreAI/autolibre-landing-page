@@ -133,8 +133,6 @@ export function SealCodeField() {
       <AltaField
         label={registro.field.label}
         htmlFor="prov-seal-code"
-        hint={registro.field.hint}
-        hintId="prov-seal-code-hint"
         error={invalid ? registro.field.tooLong : null}
         errorId="prov-seal-code-error"
         className="mt-2"
@@ -159,7 +157,7 @@ export function SealCodeField() {
             setSealFlowCode(next);
           }}
           aria-invalid={invalid ? true : undefined}
-          aria-describedby={invalid ? "prov-seal-code-hint prov-seal-code-error" : "prov-seal-code-hint"}
+          aria-describedby={invalid ? "prov-seal-code-error" : undefined}
           className={cn(altaInput, "tracking-wide")}
         />
       </AltaField>
