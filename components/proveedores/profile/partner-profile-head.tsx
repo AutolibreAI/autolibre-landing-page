@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Breadcrumbs, type Crumb } from "@/components/marketing/breadcrumbs";
 import { partnerMonogram, safeHttpUrl } from "@/components/proveedores/partner-monogram";
+import { SealList } from "@/components/proveedores/seal-badge";
 import { ShareProfileButton } from "@/components/proveedores/share-profile-button";
 import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -21,8 +22,8 @@ const PLACEMENT = "profile_head";
 
 /**
  * Cabecera del perfil (rediseño 2026-11, parte del perfil de la spec 209):
- * banda `brand-50`, migas, logo (o monograma), el único `h1`, zona y
- * modalidad, las familias y las acciones.
+ * banda `brand-50`, migas, logo (o monograma), el único `h1`, los sellos de
+ * socios (si tiene), zona y modalidad, las familias y las acciones.
  *
  * Acciones, en orden de conversión: "Pedile un presupuesto" (principal, a
  * `/pedido`: el pedido también les llega a otros negocios de la zona),
@@ -72,6 +73,9 @@ export function PartnerProfileHead({ partner, breadcrumbs, familyNames }: Partne
           >
             {partner.name}
           </h1>
+          {/* Sellos de socios (ej. «Equipado por Autodiagnóstico»): debajo del
+              nombre, antes de la zona. Sin sellos no se dibuja nada. */}
+          <SealList seals={partner.seals} />
           {partner.coverageZone || modality ? (
             <p className="flex items-start gap-1.5 text-fg-muted">
               <Icon name="pin" size={20} strokeWidth={1.8} className="mt-0.5 shrink-0 text-brand-hover" />

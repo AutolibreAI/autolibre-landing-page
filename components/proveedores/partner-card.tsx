@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { partnerMonogram, safeHttpUrl } from "@/components/proveedores/partner-monogram";
+import { SealList } from "@/components/proveedores/seal-badge";
 import { Icon } from "@/components/ui/icon";
 import type { PartnerSummary } from "@/lib/autolibre-api";
 import { partnerPath } from "@/lib/proveedores/query";
@@ -71,6 +72,9 @@ export function PartnerCard({ partner, categoryNames }: PartnerCardProps) {
           ) : null}
         </div>
       </div>
+
+      {/* Sellos de socios: antes de los rubros, que son lo que más varía. */}
+      <SealList seals={partner.seals} size="sm" />
 
       {partner.categories.length > 0 ? (
         <ul aria-label={card.categoriesLabel} className="flex flex-wrap gap-2">
