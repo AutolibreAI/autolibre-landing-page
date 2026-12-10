@@ -138,7 +138,7 @@ export function SealsCard({
             if (feedback?.kind === "error") setFeedback(null);
           }}
           onBlur={() => setCode((value) => normalizeSealCode(value))}
-          hint={prefilled && code === prefilled ? account.form.prefilledHint : account.form.hint}
+          hint={prefilled && code === prefilled ? account.form.prefilledHint : undefined}
           error={errorMessage}
           inputClassName="tracking-wide"
         />

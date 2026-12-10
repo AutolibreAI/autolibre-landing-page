@@ -90,7 +90,6 @@ export const sealsContent = {
     form: {
       label: "Código del sello",
       placeholder: "ADX-XXXX-XXXX",
-      hint: "Lo encontrás impreso en el folleto, por ejemplo el de tu escáner de Autodiagnóstico.",
       prefilledHint: "Lo trajimos del folleto que escaneaste.",
       submit: "Canjear código",
       submitting: "Canjeando…",
