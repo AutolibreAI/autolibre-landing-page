@@ -171,7 +171,7 @@ export const AUTODIAGNOSTICO_PLACEMENTS = {
   cuenta: "cuenta",
   /** Pantalla de estado después de enviar el alta. */
   registroExito: "registro-exito",
-  /** Landing "Sumá tu negocio" (`/proveedores/registro`), como beneficio: sin link. */
+  /** Landing "Sumá tu negocio" (`/proveedores/registro`), como beneficio (sin sesión). */
   registro: "registro",
 } as const;
 
