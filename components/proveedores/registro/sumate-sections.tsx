@@ -197,8 +197,8 @@ export function SumateListed() {
  * "Qué tenés al sumarte": cuatro columnas abiertas, sin tarjetas. Abajo, el
  * beneficio de Autodiagnóstico (5% en su tienda): rótulo, `h3` y una línea en
  * texto (la pieza tiene el texto horneado, así queda indexable) y la pieza
- * SIN link, a propósito: esta página existe para registrar negocios y no se
- * pierde un alta por un click afuera. Lazy: lejos del hero, nunca la LCP.
+ * con link a la tienda (otra pestaña, así no se pierde la landing; decisión
+ * de producto del 2026-12-10). Lazy: lejos del hero, nunca la LCP.
  */
 export function SumateBenefits() {
   const { benefits } = sumate;
@@ -223,7 +223,7 @@ export function SumateBenefits() {
           <h3 className="font-display text-2xl font-bold tracking-tight text-balance text-fg">{offer.title}</h3>
           <p className="text-base text-fg-muted">{offer.body}</p>
         </div>
-        <AutodiagnosticoBanner placement="registro" linked={false} />
+        <AutodiagnosticoBanner placement="registro" linked />
       </div>
     </Section>
   );

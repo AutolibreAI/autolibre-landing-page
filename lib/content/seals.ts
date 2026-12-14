@@ -130,7 +130,7 @@ export const sealsContent = {
     registroExito: {
       title: "Mientras aprobamos tu negocio, equipate",
     },
-    /** Landing "Sumá tu negocio": un beneficio más de sumarse, sin link. */
+    /** Landing "Sumá tu negocio": un beneficio más de sumarse, con link a la tienda. */
     registro: {
       eyebrow: "Beneficio para nuestra red",
       title: "5% de descuento en escáneres de Autodiagnóstico",
