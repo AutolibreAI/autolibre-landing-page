@@ -328,7 +328,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 05/12/2026 (normativa: lo antes posible)
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxavugavokdx07n0ks8sj3jn
 
@@ -352,7 +352,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 06/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmx4pgww4bfvj07n6u7q2n5bt
 
@@ -376,7 +376,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 07/12/2026 (normativa: urgente, ya atrasada)
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxf88vuzbhpw07liw4wn8i2b
 
@@ -388,7 +388,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 11/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxhsaakgjppw07n21zklnwo3
 
@@ -400,7 +400,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 12/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxhsccebjxcx07n2ut4rt9sq
 
@@ -415,3 +415,39 @@ posts:
     status: hygraph-draft
     blockedBy: null
     hygraphId: cmxhs80o5je7x07lo36703m2e
+
+  - slug: cuanto-cuesta-mantener-un-auto
+    title: "Cuánto cuesta mantener un auto: los gastos fijos y cómo calcular el tuyo"
+    category: financiacion-y-costos
+    tags: [patente, vtv, seguro-obligatorio, vencimientos]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 14/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxnapb3r9aiw07n3kzabxcow
+
+  - slug: peajes-rutas-12-y-14-nuevas-tarifas-diciembre-2026
+    title: "Peajes de las rutas 12 y 14: nuevas tarifas desde el 11 de diciembre"
+    category: manejo-y-seguridad
+    tags: [telepase]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 15/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxnal84d982v07n82s4kr4de
+
+  - slug: autos-estados-unidos-homologacion-cvce
+    title: "Autos de Estados Unidos: nuevo trámite para homologarlos en Argentina"
+    category: compra-y-venta
+    tags: [importacion, 0km, patentamiento]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 16/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxnat20w9j8007n841s61qha
