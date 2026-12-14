@@ -26,8 +26,7 @@ type AutodiagnosticoBannerProps = {
   readonly placement: AutodiagnosticoPlacement;
   /**
    * `true`: toda la pieza es el link a la tienda (otra pestaña, `sponsored`).
-   * `false`: imagen sola, sin salida (la landing del alta no pierde registros
-   * por un click afuera).
+   * `false`: imagen sola, sin salida (hoy ningún lugar la usa así).
    */
   readonly linked: boolean;
   /**

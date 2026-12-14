@@ -419,8 +419,8 @@ export const ALLIES = {
   mostajo: "mostajo",
   /**
    * Banner de la tienda de Autodiagnóstico (5% para la red, 2026-12-10). No
-   * está en el carrusel del Home: solo lo ven proveedores (`/cuenta` y el
-   * final del alta). Ver `AutodiagnosticoBanner`.
+   * está en el carrusel del Home: solo lo ven proveedores (`/cuenta`, la
+   * landing del alta y su final). Ver `AutodiagnosticoBanner`.
    */
   autodiagnostico: "autodiagnostico",
 } as const;
@@ -444,10 +444,7 @@ export const ALLY_PLACEMENTS = {
   cuenta: "cuenta",
   /** Banner de Autodiagnóstico en la pantalla de estado del alta enviada. */
   registroExito: "registro_exito",
-  /**
-   * Banner de Autodiagnóstico en la landing "Sumá tu negocio". Hoy va SIN
-   * link (no se pierden altas por un click afuera), así que no dispara.
-   */
+  /** Banner de Autodiagnóstico en la landing "Sumá tu negocio" (sin sesión). */
   registro: "registro",
 } as const;
 
