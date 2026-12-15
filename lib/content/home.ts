@@ -164,12 +164,13 @@ export const homeContent = {
         bigNumber: "24",
         bigNumberLabel: "horas de asistencia",
         /*
-         * WhatsApp de Asistir24 con el mensaje precargado: el mismo link que el
-         * banner de la app (tabla `promotions` de producción, 2026-11-26).
+         * WhatsApp de Asistir24 con el mensaje precargado (número vigente desde el
+         * 2026-12-15, con el 9 de celular). Tiene que ser el mismo link que el
+         * banner de la app (tabla `promotions` de producción): si cambia allá, va acá.
          */
         badgeCta: {
           label: "Pedí auxilio",
-          href: "https://wa.me/541126433243?text=Hola!%20Vengo%20de%20AutoLibre%20y%20necesito%20ayuda",
+          href: "https://wa.me/5491157178239?text=Hola!%20Vengo%20de%20AutoLibre%20y%20necesito%20ayuda",
         },
         headline: "Del auxilio al taller, sin vueltas.",
         description:
