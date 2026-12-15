@@ -93,6 +93,7 @@ export const homeContent = {
       "Baterías",
       "Tren delantero",
       "Chapa y pintura",
+      "Sacabollos",
       "Gomería",
       "Detailing",
       "Inspección pre-compra",
