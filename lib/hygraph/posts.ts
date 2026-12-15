@@ -329,6 +329,23 @@ export function postPath(post: Pick<BlogPostSummary, "slug" | "category">) {
 }
 
 /**
+ * Ruta de un post publicado a partir de su id, o `null` si no está publicado.
+ * Query propia y no `getPostBySlug`: corre en el instante de publicar y, si
+ * Hygraph todavía respondiera vacío, no deja cacheado ese vacío en la página.
+ */
+export async function getPostPathById(id: string): Promise<string | null> {
+  const { post } = await hygraphFetch<{
+    post: { slug: string; category: { slug: string } | null } | null;
+  }>(
+    `query PostPath($id: ID!) {
+      post(where: { id: $id }, stage: PUBLISHED) { slug category { slug } }
+    }`,
+    { id },
+  );
+  return post?.category ? `/blog/${post.category.slug}/${post.slug}` : null;
+}
+
+/**
  * Categorías con al menos un post publicado, sin repetir, alfabéticas.
  *
  * No hay una query aparte a Hygraph para esto: la lista de categorías del
