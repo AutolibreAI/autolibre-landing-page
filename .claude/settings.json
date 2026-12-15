@@ -9,8 +9,6 @@
       "mcp__claude_ai_Hygraph_MCP__execute_graphql",
       "mcp__plugin_engram_engram__mem_save"
     ],
-    "deny": [
-      "mcp__claude_ai_Hygraph_MCP__publish_entry"
-    ]
+    "deny": []
   }
 }
