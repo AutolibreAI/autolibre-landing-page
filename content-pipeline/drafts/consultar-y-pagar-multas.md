@@ -63,13 +63,13 @@ Antes de adherir, tené en cuenta el costo: entrar al plan implica reconocer la 
 
 ## Ya pagué y la multa sigue figurando
 
-En Provincia, el pago de una multa tarda aproximadamente 72 horas en acreditarse, y hasta entonces la multa sigue bloqueando trámites como renovar la licencia o vender el auto [src:MUL-05]. Si ya pasó ese plazo y sigue igual, podés ir con el comprobante original al Juzgado de Infracciones más cercano o llamar al 0800-222-0024 [src:MUL-05].
+En Provincia, el pago de una multa tarda aproximadamente 72 horas en acreditarse, y hasta entonces la multa sigue bloqueando trámites como [renovar la licencia](/blog/tramites-y-documentacion/licencia-vencida-como-renovar) o vender el auto [src:MUL-05]. Si ya pasó ese plazo y sigue igual, podés ir con el comprobante original al Juzgado de Infracciones más cercano o llamar al 0800-222-0024 [src:MUL-05].
 
 Por eso conviene no dejar el pago para el día anterior a un trámite: guardá el comprobante original hasta que el pago se acredite.
 
 ## Si no estás de acuerdo con la multa
 
-Si pensás discutir una multa en CABA, recordá que pedir la audiencia de descargo te hace perder el 50% del pago voluntario [src:MUL-02]. Cómo se hace un descargo en Provincia, qué pasa con una multa de un auto que vendiste y cuánto es la multa por circular con la VTV vencida son temas que vamos a tratar en notas aparte. Y si querés evitar problemas en un control, repasá [qué papeles tenés que llevar para circular](/blog/tramites-y-documentacion/papeles-para-circular-amba).
+Si pensás discutir una multa en CABA, recordá que pedir la audiencia de descargo te hace perder el 50% del pago voluntario [src:MUL-02]. Si la multa es de Provincia, mirá [cómo se hace un descargo](/blog/tramites-y-documentacion/descargo-de-multas-pba). Y si querés evitar problemas en un control, repasá [qué papeles tenés que llevar para circular](/blog/tramites-y-documentacion/papeles-para-circular-amba).
 
 AutoLibre no consulta tus multas, pero te ayuda con lo que tenés que tener al día: cargás la VTV, el seguro y la patente de tu auto y recibís el aviso antes de que venzan, y guardás la cédula, la póliza y la licencia para tenerlas siempre a mano. Es gratis.
 
