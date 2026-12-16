@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { fetchAllPartners } from "@/lib/autolibre-api";
 import {
   PROVEEDORES_PATH,
@@ -123,16 +124,16 @@ function partnerLastModified(updatedAt: string | null | undefined): string {
 }
 
 /**
- * `sitemap.ts` es un route handler especial que Next cachea por defecto: sin
- * esto se arma una vez en el build y queda congelado hasta el próximo deploy.
- * El `revalidate` del fetch a Hygraph no alcanza para que se regenere: le
- * faltaban los posts publicados después del deploy (los de peajes y el del
- * mecánico, el 2026-12-15). Con la misma ventana que `/blog/rss.xml`, una nota
- * publicada aparece en el sitemap en minutos.
+ * El sitemap se arma en cada pedido (`connection()`), no en el build.
+ * `revalidate` acá no sirve: Vercel publica `/sitemap.xml` como archivo
+ * estático y no lo regenera hasta el próximo deploy, aunque el build lo liste
+ * con ventana de 5 minutos (verificado el 2026-12-16: 16 h congelado y sin el
+ * post del día, mientras `/blog/rss.xml`, con el mismo valor, sí se renovaba).
+ * No suma carga a Hygraph ni al backend: sus fetch siguen en el data cache.
  */
-export const revalidate = 300;
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
+
   // Mientras el blog no es público (`lib/blog/visibility.ts`), ni el listado
   // ni los posts van al sitemap: sus páginas llevan `noindex`.
   const pages: MetadataRoute.Sitemap = routes
