@@ -23,9 +23,10 @@ Solo frenás y preguntás ante:
 - Errores que no se resuelven solos: validate en rojo tras 3 intentos, upload a S3 ≠ 204, asset sin
   `ASSET_UPLOAD_COMPLETE`, roundtrip que difiere, error GraphQL en el dry run.
 - Gasto fuera de lo normal: más de 2 rondas de imágenes por post (ver `blog-images`).
-- Cualquier cosa irreversible o pública: `publish*`, `delete*`, mandar mails o mensajes.
+- Cualquier cosa irreversible o pública: publicar un Post, `delete*`, mandar mails o mensajes.
 
-Nunca `publish_entry` ni ninguna mutation `publish*`: el post termina en DRAFT y publica el humano.
+Nunca publiques un Post: termina en DRAFT y lo publica el humano. Su portada, sus tags y su categoría **sí** los publicás
+vos antes de cerrar (paso 11 de `blog-to-hygraph`; decisión del owner, 2026-12-16): un post nunca sale incompleto.
 
 Para varios posts a la vez: corré en paralelo lo que es independiente (fact-checkers, generación de imágenes) y
 las escrituras en Hygraph de a una (límite de operaciones concurrentes).
@@ -138,6 +139,7 @@ Un único reporte al final (es donde el owner revisa lo que decidiste solo):
 - Tabla por post: fecha, post id (DRAFT), asset id, tags (marcá los creados nuevos), hashes / roundtrip.
 - **Decisiones tomadas sin preguntar**: cambios al texto del autor (antes → después), claims aprobados como
   práctica general, funciones de la app no listadas en PRODUCT.md, variantes de imagen descartadas y por qué.
-- Checklist para el humano: publicar en Hygraph los tags nuevos, los Assets y los Posts (o programarlos en la fecha
+- Dependencias: confirmá que portada, tags y categoría de cada post están en PUBLISHED.
+- Checklist para el humano: publicar en Hygraph los Posts (en la fecha
   de la ficha), previsualizar (1 `<h1>`, FAQPage en el validator de schema.org, author Organization, LCP < 2.5 s).
 - Archivos sin commitear (no commitees salvo pedido).
