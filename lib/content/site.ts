@@ -225,12 +225,13 @@ export const siteContent = {
    * Botón flotante de WhatsApp (abajo a la derecha). En celular no se ve en
    * las páginas con barra fija inferior (ver `WhatsappFab`).
    * Solo ícono: `label` es su nombre accesible y va en un `sr-only`, seguido
-   * de `nav.externalHint` porque abre otra pestaña. Abre el chat sin mensaje
-   * precargado (`whatsappChat`): la persona escribe lo que necesita.
+   * de `nav.externalHint` porque abre otra pestaña. Abre el chat del bot de
+   * clientes sin mensaje precargado (`ordersWhatsappChat`): la persona escribe
+   * lo que necesita. El WhatsApp del pie es el de soporte.
    */
   whatsappFab: {
     label: "Escribinos por WhatsApp",
-    href: siteConfig.contact.whatsappChat,
+    href: siteConfig.contact.ordersWhatsappChat,
   },
 
   footer: {

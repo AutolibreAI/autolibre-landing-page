@@ -8,7 +8,7 @@ import {
   QUOTE_CTA_PLACEMENTS,
 } from "@/lib/analytics/events";
 import { siteContent } from "@/lib/content/site";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { ordersWhatsappUrl } from "@/lib/whatsapp";
 
 export type MobileActionBarProps = {
   /** Default: `/pedido`. Un ancla (`#pedido`) si la página ya tiene el módulo. */
@@ -91,7 +91,7 @@ export function MobileActionBar({
         {quoteLabel ?? quoteLink.label}
       </ButtonLink>
       <ButtonAnchor
-        href={partnerWhatsapp ?? whatsappUrl(whatsapp.text)}
+        href={partnerWhatsapp ?? ordersWhatsappUrl(whatsapp.text)}
         target="_blank"
         // El WhatsApp del negocio va `nofollow` (link a un tercero, como en la
         // cabecera del perfil); el de AutoLibre, `noreferrer`.

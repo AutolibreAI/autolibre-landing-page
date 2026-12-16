@@ -25,7 +25,7 @@ import { getGuidePicks } from "@/lib/blog/picks";
 import { BLOG_PUBLIC } from "@/lib/blog/visibility";
 import { presupuestoContent } from "@/lib/content/presupuesto";
 import { siteContent } from "@/lib/content/site";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { ordersWhatsappUrl } from "@/lib/whatsapp";
 
 const page = presupuestoContent.pedidoPage;
 
@@ -391,7 +391,7 @@ export function PedidoCtaBand() {
             {ctaBand.formCta}
           </ButtonLink>
           <ButtonAnchor
-            href={whatsappUrl(whatsapp.text)}
+            href={ordersWhatsappUrl(whatsapp.text)}
             target="_blank"
             rel="noopener noreferrer"
             variant="outlineDark"

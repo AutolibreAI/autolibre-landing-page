@@ -74,15 +74,26 @@ export const siteConfig = {
   },
   contact: {
     email: "contact@autolibre.ai",
-    /** Formato legible, para mostrar en pantalla. */
+    /**
+     * Línea de SOPORTE: ayuda, proveedores, planes y pagos. La atiende una
+     * persona. Los pedidos de conductores van a `ordersPhoneE164`.
+     * Formato legible, para mostrar en pantalla.
+     */
     phone: "+54 9 11 7280-4347",
     /** E.164 — es el formato que pide schema.org y el que entiende `tel:`. */
     phoneE164: "+5491172804347",
     /** wa.me sólo acepta dígitos: sin +, sin espacios y sin guiones. */
     whatsapp:
       "https://wa.me/5491172804347?text=Hola!%20Me%20interesa%20comprar%20un%20escáner!",
-    /** El mismo chat sin mensaje precargado: lo usa el botón flotante. */
+    /** El mismo chat sin mensaje precargado: pie de página y preguntas frecuentes. */
     whatsappChat: "https://wa.me/5491172804347",
+    /**
+     * Línea del BOT de clientes: hacer o consultar un pedido (AUT-206). Es otro
+     * número que el de soporte y no va en el schema ni en `llms.txt`.
+     */
+    ordersPhoneE164: "+5491176320833",
+    /** El chat del bot sin mensaje precargado: lo usa el botón flotante. */
+    ordersWhatsappChat: "https://wa.me/5491176320833",
   },
   social: [
     "https://www.tiktok.com/@autolibreai",
