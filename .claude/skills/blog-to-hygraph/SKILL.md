@@ -22,7 +22,9 @@ metadata:
 
 ## Prohibido (sin excepción)
 
-- `publish_entry`, `publishPost`, `publishAsset` o cualquier mutation `publish*`. Publica el humano, en Hygraph.
+- `publish_entry`, `publishPost` o publicar un Post por cualquier vía. El Post lo publica el humano, en Hygraph.
+  Excepción (decisión del owner, 2026-12-16): `publishAsset`, `publishTag` y `publishCategory` **sí**, pero solo para
+  lo que usa el post que se está cargando (ver paso 11). Un post nunca puede salir sin su portada o sin sus tags.
 - `updatePost` **solo** a través del flujo "Actualizar un post publicado" (abajo; aprobado por el owner el 2026-11-27),
   con el payload de `npm run blog:payload -- … --update`. Cualquier otro `update*` (Asset, Category, Tag, o un
   `updatePost` armado a mano), `update_entry`, `delete*`, `create_entry`, `upsert*`: prohibido (usamos
@@ -53,7 +55,7 @@ metadata:
      ```graphql
      mutation { createTag(data: {name: "<Nombre>", slug: "<slug>"}) { id slug name stage } }
      ```
-     Anotalo en el reporte final: el owner lo publica junto con el Post.
+     Anotalo en el reporte final y publicalo en el paso 11.
    - **Hygraph devuelve los tags en otro orden**: armá `tagIds` en el orden de `tags` del frontmatter.
      Los IDs de engram (`sdd/blog-content-pipeline/decisions-2`) son solo referencia: manda la query.
 3. Dry run del Asset (valida input y selección; no persiste nada ni devuelve datos de upload útiles):
@@ -120,7 +122,24 @@ para el reporte final. Corriendo suelto (fuera de `/blog-post`), mostralos y esp
       Compará `content.text` contra el draft (headings, párrafos, filas de tablas, FAQ, el texto de los links) y
       los metadatos contra el payload. Reportalo como **"roundtrip no automatizado (verificado por texto)"**.
     - Difieren → avisá con el diff relevante y dejá el DRAFT sin tocar (no se "arregla" con update).
-11. plan.yaml: `status: hygraph-draft`, `hygraphId: <post id>` (solo esos campos).
+11. **Publicar las dependencias** (siempre, antes de dar el post por listo). Leé qué le falta:
+    ```graphql
+    query Deps($id: ID!) {
+      post(where: {id: $id}, stage: DRAFT) {
+        coverImage { id fileName altText documentInStages(stages: [PUBLISHED]) { id } }
+        category { id slug documentInStages(stages: [PUBLISHED]) { id } }
+        tags { id slug documentInStages(stages: [PUBLISHED]) { id } }
+        content { references { __typename ... on Asset { id documentInStages(stages: [PUBLISHED]) { id } } } }
+      }
+    }
+    ```
+    - `documentInStages` vacío = sin publicar → `publishAsset` / `publishTag` / `publishCategory`
+      (`where: {id}, to: PUBLISHED`), una mutation por llamada.
+    - Antes de publicar una portada que no generó este pipeline, **mirala**: el post del aceite tenía un ícono
+      "No photo" de iStock. Un relleno no se publica: avisale al owner.
+    - Repetí la query: nada puede quedar vacío. La respuesta de `publish*` no alcanza como prueba (devuelve stage DRAFT).
+    - Si algo queda sin publicar → STOP: avisá que **ese post no se puede publicar todavía** y por qué.
+12. plan.yaml: `status: hygraph-draft`, `hygraphId: <post id>` (solo esos campos).
 
 ## Actualizar un post publicado
 
@@ -192,4 +211,5 @@ Sin un "sí" explícito no se escribe NADA.
 
 Post id + stage DRAFT, asset id (+ código del upload y status final), hashes (payload/contentHash/roundtrip o
 "roundtrip no automatizado"), faqCount, warnings de validate. Recordale al humano: previsualizar (1 `<h1>`, FAQPage
-en el validator de schema.org, author Organization, LCP), y **publicar él** el Asset y el Post en Hygraph.
+en el validator de schema.org, author Organization, LCP), y **publicar él** el Post en Hygraph. Confirmale que la portada,
+los tags y la categoría ya están publicados (paso 11).
