@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { PageShell } from "@/components/layout/page-shell";
+import { SupportWhatsappFab } from "@/components/layout/whatsapp-fab";
 import { AccountPanel } from "@/components/proveedores/account/account-panel";
 import { ACCOUNT_PATH, ACCOUNT_SIGN_OUT_PARAM } from "@/lib/account/paths";
 import {
@@ -63,6 +64,7 @@ export default async function CuentaPage({ searchParams }: CuentaPageProps) {
         requestedPartnerId={partnerId}
         signOutRequested={signOutRequested}
       />
+      <SupportWhatsappFab />
     </PageShell>
   );
 }

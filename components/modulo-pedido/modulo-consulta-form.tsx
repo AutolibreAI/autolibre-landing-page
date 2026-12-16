@@ -63,7 +63,7 @@ type ModuloConsultaFormProps = {
   /** Link a `/privacidad` del consentimiento y de la nota (server, con `key`). */
   readonly privacyLink: React.ReactNode;
   /**
-   * `https://wa.me/<número>?text=` (lo arma el server con `whatsappUrl("")`),
+   * `https://wa.me/<número>?text=` (lo arma el server con `ordersWhatsappUrl("")`),
    * para la salida por WhatsApp del error: la isla solo le pega el mensaje,
    * sin empaquetar `siteConfig`.
    */

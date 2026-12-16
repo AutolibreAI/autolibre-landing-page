@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { SupportWhatsappFab } from "@/components/layout/whatsapp-fab";
 import { RegistroFlowLoading } from "@/components/proveedores/registro/registro-flow-loading";
 import { RegistroFlowMount } from "@/components/proveedores/registro/registro-flow-mount";
 import {
@@ -110,6 +111,7 @@ export default async function ProveedoresRegistroPage() {
         </main>
         <SiteFooter />
         <SumateMobileBar />
+        <SupportWhatsappFab />
       </div>
 
       {/* El flujo: fuera del HTML del server. El fallback (el "cargando" del

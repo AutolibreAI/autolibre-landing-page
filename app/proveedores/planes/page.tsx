@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/page-shell";
+import { SupportWhatsappFab } from "@/components/layout/whatsapp-fab";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProvidersPlansHeroSection } from "@/components/sections/providers/plans-hero";
 import {
@@ -79,6 +80,7 @@ export default function ProveedoresPlanesPage() {
         <PlansCompareSection />
         <PlansFaqSection />
       </PageShell>
+      <SupportWhatsappFab />
 
       <JsonLd schema={schema} />
     </>
