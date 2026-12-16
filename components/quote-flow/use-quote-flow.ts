@@ -10,7 +10,7 @@ import { presupuestoContent } from "@/lib/content/presupuesto";
 import { isValidPlate, normalizePlateInput, PLATE_PATTERNS } from "@/lib/plate";
 import { isValidArWhatsapp } from "@/lib/phone";
 import { EMAIL_REGEX, whatsappDigitCount } from "@/lib/validation";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { ordersWhatsappUrl } from "@/lib/whatsapp";
 import type { VehicleLookupSnapshot } from "@/lib/vehicle-lookup";
 import { lookupVehicleFromBrowser } from "@/lib/vehicle-lookup-client";
 import {
@@ -38,12 +38,12 @@ export { isValidPlate, normalizePlateInput, PLATE_PATTERNS, whatsappDigitCount }
  * `siteConfig.contact.whatsapp` es el link genérico del sitio (footer, FAQ) y
  * su texto precargado es de otro contexto ("Me interesa comprar un
  * escáner!") — no sirve para el fallback del pedido de presupuesto. Se arma
- * un link propio con el mismo número pero un mensaje que tiene sentido acá.
- * El número y el formato de wa.me los resuelve `whatsappUrl`.
+ * un link propio al bot de clientes, con un mensaje que tiene sentido acá.
+ * El número y el formato de wa.me los resuelve `ordersWhatsappUrl`.
  */
 const PRESUPUESTO_WHATSAPP_TEXT =
   "¡Hola! Hice un pedido de presupuesto en la web de AutoLibre.";
-export const PRESUPUESTO_WHATSAPP_URL = whatsappUrl(PRESUPUESTO_WHATSAPP_TEXT);
+export const PRESUPUESTO_WHATSAPP_URL = ordersWhatsappUrl(PRESUPUESTO_WHATSAPP_TEXT);
 
 export const TOTAL_STEPS = 4;
 const copy = presupuestoContent.modal;

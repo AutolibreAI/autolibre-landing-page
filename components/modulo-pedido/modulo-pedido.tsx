@@ -19,7 +19,7 @@ import { INQUIRY_KINDS, type InquiryTab } from "@/lib/consulta-inquiry";
 import { requestFlowContent } from "@/lib/content/request-flow";
 import { siteContent } from "@/lib/content/site";
 import { cn } from "@/lib/utils";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { ordersWhatsappUrl } from "@/lib/whatsapp";
 import { ModuloAppPromo } from "./modulo-app-promo";
 import { ModuloConsultaForm } from "./modulo-consulta-form";
 import { ModuloForm } from "./modulo-form";
@@ -164,7 +164,7 @@ export function ModuloPedido({
               {externalHint}
             </Link>
           }
-          whatsappBase={whatsappUrl("")}
+          whatsappBase={ordersWhatsappUrl("")}
           externalHint={siteContent.nav.externalHint}
           leadSource={leadSource}
         />
@@ -187,7 +187,7 @@ export function ModuloPedido({
       <p key={key} className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-control text-fg-muted">
         {taller.whatsapp.prompt}
         <ButtonAnchor
-          href={whatsappUrl(text)}
+          href={ordersWhatsappUrl(text)}
           variant="whatsapp"
           size={isPedido ? "56" : "44"}
           className={isPedido ? "max-sm:w-full" : undefined}
