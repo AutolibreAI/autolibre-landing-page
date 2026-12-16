@@ -47,11 +47,11 @@ El trámite se hace ante el Registro del Automotor y se puede iniciar online des
 
 Si no te acordás la fecha exacta en que entregaste el auto, podés indicar una fecha aproximada [src:VEN-01].
 
-Hay un caso en el que no hace falta la denuncia: si el comprador y vos van juntos al Registro, hacen directamente la transferencia y listo [src:VEN-01]. Si todavía tenés contacto con el comprador, es el camino más limpio.
+Hay un caso en el que no hace falta la denuncia: si el comprador y vos van juntos al Registro, hacen directamente la [transferencia](/blog/compra-y-venta/transferir-auto-online-arancel-mas-barato) y listo [src:VEN-01]. Si todavía tenés contacto con el comprador, es el camino más limpio.
 
 ## Qué hacer con las multas que te llegan de un auto que vendiste
 
-En Provincia de Buenos Aires, si en una infracción no se identificó al conductor, la ley presume que la cometió el titular del auto [src:MUL-04]. Si ya lo habías vendido o no estaba bajo tu tenencia, tenés que denunciar al comprador o tenedor mediante un descargo en el juzgado; si no lo hacés, la multa queda a cargo del titular registral [src:MUL-04].
+En Provincia de Buenos Aires, si en una infracción no se identificó al conductor, la ley presume que la cometió el titular del auto [src:MUL-04]. Si ya lo habías vendido o no estaba bajo tu tenencia, tenés que denunciar al comprador o tenedor mediante un [descargo](/blog/tramites-y-documentacion/descargo-de-multas-pba) en el juzgado; si no lo hacés, la multa queda a cargo del titular registral [src:MUL-04].
 
 Para las multas de antes de la denuncia de venta, en Provincia el camino es ese descargo denunciando al comprador [src:VEN-01,MUL-04]. Si el titular es una empresa, tiene 10 días hábiles desde la primera notificación para informar quién manejaba [src:MUL-04].
 
