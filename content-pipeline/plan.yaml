@@ -412,7 +412,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 13/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxhs80o5je7x07lo36703m2e
 
@@ -424,7 +424,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 14/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxnapb3r9aiw07n3kzabxcow
 
@@ -436,7 +436,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 15/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxnal84d982v07n82s4kr4de
 
@@ -448,7 +448,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 16/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxnat20w9j8007n841s61qha
 
@@ -460,7 +460,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 15/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxnzvq2ulqih07n8vqhzs8m6
 
@@ -472,7 +472,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 16/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxnzz2y5lsx307n3ggtipe3b
 
@@ -487,3 +487,27 @@ posts:
     status: hygraph-draft
     blockedBy: null
     hygraphId: cmxnzq0qnlifg07n3lvkoluzr
+
+  - slug: cada-cuanto-cambiar-el-aceite-del-auto
+    title: "Cada cuánto cambiar el aceite del auto"
+    category: mantenimiento
+    tags: []
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # cargado a mano en Hygraph, fuera del pipeline (14/12/2026)
+    status: published
+    blockedBy: null
+    hygraphId: cmun6fropnabd07n0mzjuqouy
+
+  - slug: service-del-auto-que-incluye
+    title: "Service del auto: qué incluye y cada cuánto hacerlo"
+    category: mantenimiento
+    tags: [vtv]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 18/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxq34qenagx107n75y5dutjb
