@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/layout/page-shell";
+import { SupportWhatsappFab } from "@/components/layout/whatsapp-fab";
 import { CheckoutFlow } from "@/components/proveedores/checkout/checkout-flow";
 import { ButtonLink } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
@@ -51,6 +52,7 @@ export default async function ProveedoresContratarPage({ searchParams }: Contrat
             {content.invalidPlan.cta.label}
           </ButtonLink>
         </Section>
+        <SupportWhatsappFab />
       </PageShell>
     );
   }

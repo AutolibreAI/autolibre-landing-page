@@ -28,12 +28,41 @@ import { cn } from "@/lib/utils";
  *   barra fija del formulario en celular.
  * - Se mide como `whatsapp_clicked` con `placement: "fab"`.
  * - El foco visible es el global (`:focus-visible` en `globals.css`).
+ * - Abre el bot de clientes. En las páginas para negocios se esconde y va
+ *   `SupportWhatsappFab`.
  */
 export function WhatsappFab() {
-  const { label, href } = siteContent.whatsappFab;
+  return (
+    <FabLink
+      href={siteContent.whatsappFab.href}
+      className="[html:has([data-support-fab])_&]:hidden"
+    />
+  );
+}
+
+/**
+ * El mismo botón, a SOPORTE: lo ponen las páginas para negocios (alta, planes,
+ * contratar y `/cuenta`), porque el bot de clientes toma pedidos de conductores
+ * (AUT-206). `data-support-fab` esconde el general por CSS, sin JS.
+ */
+export function SupportWhatsappFab() {
+  return <FabLink href={siteContent.whatsappFab.supportHref} data-support-fab="" />;
+}
+
+function FabLink({
+  href,
+  className,
+  ...props
+}: {
+  readonly href: string;
+  readonly className?: string;
+  readonly "data-support-fab"?: "";
+}) {
+  const { label } = siteContent.whatsappFab;
 
   return (
     <a
+      {...props}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
@@ -49,6 +78,7 @@ export function WhatsappFab() {
         // descendiente" (recurso que usaba la vieja barra fija de `/pedido`).
         "[html:has(#menu-del-encabezado)_&]:invisible max-lg:[html:has([data-bottom-bar])_&]:hidden",
         "in-data-[registro-alta]:hidden [html:has([data-flow-shell])_&]:hidden",
+        className,
       )}
     >
       <WhatsappLogo className="size-7 md:size-8" />

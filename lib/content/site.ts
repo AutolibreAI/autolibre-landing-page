@@ -232,6 +232,8 @@ export const siteContent = {
   whatsappFab: {
     label: "Escribinos por WhatsApp",
     href: siteConfig.contact.ordersWhatsappChat,
+    /** El mismo botón en las páginas para negocios (`SupportWhatsappFab`). */
+    supportHref: siteConfig.contact.whatsappChat,
   },
 
   footer: {
