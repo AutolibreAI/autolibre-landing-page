@@ -68,7 +68,7 @@ Entre otros casos, tampoco cubre si [src:SEG-03]:
 - El vehículo participaba en competencias de velocidad.
 - El vehículo estaba remolcando a otro, salvo que fuera una ayuda ocasional de emergencia.
 
-Esta lista es orientativa: lo que rige en cada caso es tu póliza [src:SEG-03]. Por eso conviene que la leas y que tengas presente su fecha de vencimiento, porque un seguro vencido al momento del accidente es uno de los casos en que la aseguradora puede no cubrir [src:SEG-03].
+Esta lista es orientativa: lo que rige en cada caso es tu póliza [src:SEG-03]. Por eso conviene que la leas y que tengas presente su [fecha de vencimiento](/blog/seguros/renovacion-seguro-auto-que-revisar), porque un seguro vencido al momento del accidente es uno de los casos en que la aseguradora puede no cubrir [src:SEG-03].
 
 ## Por qué te piden la VTV para contratar el seguro
 

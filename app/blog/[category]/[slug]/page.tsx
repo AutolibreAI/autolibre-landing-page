@@ -42,7 +42,7 @@ import {
 } from "@/lib/seo/schema";
 
 /** Otros posts para "Seguí leyendo" y el bloque "Del mismo tema" del sidebar. */
-const RELATED_COUNT = 3;
+const RELATED_COUNT = 6;
 
 /**
  * La portada ocupa la columna del cuerpo (`max-w-180` = 720px) desde `md`;

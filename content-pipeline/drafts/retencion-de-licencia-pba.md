@@ -52,7 +52,7 @@ Esta retención y su procedimiento tienen como fundamento el art. 38 de la Ley 1
 
 Si no te presentás en el juzgado dentro de los 90 días corridos, la licencia retenida se destruye y caduca tu habilitación para conducir [src:LIC-07]. No solo se destruye la licencia: también caduca la habilitación para manejar [src:LIC-07].
 
-No encontramos en la información oficial qué trámite corresponde para volver a manejar si llegaste a esa instancia. Lo más seguro es no dejar correr los plazos y presentarte dentro de los 30 días. Si tu licencia además está por vencer, en otra nota te contamos [cómo renovar la licencia](/blog/tramites-y-documentacion/licencia-vencida-como-renovar), y si la infracción terminó en una multa, cómo [consultar y pagar multas](/blog/tramites-y-documentacion/consultar-y-pagar-multas).
+No encontramos en la información oficial qué trámite corresponde para volver a manejar si llegaste a esa instancia. Lo más seguro es no dejar correr los plazos y presentarte dentro de los 30 días. Si tu licencia además está por vencer, en otra nota te contamos [cómo renovar la licencia](/blog/tramites-y-documentacion/licencia-vencida-como-renovar) y [cada cuánto se renueva según tu edad](/blog/tramites-y-documentacion/vigencia-licencia-por-edad), y si la infracción terminó en una multa, cómo [consultar y pagar multas](/blog/tramites-y-documentacion/consultar-y-pagar-multas).
 
 Guardá tu cédula y tu póliza en AutoLibre para tenerlas a mano, y recibí el aviso antes de que venzan la VTV, el seguro y la patente. Es gratis.
 

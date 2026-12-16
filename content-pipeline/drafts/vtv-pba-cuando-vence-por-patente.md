@@ -69,11 +69,11 @@ Hoy, en Provincia de Buenos Aires, tener turno no te habilita a circular con la 
 
 No se encontró una prórroga posterior, y la información oficial vigente indica que circular con la VTV vencida puede derivar en sanciones [src:VTV-03]. Por eso conviene sacar el turno con tiempo, antes de que llegue tu mes [src:VTV-03].
 
-Si ya te multaron, el comprobante del turno no anula la infracción, pero podés presentarlo en el descargo ante el juzgado [src:VTV-03]. Ninguna norma garantiza que eso cambie el resultado, así que tomalo como un argumento a tu favor y no como una salida segura [src:VTV-03].
+Si ya te multaron, el comprobante del turno no anula la infracción, pero podés presentarlo en el [descargo](/blog/tramites-y-documentacion/descargo-de-multas-pba) ante el juzgado [src:VTV-03]. Ninguna norma garantiza que eso cambie el resultado, así que tomalo como un argumento a tu favor y no como una salida segura [src:VTV-03].
 
 ## Cómo sacar el turno
 
-El turno de la VTV bonaerense se saca solo en el [portal oficial de turnos de la VTV de Provincia](https://portal.vtv.gba.gob.ar/cpanel/login) [src:VTV-01]. La reserva no te pide datos bancarios ni pago por adelantado: si una página o un mensaje te pide eso para darte un turno, desconfiá [src:VTV-01].
+El turno de la VTV bonaerense se saca solo en el [portal oficial de turnos de la VTV de Provincia](https://portal.vtv.gba.gob.ar/cpanel/login) [src:VTV-01]. La reserva no te pide datos bancarios ni pago por adelantado: si una página o un mensaje te pide eso para darte un turno, desconfiá [src:VTV-01]. Antes de ir, mirá [qué llevar a la VTV](/blog/tramites-y-documentacion/vtv-pba-turno-que-llevar).
 
 La VTV es obligatoria para circular, y circular con la VTV vencida puede ser sancionado [src:VTV-01]. Si querés repasar el resto, mirá [qué papeles tenés que llevar para circular](/blog/tramites-y-documentacion/papeles-para-circular-amba) en CABA y Provincia.
 

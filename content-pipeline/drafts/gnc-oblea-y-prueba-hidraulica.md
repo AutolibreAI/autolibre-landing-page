@@ -30,7 +30,7 @@ Así se comparan los dos controles [src:GNC-01]:
 | Revisión anual | Todos los años | Taller de Montaje habilitado | La oblea de habilitación para la carga y, si corresponde, el certificado de revisión técnica del cilindro |
 | Revisión quinquenal | Cada 5 años | Centro de Revisión Periódica de Cilindros, al que el taller envía el cilindro | La prueba hidráulica del cilindro hecha |
 
-La revisión anual mira el equipo completo; la quinquenal se enfoca en el cilindro [src:GNC-01]. Las dos pasan por el taller: en la quinquenal, el taller es el que manda el cilindro al centro de revisión [src:GNC-01].
+La revisión anual mira el equipo completo; la quinquenal se enfoca en el cilindro [src:GNC-01]. Las dos pasan por el taller: en la quinquenal, el taller es el que manda el cilindro al centro de revisión [src:GNC-01]. Si todavía no tenés el equipo, mirá [cómo es convertir el auto a GNC](/blog/gnc-y-combustible/convertir-auto-a-gnc).
 
 ## La revisión anual y la oblea
 
