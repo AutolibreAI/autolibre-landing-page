@@ -354,24 +354,51 @@ export async function getPostPathById(id: string): Promise<string | null> {
  * usar todavía) como si tuvieran contenido.
  */
 /**
- * Otros posts para "Seguí leyendo": de la misma categoría primero, más
- * recientes primero, sin repetir el post actual; si la categoría no alcanza
- * el `limit`, se completa con los más recientes de cualquier categoría.
+ * Salto entre una nota y la siguiente al elegir las de otros temas. Con el
+ * catálogo de 2026-12 (38 notas), 5 es el que hace que todas reciban un enlace
+ * desde alguna nota ya indexada.
+ */
+const OTHER_TOPICS_STEP = 5;
+
+/**
+ * Otros posts para "Seguí leyendo", sin repetir el actual: la mitad de la misma
+ * categoría (los que le siguen en la lista) y el resto de otras categorías.
+ *
+ * Rota según la posición de la nota en vez de mostrar siempre los más nuevos:
+ * así los enlaces internos se reparten entre todas las notas y no quedan
+ * algunas sin ninguno, que es como Google las descubre.
  */
 export function relatedPosts(
   all: readonly BlogPostSummary[],
   current: Pick<BlogPostSummary, "id" | "category">,
   limit: number,
 ): BlogPostSummary[] {
-  const rest = all.filter((post) => post.id !== current.id);
-  const sameCategory = rest.filter(
+  const sameCategory = all.filter(
     (post) => post.category.slug === current.category.slug,
   );
-  const others = rest.filter(
+  const others = all.filter(
     (post) => post.category.slug !== current.category.slug,
   );
+  const position = sameCategory.findIndex((post) => post.id === current.id);
 
-  return [...sameCategory, ...others].slice(0, limit);
+  const sameTopic = takeCircular(sameCategory, position + 1, sameCategory.length)
+    .filter((post) => post.id !== current.id)
+    .slice(0, Math.ceil(limit / 2));
+  const otherTopics = takeCircular(
+    others,
+    Math.max(position, 0) * OTHER_TOPICS_STEP,
+    limit - sameTopic.length,
+  );
+
+  return [...sameTopic, ...otherTopics];
+}
+
+/** `count` elementos desde `start`, volviendo al principio al llegar al final. */
+function takeCircular<T>(items: readonly T[], start: number, count: number): T[] {
+  return Array.from(
+    { length: Math.min(count, items.length) },
+    (_, offset) => items[(start + offset) % items.length],
+  );
 }
 
 export function collectCategories(
