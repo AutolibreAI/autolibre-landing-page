@@ -65,13 +65,13 @@ export function AlliesSection() {
 }
 
 /**
- * Alto del carrusel desde 1440px (pedido 2026-11-25): el de la pieza de La
- * Esquina del Neumático (4:1), así esa imagen ocupa el banner entero sin
- * franjas. Ahora el banner es una tarjeta del ancho del `Container` wide
- * (88vw con tope de 1440px), no de la ventana: 4:1 de eso es
- * `min(22vw, 360px)`. Si un banner armado con código necesita más alto, la
- * tarjeta crece y la pieza recorta unos px arriba y abajo (`object-cover`).
- * Valor arbitrario a propósito: la escala de Tailwind no tiene un `min()`.
+ * Alto del carrusel desde 1440px (pedido 2026-11-25): el de las piezas de
+ * imagen (4:1), que ocupan el banner entero sin franjas. Lo da la imagen
+ * misma (`w-full h-auto` en `ImageAllySlide`) y el carril estira a los demás
+ * a ese alto; acá solo se suelta el mínimo de 480px. Los banners armados con
+ * código tienen que entrar en 4:1 del ancho de la tarjeta (~313px de alto a
+ * 1440px): si uno necesita más, el carrusel crece y la pieza queda con una
+ * franja negra arriba y abajo, nunca recortada.
  * Abajo de 1440px, `min-h-120` en todos los anchos. En celular era
  * `min-h-150` (600px) y, con la barra del navegador y el header sticky, el
  * banner no entraba entero en pantalla (feedback de producto, 2026-11-27):
@@ -79,7 +79,7 @@ export function AlliesSection() {
  * todos al mismo alto, así no salta), y los banners armados con código
  * llevan menos padding y tipografía un paso más chica debajo de `sm`.
  */
-const DESKTOP_HEIGHT = "banner:min-h-[min(22vw,360px)]";
+const DESKTOP_HEIGHT = "banner:min-h-0";
 
 /**
  * Medición de un link de aliado (`ally_clicked`) con el listener delegado de
@@ -136,7 +136,7 @@ function Asistir24Slide({ slide }: { readonly slide: Asistir24SlideData }) {
       <div
         /* #F45C9D / #14102B: rosa y tinta de marca de Asistir24. */
         style={{ background: "#F45C9D", color: "#14102B" }}
-        className="flex flex-col items-start justify-center gap-2 px-6 py-5 sm:w-2/5 sm:shrink-0 sm:gap-5 sm:py-6 md:px-8 lg:w-2/7 lg:gap-6 lg:px-10"
+        className="flex flex-col items-start justify-center gap-2 px-6 py-5 sm:w-2/5 sm:shrink-0 sm:gap-5 sm:py-6 md:px-8 lg:w-2/7 lg:gap-6 lg:px-10 banner:gap-5"
       >
         <p className="font-display text-5xl leading-none font-extrabold sm:text-7xl md:text-8xl lg:text-9xl">{slide.bigNumber}</p>
         <p className="font-display text-xl leading-tight font-bold sm:text-2xl lg:text-3xl">{slide.bigNumberLabel}</p>
@@ -213,23 +213,31 @@ function SinFotomultasSlide({ slide }: { readonly slide: SinFotomultasSlideData 
     >
       <div className={`flex w-full flex-col gap-10 py-8 lg:flex-row lg:items-center sm:py-16 md:py-20 banner:py-6 ${SLIDE_PADDING}`}>
         <div className="flex flex-1 flex-col gap-5">
-          <div className="flex items-center gap-3">
+          {/* Debajo de `sm`, logos más chicos: el de Sin Fotomultas es muy
+              ancho (10:1) y a 24px de alto el de AutoLibre quedaba cortado.
+              `flex-wrap`: en pantallas de 320px baja a otra línea. */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <Image
               src={slide.partnerLogo.src}
               alt={slide.partnerLogo.alt}
               width={slide.partnerLogo.width}
               height={slide.partnerLogo.height}
               sizes="140px"
-              className="h-6 w-auto object-contain"
+              className="h-4 w-auto object-contain sm:h-6"
             />
             {/* `/70`: con `/40` daba 3.82:1 sobre #14171F; `/70` da 9.17:1. */}
             <span aria-hidden="true" className="font-display text-lg font-semibold text-white/70">
               ×
             </span>
-            <AutoLibreMark />
+            <AutoLibreMark className="h-4 w-auto sm:h-6" />
           </div>
 
-          <h3 className="max-w-150 font-display text-3xl leading-tight font-bold md:text-5xl" id="allies-sinfotomultas-title">
+          {/* `banner:max-w-none`: en una línea. En dos, este banner medía 363px
+              y estiraba el carrusel más que las piezas 4:1. */}
+          <h3
+            className="max-w-150 font-display text-3xl leading-tight font-bold md:text-5xl banner:max-w-none"
+            id="allies-sinfotomultas-title"
+          >
             {before}
             {/* #EFC91F: amarillo de marca de Sin Fotomultas. */}
             <span style={{ color: "#EFC91F" }}>{highlight}</span>
@@ -384,8 +392,10 @@ function IntegritySlide({ slide }: { readonly slide: IntegritySlideData }) {
  * La de celular va hasta 1440px: más angosto, el alto de la de escritorio
  * (4:1) no alcanza para el contenido de los otros banners.
  *
- * Desde 1440px todo el carrusel toma el alto 4:1 de esta pieza (`DESKTOP_HEIGHT`).
- * Abajo, la de celular va centrada sobre negro. Todo el banner es el link.
+ * Desde 1440px la pieza va a lo ancho de la tarjeta y con su proporción: da
+ * el alto de todo el carrusel (`DESKTOP_HEIGHT`). Nunca `object-cover`: las
+ * piezas traen logos, texto y botón cerca de los bordes y los recortaba.
+ * Abajo, la de celular va centrada sobre negro (en celular, sobre su `bleed`). Todo el banner es el link.
  */
 function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; readonly ally: Ally }) {
   const { externalHint } = siteContent.nav;
@@ -395,7 +405,10 @@ function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; r
       key: "mobile",
       placement: ALLY_PLACEMENTS.homeAlliesMobile,
       piece: slide.mobile,
-      link: "banner:hidden",
+      // Debajo de `sm` la pieza ocupa todo el ancho y, si otro banner es más
+      // alto, le queda una franja arriba y abajo: la sigue su propio `bleed`.
+      link: "banner:hidden max-sm:bg-(image:--piece-bleed)",
+      style: { "--piece-bleed": slide.mobile.bleed } as React.CSSProperties,
       image: "h-auto w-full sm:h-120 sm:w-auto",
       // Abajo de `sm`, el ancho de la tarjeta (`Container` wide: 88vw);
       // desde `sm`, 480px de alto a 780:1200 = 312px de ancho.
@@ -406,9 +419,8 @@ function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; r
       placement: ALLY_PLACEMENTS.homeAlliesDesktop,
       piece: slide.desktop,
       link: "hidden banner:flex",
-      // Llena el banner: el alto es el de la pieza (ver `DESKTOP_HEIGHT`); solo
-      // más de 1920px (techo de 480px) recorta unos px arriba y abajo.
-      image: "absolute inset-0 size-full object-cover",
+      style: undefined,
+      image: "h-auto w-full",
       // Solo desde 1440px: la tarjeta es el `Container` wide (88vw, tope 1440px).
       sizes: "min(88vw, 1440px)",
     },
@@ -422,13 +434,14 @@ function ImageAllySlide({ slide, ally }: { readonly slide: ImageAllySlideData; r
       <h3 id={headingId} className="sr-only">
         {slide.title}
       </h3>
-      {pieces.map(({ key, placement, piece, link, image, sizes }) => (
+      {pieces.map(({ key, placement, piece, link, style, image, sizes }) => (
         <a
           key={key}
           href={piece.href}
           target="_blank"
           rel="sponsored noopener noreferrer"
           {...allyAnalytics(ally, placement)}
+          style={style}
           className={`relative flex w-full flex-1 items-center justify-center overflow-hidden transition hover:opacity-95 ${link}`}
         >
           <Image

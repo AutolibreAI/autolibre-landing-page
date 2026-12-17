@@ -221,6 +221,8 @@ export const homeContent = {
           src: "/brand/aliados/esquina-neumatico-mobile.jpeg",
           width: 780,
           height: 1200,
+          /** Fondo que continúa la pieza si en celular el carrusel es más alto que ella. */
+          bleed: "linear-gradient(#000, #000)",
           href: "https://www.laesquinadelneumatico.com.ar/beneficio-autolibre/?e=5gg68rf3kenb&utm_source=autolibre&utm_medium=banner&utm_campaign=beneficio-autolibre&utm_content=banner_mobile",
         },
         alt: "Activar beneficio: 20% OFF en alineación y balanceo en La Esquina del Neumático, exclusivo para usuarios de AutoLibre.AI. Válido en todas sus sucursales.",
@@ -244,6 +246,8 @@ export const homeContent = {
           src: "/brand/aliados/mostajo-mobile.png",
           width: 780,
           height: 1200,
+          /** Los colores planos del borde de arriba y del de abajo de la pieza. */
+          bleed: "linear-gradient(#F1F2F0 50%, #0B2FB5 50%)",
           href: "https://wa.me/5492215240100?text=Hola%2C%20vengo%20desde%20AutoLibre!",
         },
         alt: "Pedir verificación por WhatsApp: un mecánico de Mostajo Verificaciones revisa el auto donde esté (kilometraje, pintura, fallas borradas y frenos) y en menos de 24 h tenés el informe con fotos.",
