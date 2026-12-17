@@ -24,7 +24,7 @@ export const requestFlowContent = {
   /** Botón de la barra resumen: cierra y vuelve a "¿Qué le pasa?". */
   change: "Cambiar",
   title: "Contanos un poco más",
-  subtitle: "Unos datos más y listo. Solo el WhatsApp es obligatorio.",
+  subtitle: "Unos datos más y listo. Necesitamos tu patente y tu WhatsApp.",
 
   timing: {
     legend: "¿Para cuándo?",
