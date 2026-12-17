@@ -154,10 +154,11 @@
   /* Celulares angostos (< 384px, p. ej. 360px): el titular del hero baja a
      `display-xs` para que "Mantenimientos" no se coma el margen lateral. */
   --breakpoint-xs: 24rem;
-  /* 1440px: desde acá el carrusel de aliados toma el alto de las piezas de
-     imagen 4:1 (ver `DESKTOP_HEIGHT` en allies.tsx). Con
+  /* 1440px: desde acá los banners de aliados armados con código van a su
+     tamaño completo; entre `xl` y esto, un paso más compactos para entrar en
+     el alto de las piezas 4:1 (ver `DESKTOP_HEIGHT` en allies.tsx). Con
      nombre, y no `min-[1440px]:`, porque Tailwind ordena las variantes
-     arbitrarias antes que `sm:`…`2xl:` y `sm:min-h-120` le ganaba. */
+     arbitrarias antes que `sm:`…`2xl:` y esas le ganarían. */
   --breakpoint-banner: 90rem;
 
   /* Alto del header sticky (`SiteHeader`): `h-17` (68px) + el `border-b` de

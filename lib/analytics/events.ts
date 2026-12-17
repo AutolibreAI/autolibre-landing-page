@@ -430,15 +430,15 @@ export type Ally = (typeof ALLIES)[keyof typeof ALLIES];
 /**
  * Dónde está el link del aliado. Viaja como `placement` de `ally_clicked`.
  * Los banners de imagen (La Esquina del Neumático, Mostajo) tienen dos piezas
- * con su propio link (celular hasta 1440px, escritorio desde ahí): cada una
- * con su placement.
+ * con su propio link (celular hasta 1280px, escritorio desde ahí; el corte era
+ * 1440px hasta el 2026-12-17): cada una con su placement.
  */
 export const ALLY_PLACEMENTS = {
   /** CTA de un banner armado con código (Asistir24, Sin Fotomultas, Intēgrity). */
   homeAllies: "home_allies",
-  /** Pieza de celular de un banner de imagen (hasta 1440px). */
+  /** Pieza de celular de un banner de imagen (hasta 1280px). */
   homeAlliesMobile: "home_allies_mobile",
-  /** Pieza de escritorio de un banner de imagen (desde 1440px). */
+  /** Pieza de escritorio de un banner de imagen (desde 1280px). */
   homeAlliesDesktop: "home_allies_desktop",
   /** Banner de Autodiagnóstico en el Resumen de "Mi negocio", junto a "Sellos". */
   cuenta: "cuenta",
