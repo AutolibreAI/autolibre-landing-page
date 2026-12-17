@@ -23,9 +23,9 @@ import { siteContent } from "@/lib/content/site";
  *
  * Layout (referencia de producto, 2026-11-26; reemplaza el full-bleed del
  * 2026-11-17): sección `canvas` con el `Container` wide de siempre. Arriba,
- * el `<h2>` visible a la izquierda y las flechas a la derecha; el banner es
- * una tarjeta redondeada de ese ancho, con el rótulo "Publicidad" (vuelve:
- * la referencia lo muestra); abajo, los puntos.
+ * el `<h2>` visible; el banner es una tarjeta redondeada de ese ancho, con el
+ * rótulo "Publicidad" (vuelve: la referencia lo muestra) y una flecha en cada
+ * costado (AUT-154); abajo, los puntos.
  *
  * El control (índice, autoplay, flechas, puntos) es la isla cliente
  * `AlliesCarousel`; el heading y cada banner se arman acá, en el server, y
