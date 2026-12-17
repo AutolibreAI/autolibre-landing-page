@@ -76,6 +76,18 @@ function prefersReducedMotion() {
 }
 
 /**
+ * Lleva al final las animaciones en curso. Las infinitas (el spinner de la
+ * patente o de una foto) se saltean: `finish()` sobre una de ellas tira
+ * `InvalidStateError` y la capa no cerraba o la confirmación no aparecía.
+ */
+function finishAnimations(element: Element) {
+  element.getAnimations({ subtree: true }).forEach((animation) => {
+    if (animation.effect?.getComputedTiming().endTime === Infinity) return;
+    animation.finish();
+  });
+}
+
+/**
  * "Pantalla limpia" del módulo de pedido: el segundo paso de Taller
  * (`RequestFlowOverlay`) y de las consultas de Seguros y Financiación
  * (`ModuloConsultaForm`). Al tocar el botón de la barra, la página "se
@@ -223,7 +235,7 @@ function CleanScreenSurface({
         done();
         return;
       }
-      root.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
+      finishAnimations(root);
       const animations: Animation[] = [];
       const barVisible = (barRef.current?.getBoundingClientRect().bottom ?? 0) > 0;
 
@@ -318,7 +330,7 @@ function CleanScreenSurface({
       setPhase("sent");
       return;
     }
-    content.getAnimations({ subtree: true }).forEach((animation) => animation.finish());
+    finishAnimations(content);
     const animations = Array.from(content.querySelectorAll<HTMLElement>("[data-stagger]")).map(
       (element, index) =>
         element.animate(
