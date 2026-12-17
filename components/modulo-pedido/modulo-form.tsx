@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
@@ -36,25 +35,13 @@ import { parseArWhatsapp } from "@/lib/phone";
 import { isValidPlate } from "@/lib/plate";
 import type { QuoteDetails } from "@/lib/quote-details";
 import { cn } from "@/lib/utils";
-import type {
-  ContactField,
-  RequestFlowCloseReason,
-  RequestFlowSubmitResult,
+import {
+  RequestFlowOverlay,
+  type ContactField,
+  type RequestFlowCloseReason,
+  type RequestFlowSubmitResult,
 } from "./request-flow-overlay";
 import { useRotatingPlaceholder } from "./use-rotating-placeholder";
-
-/**
- * La pantalla limpia (`RequestFlowOverlay`, ~15 KB, el componente más pesado
- * del módulo) solo se monta después de "Pedir presupuestos": va en su propio
- * chunk y no se descarga ni se evalúa al cargar la página (PageSpeed, JS sin
- * usar, 2026-11-30). `markStarted` la precarga con la primera interacción,
- * así al abrirla ya está en el navegador. `ssr: false`: nunca está en el HTML
- * del server (es un portal que aparece por acción de la persona), así que no
- * se pierde nada indexable.
- */
-const loadRequestFlowOverlay = () =>
-  import("./request-flow-overlay").then((mod) => mod.RequestFlowOverlay);
-const RequestFlowOverlay = dynamic(loadRequestFlowOverlay, { ssr: false });
 
 type TallerContent = (typeof moduloPedidoContent)["taller"];
 
@@ -192,17 +179,29 @@ export function ModuloForm({
   // Estable: la capa lo usa en su listener de resize.
   const getBarRect = useCallback(() => barRef.current?.getBoundingClientRect() ?? null, []);
 
-  // Lo que la persona escribió en la banda del directorio o en el perfil de
-  // un proveedor (`lib/pedido-prefill.ts`). Solo completa el campo: no mueve
-  // el foco ni cuenta como `quote_started` (eso es la primera interacción
-  // acá). Mismo alto antes y después: no hay CLS.
+  // Al hidratar, la barra puede tener texto que el estado no conoce:
+  // - Lo que la persona escribió ANTES de que cargara el JS (4G lento: ~4 s
+  //   con el form a la vista y sin React). Está solo en el DOM: sin esto, el
+  //   primer render lo pisa con el estado vacío y se borra.
+  // - Lo que escribió en la banda del directorio o en el perfil de un
+  //   proveedor (`lib/pedido-prefill.ts`), si acá no escribió nada.
+  // Solo completa los campos: no mueve el foco ni cuenta como
+  // `quote_started`. Mismo alto antes y después: no hay CLS.
   useEffect(() => {
+    // Se toma siempre (aunque no se use): así no queda guardado para otro día.
     const prefill = takePedidoPrefill();
-    // Sincroniza con un sistema externo (`sessionStorage`) una sola vez,
-    // DESPUÉS de hidratar: leerlo en el estado inicial haría que el HTML del
-    // server y el primer render del cliente no coincidan.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (prefill) setValues((current) => (current.problema ? current : { ...current, problema: prefill }));
+    const problema = problemaRef.current?.value || prefill;
+    const zona = zonaRef.current?.value ?? "";
+    if (!problema && !zona) return;
+    // Sincroniza con sistemas externos (DOM previo a hidratar y
+    // `sessionStorage`) una sola vez, DESPUÉS de hidratar: leerlos en el
+    // estado inicial haría que el HTML del server y el primer render del
+    // cliente no coincidan.
+    setValues((current) => ({
+      ...current,
+      problema: current.problema || problema,
+      zona: current.zona || zona,
+    }));
   }, []);
 
   // Foco al cerrar la capa. En un efecto: recién acá la capa ya sacó el
@@ -267,8 +266,6 @@ export function ModuloForm({
   function markStarted() {
     if (startedRef.current) return;
     startedRef.current = true;
-    // Precarga de la pantalla limpia: el chunk baja mientras completa la barra.
-    void loadRequestFlowOverlay().catch(() => {});
     track(ANALYTICS_EVENTS.quoteStarted, { flow: QUOTE_FLOWS.page, ...moduleProps });
   }
 
@@ -315,11 +312,20 @@ export function ModuloForm({
     input.focus({ preventScroll: true });
   }
 
-  /** "Pedir presupuestos": valida la barra y abre la pantalla limpia. */
-  function openRequestFlow(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  /**
+   * "Pedir presupuestos": valida la barra y abre la pantalla limpia.
+   *
+   * Va también como `action` del form: con una función ahí, React guarda el
+   * envío hecho ANTES de hidratar y la llama apenas hidrata. Sin eso, ese tap
+   * era un submit nativo: recargaba la página y borraba los campos. Ya
+   * hidratado corre `onSubmit`, que con `preventDefault` anula la `action`.
+   *
+   * Valida contra el DOM y no contra `values`: en ese envío repetido, el
+   * estado puede no tener todavía lo que se escribió antes de hidratar.
+   */
+  function openRequestFlow() {
     setAttempted((current) => ({ ...current, bar: true }));
-    const firstInvalid = BAR_FIELDS.find((name) => allErrors[name]);
+    const firstInvalid = BAR_FIELDS.find((name) => !barRefs[name].current?.value.trim());
     if (firstInvalid) {
       barRefs[firstInvalid].current?.focus();
       return;
@@ -334,6 +340,11 @@ export function ModuloForm({
     }
     setStatus({ kind: "idle" });
     setOverlayFrom(barRect);
+  }
+
+  function onBarSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    openRequestFlow();
   }
 
   function handleBlur(name: "whatsapp" | "patente") {
@@ -464,7 +475,7 @@ export function ModuloForm({
 
   return (
     <div className="flex flex-col gap-4.5">
-      <form noValidate onSubmit={openRequestFlow} onFocusCapture={onFocusCapture}>
+      <form noValidate action={openRequestFlow} onSubmit={onBarSubmit} onFocusCapture={onFocusCapture}>
         <div
           ref={barRef}
           className={cn(
