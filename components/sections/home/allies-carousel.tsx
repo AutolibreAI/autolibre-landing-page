@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const AUTOPLAY_MS = 5000;
 
 type AlliesCarouselProps = {
-  /** El `<h2>` de la sección, armado en el server: la isla solo lo ubica en la fila de las flechas. */
+  /** El `<h2>` de la sección, armado en el server: la isla solo lo ubica arriba del banner. */
   readonly heading: React.ReactNode;
   /** Un slide por aliado. El contenido de cada uno ya viene armado por el server. */
   readonly slides: readonly React.ReactNode[];
@@ -20,9 +20,16 @@ type AlliesCarouselProps = {
   readonly goToLabels: readonly string[];
 };
 
-/** Flecha redonda de la cabecera: 44px (objetivo táctil) en todos los anchos. */
+/**
+ * Flecha redonda a un costado del banner: 44px (objetivo táctil), centrada en
+ * el alto. Desde `lg` va entera en el margen de la página (6vw, 60px o más):
+ * las piezas de imagen llegan con texto hasta el borde y no hay que taparlo.
+ * Entre `sm` y `lg` el margen no alcanza: va montada sobre el borde, mitad
+ * afuera, y pisa 22px, menos que el padding de los slides. Debajo de `sm` se
+ * navega deslizando y no se muestra. `z-10`: por encima del banner.
+ */
 const arrowButton =
-  "flex size-11 items-center justify-center rounded-full border border-card-line bg-card text-fg transition-colors hover:bg-card-muted motion-reduce:transition-none";
+  "absolute top-1/2 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-card-line bg-card text-fg transition-colors hover:bg-card-muted motion-reduce:transition-none sm:flex";
 
 /** Pestaña oculta: el autoplay no avanza banners que nadie ve. */
 function subscribeVisibility(onChange: () => void) {
@@ -38,10 +45,10 @@ const getHiddenOnServer = () => false;
  * `AlliesSection` (server) como props, así el contenido no se mueve al
  * cliente y sigue en el HTML inicial.
  *
- * Layout (referencia de producto, 2026-11-26): fila de cabecera con el
- * título a la izquierda y las flechas a la derecha; debajo, el banner como
- * tarjeta redondeada del ancho del `Container` wide con el rótulo
- * "Publicidad"; debajo, los puntos centrados.
+ * Layout (referencia de producto, 2026-11-26; flechas a los costados desde
+ * AUT-154): el título arriba; debajo, el banner como tarjeta redondeada del
+ * ancho del `Container` wide con el rótulo "Publicidad" y una flecha en cada
+ * costado; debajo, los puntos centrados.
  *
  * Desplazamiento (2026-11-27): el carril es un scroll horizontal NATIVO con
  * scroll-snap, no un `transform`. Así el swipe con el dedo es el del
@@ -151,67 +158,79 @@ export function AlliesCarousel({ heading, slides, label, adLabel, prevLabel, nex
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <div className="flex items-center justify-between gap-4">
-        {heading}
-        {total > 1 ? (
-          // Debajo de `sm` se navega deslizando: las flechas sobran. Los
-          // slides siguen todos en el DOM, ocultarlas no esconde contenido.
-          <div className="hidden shrink-0 gap-2 sm:flex">
-            <button type="button" aria-label={prevLabel} onClick={() => step(-1)} className={arrowButton}>
-              <Icon name="chevron-left" size={20} />
-            </button>
-            <button type="button" aria-label={nextLabel} onClick={() => step(1)} className={arrowButton}>
-              <Icon name="chevron-right" size={20} />
-            </button>
-          </div>
-        ) : null}
-      </div>
+      {heading}
 
-      <div className="relative mt-6 overflow-hidden rounded-card">
-        <div
-          ref={trackRef}
-          onScroll={onScroll}
-          // El dedo manda: mientras toca el carril, el autoplay no corre ni le
-          // pelea el gesto (y un dedo que toca corta el `scrollTo` en curso).
-          onTouchStart={() => {
-            pendingRef.current = null;
-            setTouching(true);
-          }}
-          onTouchEnd={() => setTouching(false)}
-          onTouchCancel={() => setTouching(false)}
-          // `snap-mandatory` + `snap-always` (en cada slide): un swipe avanza
-          // de a un banner, nunca queda a medias. `overscroll-x-contain`: en
-          // los bordes no dispara el "atrás" del navegador ni scrollea afuera.
-          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none"
-        >
-          {slides.map((slide, position) => (
-            <div
-              key={position}
-              role="group"
-              aria-roledescription="diapositiva"
-              aria-label={`${position + 1}/${total}`}
-              // `inert` (no solo `aria-hidden`): sin esto, los links de un slide
-              // fuera de pantalla seguían recibiendo foco con Tab.
-              inert={position !== index}
-              // `-outline-offset-2`: el slide puede recibir el foco (efecto de
-              // arriba) y el carril recortaría un anillo hacia afuera.
-              // `flex`: el banner se estira al alto del más alto, así el
-              // carrusel no salta de alto al pasar de uno a otro.
-              className="flex w-full shrink-0 snap-start snap-always focus-visible:-outline-offset-2"
-            >
-              {slide}
-            </div>
-          ))}
+      <div className="relative mt-6">
+        {total > 1 ? (
+          <button
+            type="button"
+            aria-label={prevLabel}
+            onClick={() => step(-1)}
+            className={cn(arrowButton, "left-0 -translate-x-1/2 lg:-left-13 lg:translate-x-0")}
+          >
+            <Icon name="chevron-left" size={20} />
+          </button>
+        ) : null}
+
+        <div className="relative overflow-hidden rounded-card">
+          <div
+            ref={trackRef}
+            onScroll={onScroll}
+            // El dedo manda: mientras toca el carril, el autoplay no corre ni le
+            // pelea el gesto (y un dedo que toca corta el `scrollTo` en curso).
+            onTouchStart={() => {
+              pendingRef.current = null;
+              setTouching(true);
+            }}
+            onTouchEnd={() => setTouching(false)}
+            onTouchCancel={() => setTouching(false)}
+            // `snap-mandatory` + `snap-always` (en cada slide): un swipe avanza
+            // de a un banner, nunca queda a medias. `overscroll-x-contain`: en
+            // los bordes no dispara el "atrás" del navegador ni scrollea afuera.
+            className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scrollbar-none"
+          >
+            {slides.map((slide, position) => (
+              <div
+                key={position}
+                role="group"
+                aria-roledescription="diapositiva"
+                aria-label={`${position + 1}/${total}`}
+                // `inert` (no solo `aria-hidden`): sin esto, los links de un slide
+                // fuera de pantalla seguían recibiendo foco con Tab.
+                inert={position !== index}
+                // `-outline-offset-2`: el slide puede recibir el foco (efecto de
+                // arriba) y el carril recortaría un anillo hacia afuera.
+                // `flex`: el banner se estira al alto del más alto, así el
+                // carrusel no salta de alto al pasar de uno a otro.
+                className="flex w-full shrink-0 snap-start snap-always focus-visible:-outline-offset-2"
+              >
+                {slide}
+              </div>
+            ))}
+          </div>
+
+          {/* Fondo oscuro translúcido: el rótulo cae sobre fondos de marca
+              distintos (y sobre una foto en La Esquina del Neumático), así se
+              lee igual sobre todos. `/70` y no `/45`: sobre una zona blanca de
+              la foto, `/45` daba 3.35:1 (falla AA en texto de 12px); `/70` da
+              8.5:1 en el peor caso. `pointer-events-none`: no tapa el link.
+              Más arriba entre `xl` y `banner`: ahí la pieza de Mostajo es más
+              chica y el rótulo le pisaba el "24 h". */}
+          <p className="pointer-events-none absolute top-3 right-3 xl:top-1.5 banner:top-3 rounded-full bg-black/70 px-2.5 py-0.5 text-xs font-semibold text-white">
+            {adLabel}
+          </p>
         </div>
 
-        {/* Fondo oscuro translúcido: el rótulo cae sobre fondos de marca
-            distintos (y sobre una foto en La Esquina del Neumático), así se
-            lee igual sobre todos. `/70` y no `/45`: sobre una zona blanca de
-            la foto, `/45` daba 3.35:1 (falla AA en texto de 12px); `/70` da
-            8.5:1 en el peor caso. `pointer-events-none`: no tapa el link. */}
-        <p className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/70 px-2.5 py-0.5 text-xs font-semibold text-white">
-          {adLabel}
-        </p>
+        {total > 1 ? (
+          <button
+            type="button"
+            aria-label={nextLabel}
+            onClick={() => step(1)}
+            className={cn(arrowButton, "right-0 translate-x-1/2 lg:-right-13 lg:translate-x-0")}
+          >
+            <Icon name="chevron-right" size={20} />
+          </button>
+        ) : null}
       </div>
 
       {total > 1 ? (
