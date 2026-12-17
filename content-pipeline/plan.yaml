@@ -487,7 +487,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 17/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxnzq0qnlifg07n3lvkoluzr
 
@@ -514,3 +514,15 @@ posts:
     status: hygraph-draft
     blockedBy: null
     hygraphId: cmxq34qenagx107n75y5dutjb
+
+  - slug: alineacion-y-balanceo-cada-cuanto
+    title: "Alineación y balanceo: cada cuánto se hace y de qué depende el precio"
+    category: talleres-y-servicios
+    tags: [vtv]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 19/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxrkqoof7sqs08n3iarshxp2
