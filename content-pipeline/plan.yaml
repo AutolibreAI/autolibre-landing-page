@@ -511,7 +511,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 18/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxq34qenagx107n75y5dutjb
 
@@ -526,3 +526,15 @@ posts:
     status: hygraph-draft
     blockedBy: null
     hygraphId: cmxrkqoof7sqs08n3iarshxp2
+
+  - slug: pago-voluntario-multas-pba
+    title: "Pago voluntario de multas en PBA: cuánto dura y cómo se paga"
+    category: tramites-y-documentacion
+    tags: [multas, provincia-de-buenos-aires]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 20/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxt08p1zybq407n2ey0nhop1
