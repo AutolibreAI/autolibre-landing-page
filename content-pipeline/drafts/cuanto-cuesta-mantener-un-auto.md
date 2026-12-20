@@ -7,7 +7,7 @@ excerpt: "Patente, seguro, VTV, combustible y mantenimiento: qué gastos tiene u
 category: financiacion-y-costos
 tags: [patente, vtv, seguro-obligatorio, vencimientos]
 date: 2026-12-14
-reviewedAt: 2026-12-14
+reviewedAt: 2026-12-20
 sourceIds: []
 cover:
   file: images/cuanto-cuesta-mantener-un-auto-cover.webp
@@ -18,14 +18,14 @@ images: []
 
 Mantener un auto en el AMBA tiene gastos fijos que se repiten (patente, seguro y VTV) y gastos que dependen de cuánto lo usás (combustible, peajes, estacionamiento y mantenimiento). No hay un número único: depende de dónde está radicado, del valor del auto, del seguro y de los kilómetros que hacés. Lo que sí podés es calcular el tuyo en diez minutos, con los montos oficiales y tus datos.
 
-*Información vigente al 11/12/2026. Los montos, las fechas y las tarifas cambian: antes de hacer la cuenta, verificalos en el sitio oficial de cada organismo.*
+*Información vigente al 20/12/2026. Los montos, las fechas y las tarifas cambian: antes de hacer la cuenta, verificalos en el sitio oficial de cada organismo.*
 
 ## Los gastos de un auto, de un vistazo
 
 | Gasto | Cada cuánto | De qué depende | Dónde ves tu monto |
 | --- | --- | --- | --- |
-| Patente | En cuotas durante el año o en un pago anual | Dónde está radicado y la valuación fiscal del auto | ARBA, tu municipio o AGIP |
-| Seguro | Todos los meses | La cobertura, el auto y la aseguradora | Tu póliza o las cotizaciones que pidas |
+| Patente | En Provincia, 10 cuotas o un pago anual; en CABA, según la boleta de AGIP | Dónde está radicado (en Provincia, sobre la valuación fiscal del auto) | ARBA o AGIP |
+| Seguro | Todos los meses (la póliza es anual) | La cobertura, el auto y la aseguradora | Tu póliza o las cotizaciones que pidas |
 | VTV | Según la jurisdicción y la antigüedad del auto | Dónde está radicado y la edad del auto | El sitio oficial de la VTV de tu jurisdicción |
 | Combustible | Todos los meses | Kilómetros que hacés y consumo del auto | El precio por litro de la estación donde cargás |
 | Peajes y estacionamiento | Según el uso | Por dónde circulás y dónde dejás el auto | Cada autopista y cada municipio |
@@ -35,7 +35,7 @@ Mantener un auto en el AMBA tiene gastos fijos que se repiten (patente, seguro y
 
 La patente es el impuesto automotor y la cobra un organismo distinto según la jurisdicción:
 
-- **Provincia de Buenos Aires**: la cobra ARBA. Algunos autos pasan al municipio donde están radicados: en ARBA podés consultar si tu dominio está municipalizado.
+- **Provincia de Buenos Aires**: la cobra ARBA. En ARBA también podés consultar si tu dominio está municipalizado.
 - **CABA**: la boleta se consulta en la web de AGIP.
 
 En Provincia, el impuesto se calcula sobre la valuación fiscal del auto: el 100% en el primer año de un 0 km y el 95% si es usado. El resultado anual se divide en 10 cuotas, y en 2026 la primera venció en marzo y la última en diciembre. También se puede pagar todo junto en un pago anual.
@@ -56,9 +56,9 @@ La VTV no se paga todos los meses, pero conviene tenerla en la cuenta:
 
 | Jurisdicción | Primera VTV | Después |
 | --- | --- | --- |
-| CABA | Al cumplir 4 años o a los 64.000 km, lo que pase primero | Cada 2 años hasta los 7 años y menos de 84.000 km; después, todos los años |
+| CABA | Con 5 años cumplidos desde el patentamiento, en el mes que te toca según el último número de la patente (el kilometraje ya no cuenta) | Cada 2 años hasta los 10 años de antigüedad; después, todos los años |
 
-En CABA la tarifa se fija por la Ley Tarifaria y se actualiza: consultala en el sitio oficial antes de sacar el turno. Si tu auto es de Provincia, los plazos y la tarifa están en el sitio oficial de la VTV de Provincia, y en [cuándo vence la VTV según tu patente](/blog/tramites-y-documentacion/vtv-pba-cuando-vence-por-patente) tenés el mes que te toca.
+En CABA la tarifa se fija por la Ley Tarifaria y se actualiza: consultala en el sitio oficial antes de sacar el turno. Si tu auto es de Provincia, en [cuándo vence la VTV según tu patente](/blog/tramites-y-documentacion/vtv-pba-cuando-vence-por-patente) tenés el mes que te toca.
 
 Para no olvidarte de ninguna fecha, cargá el auto en AutoLibre y recibí el aviso antes de que venzan la VTV, el seguro, la patente y la licencia.
 
@@ -86,7 +86,7 @@ Acá no hay un número fijo, pero sí sabés qué va a llegar:
 
 - **Service**: cada cuántos kilómetros o meses, según el manual de tu auto.
 - **Cubiertas**: se cambian por desgaste, cuando se acercan al mínimo legal de 1,6 mm.
-- **Batería**: suele durar entre 3 y 5 años, según el uso y el clima.
+- **Batería**: dura varios años, según el uso y el clima.
 - **Frenos, aceite y filtros**: según el uso y lo que mida el mecánico en cada service.
 
 Para que no te sorprenda, separá todos los meses una parte fija para el mantenimiento. Cuando llegue el service, pedí la propuesta por escrito y compará. En AutoLibre hacés el pedido en [autolibre.ai/pedido](/pedido) y recibís propuestas de mecánicos de tu zona; con [cómo pedir y comparar propuestas de mecánicos](/blog/talleres-y-servicios/pedir-y-comparar-propuestas-mecanicos) sabés qué mirar además del precio.
@@ -95,7 +95,7 @@ Para que no te sorprenda, separá todos los meses una parte fija para el manteni
 
 1. Sumá lo que pagás por año de patente y dividilo por 12.
 2. Sumá la cuota mensual del seguro.
-3. Dividí la tarifa de la VTV por los meses que dura (12 o 24).
+3. Dividí la tarifa de la VTV por los meses que dura según tu jurisdicción (en CABA, 12 o 24).
 4. Calculá el combustible con tus kilómetros.
 5. Sumá peajes y estacionamiento de un mes típico.
 6. Agregá la parte fija que separás para mantenimiento.
@@ -111,11 +111,11 @@ Depende de dónde está radicado, del valor del auto, del seguro y de cuántos k
 
 ### ¿La patente se paga todos los meses?
 
-En Provincia, ARBA la divide en 10 cuotas o se paga en un pago anual. En CABA, la boleta se consulta en la web de AGIP, con sus propios vencimientos.
+En Provincia, ARBA la divide en 10 cuotas o se paga en un pago anual. En CABA, la boleta se consulta en la web de AGIP.
 
 ### ¿Cada cuánto se hace la VTV?
 
-En Provincia, consultá tu fecha en el sitio oficial de la VTV. En CABA, la primera a los 4 años o 64.000 km, después cada 2 años hasta los 7 años y, desde ahí, todos los años.
+En Provincia, el mes que te toca está en la nota sobre cuándo vence la VTV en Provincia según tu patente. En CABA, la primera con 5 años cumplidos desde el patentamiento, después cada 2 años hasta los 10 años de antigüedad y, desde ahí, todos los años.
 
 ### ¿Qué seguro es obligatorio?
 
@@ -126,7 +126,6 @@ La Ley de Tránsito exige el de responsabilidad civil hacia terceros. Las demás
 - [ARBA — Cómo se calcula el Impuesto Automotor y en cuántas cuotas se divide](https://web.arba.gov.ar/preguntas-frecuentes/como-se-realiza-el-calculo-del-impuesto-automotor-en-cuantas-cuotas-se-divide)
 - [ARBA — Vencimientos 2026 del Impuesto Automotor](https://web.arba.gov.ar/vencimientos-automotor)
 - [Buenos Aires Ciudad — Verificación Técnica Vehicular Obligatoria](https://buenosaires.gob.ar/tramites/verificacion-tecnica-vehicular-obligatoria)
-- [VTV Provincia de Buenos Aires — Preguntas frecuentes](https://vtv.gba.gob.ar/preguntasfrecuentes)
 - [Argentina.gob.ar — Ley 24.449 de Tránsito, texto actualizado (art. 68: seguro obligatorio)](https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion)
 - [ARBA — Boleta y consulta de dominios municipalizados del Impuesto Automotor](https://www.arba.gov.ar/GuiaTramites/TramiteSeleccionado.asp?tramite=290)
 - [Buenos Aires Ciudad — Patentes automotores: consulta de boletas, saldos y deuda](https://buenosaires.gob.ar/tramites/patentes-automotores-consulta-de-boletas-saldos-y-deuda)

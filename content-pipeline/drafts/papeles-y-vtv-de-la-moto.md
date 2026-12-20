@@ -6,8 +6,8 @@ metaDescription: "Qué papeles tenés que llevar en moto, qué equipamiento se e
 excerpt: "Los papeles de la moto son los mismos que los del auto. Lo que cambia es el casco para los dos, los anteojos si no hay parabrisas, el matafuego que no se exige y la primera VTV."
 category: tramites-y-documentacion
 tags: [vtv, vencimientos]
-reviewedAt: 2026-10-29
-sourceIds: [MOT-01, VTV-01, VTV-07, DOC-01]
+reviewedAt: 2026-12-20
+sourceIds: [MOT-01, VTV-01, VTV-07, VTV-08, DOC-01]
 cover:
   file: images/papeles-y-vtv-de-la-moto-cover.webp
   alt: "Moto negra estacionada junto al cordón de una calle adoquinada, con dos cascos apoyados sobre el asiento"
@@ -17,7 +17,7 @@ images: []
 
 Para andar en moto necesitás los mismos papeles que para el auto: licencia de conducir clase A, cédula, seguro obligatorio y patente [src:MOT-01]. Lo que cambia es la seguridad: conductor y acompañante tienen que usar casco normalizado, y en Provincia de Buenos Aires la primera VTV de la moto es al año del patentamiento [src:MOT-01].
 
-*Información vigente al 27/09/2026. Las normas cambian: ante la duda, verificalo en el sitio oficial de tu jurisdicción.*
+*Información vigente al 20/12/2026. Las normas cambian: ante la duda, verificalo en el sitio oficial de tu jurisdicción.*
 
 ## Qué papeles tenés que llevar si andás en moto
 
@@ -63,9 +63,9 @@ Si querés saber qué mes te toca, buscá tu número en el calendario de [cuánd
 
 En la Ciudad de Buenos Aires, la moto sigue el mismo régimen de VTV que los autos [src:MOT-01]. Para la VTV de la moto se presenta la cédula verde y/o rosa [src:MOT-01].
 
-Hasta el 30/09/2026, autos y motos particulares hacían en la Ciudad la primera VTV al cumplir 4 años desde el patentamiento o al llegar al kilometraje que fija la Ciudad, lo que pasara primero, en el mes que corresponde a la terminación de la patente [src:VTV-07].
+Con la Ley 6.963, autos y motos de uso particular radicados en la Ciudad hacen la primera VTV a partir de los 5 años cumplidos desde el patentamiento, en el mes que corresponde al último número de la patente, y el kilometraje ya no cuenta [src:VTV-08]. Después, entre los 5 y los 10 años de antigüedad, cada VTV vale hasta 2 años; desde los 10 años, hasta 1 año [src:VTV-08].
 
-Ese régimen puede haber cambiado: desde el 1/10/2026, la Ley 6.963 de la Ciudad pasaría la primera VTV de la moto a los 5 años, pero ese cambio todavía está pendiente de confirmación oficial [src:MOT-01]. La opción más segura: si con el régimen de 4 años ya te toca, no la dejes vencer, y confirmá tu plazo en buenosaires.gob.ar antes de sacar turno.
+Antes, la primera VTV era al cumplir 4 años o al llegar a un kilometraje, lo que pasara primero [src:VTV-07]. Si ya hiciste la VTV con ese régimen, confirmá tu próximo vencimiento en buenosaires.gob.ar antes de sacar turno.
 
 Cargá tu moto en AutoLibre: guardá cédula, póliza y licencia y recibí el aviso antes de que venza la VTV, el seguro o la patente. Es gratis.
 
