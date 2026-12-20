@@ -538,3 +538,27 @@ posts:
     status: hygraph-draft
     blockedBy: null
     hygraphId: cmxt08p1zybq407n2ey0nhop1
+
+  - slug: transferir-auto-usado-online-runa-ciudadano
+    title: "Desde el 4 de enero, transferir un auto usado se hace 100% online en todo el país"
+    category: compra-y-venta
+    tags: [cedula, transferencia]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 21/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxwcieytogtl08n3bl0vvsmi
+
+  - slug: correa-de-distribucion-cuando-cambiarla
+    title: "Correa de distribución: cuándo cambiarla y qué pasa si se corta"
+    category: mantenimiento
+    tags: []
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 21/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxwcaij2pq0k07n2mwbr7ohu
