@@ -270,6 +270,7 @@ posts:
     status: published
     blockedBy: null
     hygraphId: cmvtoxlefkpo507myabsuzc29
+    updatedAt: 2026-12-20
 
   # ── Batch 4 (notas externas de Nicolás, recibidas por mail el 30/11/2026) ──
   # Notas externas (origin: external): la nota completa (ficha, prompt de portada y texto) está en
@@ -430,6 +431,7 @@ posts:
     status: published
     blockedBy: null
     hygraphId: cmxnapb3r9aiw07n3kzabxcow
+    updatedAt: 2026-12-20
 
   - slug: peajes-rutas-12-y-14-nuevas-tarifas-diciembre-2026
     title: "Peajes de las rutas 12 y 14: nuevas tarifas desde el 11 de diciembre"
