@@ -600,3 +600,123 @@ posts:
     status: hygraph-draft
     blockedBy: null
     hygraphId: cmxxcc0eq70r107lkx2afdk0j
+
+  - slug: auto-se-rompe-en-la-ruta-que-hacer
+    title: "Se rompió el auto en la ruta: qué hacer y a quién llamar"
+    category: manejo-y-seguridad
+    tags: [viajes]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 25/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxhsbe0hd4707lkkyy9xbps
+
+  - slug: salir-del-pais-con-tu-auto-papeles
+    title: "Salir del país con tu auto: qué papeles te piden para cruzar a Chile, Uruguay o Brasil"
+    category: tramites-y-documentacion
+    tags: [cedula, licencia-de-conducir, viajes]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 26/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxhv93ehj5a07mtk4wdgkzs
+
+  - slug: cuanto-cuesta-un-viaje-en-auto
+    title: "Cuánto cuesta un viaje en auto: cómo calcular la nafta y los peajes"
+    category: financiacion-y-costos
+    tags: [telepase, viajes]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 27/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxhy3ojhqwd07lkl1eklu4v
+
+  - slug: alquilar-auto-en-vacaciones-que-revisar
+    title: "Alquilar un auto en vacaciones: qué revisar del contrato, el seguro y la franquicia"
+    category: seguros
+    tags: [viajes]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 28/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxi0qqshzos07lkdvqyv2z9
+
+  - slug: viajar-con-auto-a-gnc
+    title: "Viajar con un auto a GNC: qué revisar antes y cómo cargar en la ruta"
+    category: gnc-y-combustible
+    tags: [gnc, viajes]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 29/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxi35kqi4zt07lkctcqv6pa
+
+  - slug: alcohol-cero-al-volante-donde-rige
+    title: "Alcohol cero al volante: dónde rige y qué pasa si das positivo"
+    category: manejo-y-seguridad
+    tags: [licencia-de-conducir, provincia-de-buenos-aires, caba]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 30/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxi5n0qigfo07lk9o02amhg
+
+  - slug: auto-parado-en-vacaciones
+    title: "Dejar el auto parado en vacaciones: qué hacer antes de irte y al volver"
+    category: mantenimiento
+    tags: [bateria, vencimientos]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 31/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxi87iuijoa07mt6cupqkll
+
+  - slug: manchas-debajo-del-auto-que-liquido-pierde
+    title: "Manchas debajo del auto: cómo saber qué líquido pierde por el color"
+    category: diagnostico-y-fallas
+    tags: []
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 01/01/2027
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxiav74iok107mto69n5jp9
+
+  - slug: garantia-reparacion-auto-falla-vuelve
+    title: "Garantía de una reparación: qué dice la ley si la falla vuelve"
+    category: talleres-y-servicios
+    tags: []
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 02/01/2027
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxidfaqito607lk28md1eze
+
+  - slug: multas-en-vacaciones-otra-provincia
+    title: "Multas en vacaciones: cómo saber si te hicieron una en la ruta o en otra provincia"
+    category: tramites-y-documentacion
+    tags: [multas]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 03/01/2027
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxifsq5iwzi07mt0tis8bhf
