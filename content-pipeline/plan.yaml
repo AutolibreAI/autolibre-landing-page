@@ -525,7 +525,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 19/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxrkqoof7sqs08n3iarshxp2
 
@@ -537,7 +537,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 20/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxt08p1zybq407n2ey0nhop1
 
@@ -549,7 +549,7 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 21/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxwcieytogtl08n3bl0vvsmi
 
@@ -561,6 +561,42 @@ posts:
     batch: 4
     origin: external
     sourceIds: [] # publicar el 21/12/2026
-    status: hygraph-draft
+    status: published
     blockedBy: null
     hygraphId: cmxwcaij2pq0k07n2mwbr7ohu
+
+  - slug: ruidos-del-auto-que-pueden-ser
+    title: "Ruidos del auto: qué pueden ser y cuándo llevarlo al mecánico"
+    category: diagnostico-y-fallas
+    tags: []
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 22/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxc9qs06z1407lke1he0xs3
+
+  - slug: viajar-con-chicos-en-el-auto
+    title: "Viajar con chicos en el auto: dónde van y qué silla usar según la edad"
+    category: manejo-y-seguridad
+    tags: []
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 23/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxceylu730v07mtpyul0ccr
+
+  - slug: amortiguadores-senales-cuando-cambiarlos
+    title: "Amortiguadores: señales de que están gastados y cuándo cambiarlos"
+    category: mantenimiento
+    tags: [vtv]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 24/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmxxcc0eq70r107lkx2afdk0j
