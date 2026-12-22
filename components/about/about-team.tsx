@@ -54,6 +54,8 @@ export function AboutTeam() {
                   height={member.photo.height}
                   // Contenedor de 88vw (tope 1440px) en 5 / 3 / 2 columnas.
                   sizes="(min-width: 1640px) 272px, (min-width: 1024px) 17vw, (min-width: 768px) 28vw, 43vw"
+                  // Ya son webp livianos: sin gastar transformaciones de Vercel.
+                  unoptimized
                   className="size-full object-cover"
                 />
               ) : (
