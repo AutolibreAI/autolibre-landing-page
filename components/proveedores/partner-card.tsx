@@ -23,6 +23,10 @@ type PartnerCardProps = {
  * foco lo dibuja la tarjeta (`has-[:focus-visible]`): el outline se
  * reemplaza, no se quita.
  *
+ * `prefetch={false}`: el directorio muestra hasta 24 tarjetas y precargar cada
+ * perfil al entrar en pantalla consume transferencia de Vercel por perfiles
+ * que no se abren. El `<a href>` queda igual para los buscadores.
+ *
  * No muestra WhatsApp, dirección ni nivel del acuerdo: la tarjeta presenta al
  * negocio; el contacto pasa por AutoLibre. Las marcas solo si el dato existe
  * (el listado del backend no las trae: no se escribe "Todas las marcas").
@@ -59,6 +63,7 @@ export function PartnerCard({ partner, categoryNames }: PartnerCardProps) {
           <h3 className="font-display text-lg leading-tight font-semibold text-fg md:text-xl">
             <Link
               href={partnerPath(partner.slug)}
+              prefetch={false}
               className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none"
             >
               {partner.name}
