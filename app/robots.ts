@@ -10,7 +10,8 @@ export default function robots(): MetadataRoute.Robots {
       // PostHog (ver `next.config.ts`): que ningún crawler lo pida.
       // `/proveedores-filtros` es la ruta interna del directorio con filtros:
       // se sirve SIEMPRE como `/proveedores?…` (rewrite), nunca por su nombre.
-      disallow: ["/api/", "/ingest/", "/proveedores-filtros"],
+      // `/blog-filtros`, lo mismo para `/blog?…` y `/blog/[category]?…`.
+      disallow: ["/api/", "/ingest/", "/proveedores-filtros", "/blog-filtros"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };
