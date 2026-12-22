@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { blogFilterRewrites } from "./lib/blog/filter-rewrites";
 
 /**
  * Host de ingesta de PostHog (región US). Sólo server: lo usan estos rewrites
@@ -148,12 +149,18 @@ const nextConfig: NextConfig = {
        * como página y los rewrites comunes se miran después del filesystem.
        * Un rewrite por parámetro: dentro de un `has`, las condiciones son Y.
        * La query pasa sola al destino.
+       *
+       * `/blog` y `/blog/[category]` usan el mismo recurso, hacia
+       * `app/blog-filtros` (reglas en `lib/blog/filter-rewrites.ts`).
        */
-      beforeFiles: ["rubro", "zona", "q", "pagina"].map((key) => ({
-        source: "/proveedores",
-        has: [{ type: "query" as const, key }],
-        destination: "/proveedores-filtros",
-      })),
+      beforeFiles: [
+        ...["rubro", "zona", "q", "pagina"].map((key) => ({
+          source: "/proveedores",
+          has: [{ type: "query" as const, key }],
+          destination: "/proveedores-filtros",
+        })),
+        ...blogFilterRewrites(),
+      ],
       afterFiles: [
         {
           source: "/ingest/static/:path*",
