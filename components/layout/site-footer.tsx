@@ -95,6 +95,7 @@ export function SiteFooter() {
                 width={676}
                 height={132}
                 sizes="143px"
+                unoptimized
                 className="h-7 w-auto"
               />
             </HomeLogoLink>

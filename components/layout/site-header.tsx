@@ -195,6 +195,7 @@ export function SiteHeader({ cta, currentPath }: SiteHeaderProps) {
             /* Sin `sizes`, next/image arma el srcset en 1x/2x sobre `width`
                y el browser se baja la variante de 1920px para 133 de ancho. */
             sizes="133px"
+            unoptimized
             className="h-6.5 w-auto"
           />
         </HomeLogoLink>

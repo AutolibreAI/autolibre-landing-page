@@ -117,6 +117,7 @@ function AutoLibreMark({ className }: { readonly className?: string }) {
       width={140}
       height={32}
       sizes="140px"
+      unoptimized
       className={className ?? "h-6 w-auto"}
     />
   );
@@ -226,6 +227,7 @@ function SinFotomultasSlide({ slide }: { readonly slide: SinFotomultasSlideData 
               width={slide.partnerLogo.width}
               height={slide.partnerLogo.height}
               sizes="140px"
+              unoptimized
               className="h-4 w-auto object-contain sm:h-6"
             />
             {/* `/70`: con `/40` daba 3.82:1 sobre #14171F; `/70` da 9.17:1. */}
