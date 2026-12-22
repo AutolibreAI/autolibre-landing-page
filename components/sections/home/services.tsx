@@ -52,6 +52,7 @@ export function ServicesSection() {
                 width={item.icon.width}
                 height={item.icon.height}
                 sizes="64px"
+                unoptimized
                 className="size-16"
               />
               {item.label}

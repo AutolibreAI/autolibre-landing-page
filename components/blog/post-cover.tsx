@@ -34,6 +34,10 @@ type PostCoverProps = {
  *
  * El `alt` es vacío a propósito: la portada acompaña al título, que ya está
  * al lado como texto del link. Describirla repetiría lo mismo.
+ *
+ * `unoptimized`: las imágenes de Hygraph salen directo de su CDN y no gastan
+ * transformaciones de Vercel. Con el cupo agotado, `/_next/image` responde
+ * 402 y la portada no se ve.
  */
 export function PostCover({
   post,
@@ -55,6 +59,7 @@ export function PostCover({
           alt=""
           fill
           sizes={sizes}
+          unoptimized
           {...(lcp ? { fetchPriority: "high" as const, loading: "eager" as const } : {})}
           className="object-cover"
         />

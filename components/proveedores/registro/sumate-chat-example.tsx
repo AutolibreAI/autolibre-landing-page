@@ -53,7 +53,7 @@ export function SumateChatExample() {
     <figure className="overflow-hidden rounded-2xl bg-wa-dark">
       <div className="flex items-center gap-3 bg-wa-dark-in px-4 py-3">
         <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white">
-          <Image src="/brand/isotype.png" alt="" width={450} height={407} sizes="24px" className="h-5 w-auto" />
+          <Image src="/brand/isotype.png" alt="" width={450} height={407} sizes="24px" unoptimized className="h-5 w-auto" />
         </span>
         <p className="min-w-0 flex-1 truncate text-base font-semibold text-white">{chat.contactName}</p>
         <span aria-hidden="true" className="flex shrink-0 items-center gap-4 text-on-dark">

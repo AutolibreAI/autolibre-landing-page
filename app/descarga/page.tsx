@@ -109,6 +109,7 @@ export default function DescargaPage() {
                Next 16 está deprecado. */
             loading="eager"
             sizes="123px"
+            unoptimized
             className="h-6 w-auto"
           />
         </Link>
