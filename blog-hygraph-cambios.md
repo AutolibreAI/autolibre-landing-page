@@ -85,7 +85,7 @@ No hacerlo en esta tarea salvo que se pida. Queda documentado para cuando haya c
 
 ### 7. Webhook de revalidación
 
-`app/api/revalidate/route.ts` documenta un trigger solo sobre el modelo `Post`. Con categorías y tags editables, un cambio en la descripción o el texto pilar de una categoría no invalidaría el cache hasta la ventana de 5 minutos.
+`app/api/revalidate/route.ts` documenta un trigger solo sobre el modelo `Post`. Con categorías y tags editables, un cambio en la descripción o el texto pilar de una categoría no invalidaría el cache hasta la ventana de 1 hora.
 
 - Actualizar el comentario del archivo: el trigger ahora es **Models: Post, Category, Tag** · Stage Published · Publish, Unpublish, Update.
 - El código no cambia (invalida todo el tag `hygraph`).
