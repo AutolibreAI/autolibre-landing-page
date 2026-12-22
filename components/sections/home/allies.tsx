@@ -173,6 +173,7 @@ function Asistir24Slide({ slide }: { readonly slide: Asistir24SlideData }) {
               width={slide.partnerLogo.width}
               height={slide.partnerLogo.height}
               sizes="80px"
+              unoptimized
               className="h-10 w-auto object-contain"
             />
           </div>
