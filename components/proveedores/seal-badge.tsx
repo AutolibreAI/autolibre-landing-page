@@ -37,6 +37,7 @@ export function SealBadge({ seal, size = "md", className }: { readonly seal: Par
           width={visual.logo.width}
           height={visual.logo.height}
           sizes={`${iconPx}px`}
+          unoptimized
           className={cn("shrink-0 rounded-sm", size === "sm" ? "size-4.5" : "size-5.5")}
         />
       ) : (

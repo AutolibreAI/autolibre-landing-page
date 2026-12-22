@@ -29,6 +29,13 @@ const nextConfig: NextConfig = {
      * 16 toda calidad que se use tiene que estar en esta lista.
      */
     qualities: [75, 90],
+    /**
+     * 31 días (el default son 4 horas): cada vez que vence la caché, Vercel
+     * vuelve a transformar la imagen y gasta cupo del plan. Si se reemplaza
+     * una imagen con el mismo nombre, la vieja puede seguir saliendo hasta
+     * 31 días: conviene cambiarle el nombre al archivo.
+     */
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",

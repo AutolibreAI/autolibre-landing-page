@@ -81,6 +81,7 @@ export function FlowShell({
               height={132}
               loading="eager"
               sizes="133px"
+              unoptimized
               className="h-6.5 w-auto"
             />
           </Link>

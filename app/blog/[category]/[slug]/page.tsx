@@ -242,7 +242,9 @@ export default async function PostPage({ params }: PageProps) {
                     LCP, pero en mobile queda debajo del pliegue y la LCP es
                     texto, y un `preload` en el <head> competiría con las
                     fuentes del título. La doc de `next/image` y AGENTS.md
-                    piden eso para una LCP que cambia según el viewport. */}
+                    piden eso para una LCP que cambia según el viewport.
+                    `unoptimized`: directo del CDN de Hygraph, sin gastar
+                    transformaciones de Vercel (ver `PostCover`). */}
                 {post.coverImage ? (
                   <div className="relative mb-8 aspect-video overflow-clip rounded-card bg-card-muted lg:mb-10">
                     <Image
@@ -250,6 +252,7 @@ export default async function PostPage({ params }: PageProps) {
                       alt={post.coverAlt}
                       fill
                       sizes={COVER_SIZES}
+                      unoptimized
                       loading="eager"
                       fetchPriority="high"
                       className="object-cover"

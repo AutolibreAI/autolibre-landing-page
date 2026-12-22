@@ -252,6 +252,7 @@ export function ModuloPedido({
             width={chip.icon.width}
             height={chip.icon.height}
             sizes="28px"
+            unoptimized
             className="size-7 shrink-0"
           />
         ),
@@ -340,6 +341,7 @@ export function ModuloPedido({
               width={tab.icon.width}
               height={tab.icon.height}
               sizes="52px"
+              unoptimized
               className="size-13"
             />
           ),

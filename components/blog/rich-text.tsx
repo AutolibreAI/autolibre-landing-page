@@ -147,6 +147,8 @@ function buildRenderers(nested: boolean): NodeRendererType {
     Asset: {
       // Cualquier imagen embebida en el cuerpo del post: lazy (no es la LCP).
       // `alt` = `altText` del Asset; sin él, decorativa (`alt=""`).
+      // `unoptimized`: directo del CDN de Hygraph, sin gastar transformaciones
+      // de Vercel (ver `PostCover`).
       image: ({ url, width, height, altText }) => (
         <figure className="my-10">
           <Image
@@ -155,6 +157,7 @@ function buildRenderers(nested: boolean): NodeRendererType {
             width={width ?? 1200}
             height={height ?? 675}
             sizes="(min-width: 768px) 720px, 100vw"
+            unoptimized
             className="h-auto w-full rounded-card"
           />
         </figure>
