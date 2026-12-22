@@ -13,11 +13,17 @@
 export const HYGRAPH_CACHE_TAG = "hygraph";
 
 /**
- * Ventana de revalidación por tiempo. Es la red de seguridad por si el
- * webhook falla: el camino normal es la invalidación on-demand, así que
- * un post publicado aparece en segundos y no en esta ventana.
+ * Ventana de revalidación por tiempo: una hora. Es la red de seguridad por si
+ * el webhook falla: el camino normal es la invalidación on-demand, que muestra
+ * un post publicado en segundos y no en esta ventana. Con 5 minutos, cada
+ * regeneración gastaba transferencia de Vercel. NO subirla a un día sin
+ * verificar antes que el webhook avisa de verdad (el 2026-12-16 no avisó): sin
+ * él, esto es lo que tarda en verse una nota nueva. También es lo que dura un
+ * render sin notas si Hygraph falla (`getPosts` devuelve `[]`).
+ *
+ * `app/blog/rss.xml/route.ts` repite este valor: se cambian juntos.
  */
-const REVALIDATE_SECONDS = 300;
+const REVALIDATE_SECONDS = 3600;
 
 function endpoint(): string {
   const url = process.env.HYGRAPH_ENDPOINT?.trim();
@@ -90,7 +96,7 @@ export async function hygraphFetch<T>(
     // En desarrollo no se cachea: el fetch cache de Next también rige en
     // `next dev`, y Hygraph responde 200 aun cuando devuelve `errors` (por
     // ejemplo "not allowed" mientras se editan permisos), así que un error
-    // transitorio quedaba pegado los 5 minutos de la ventana. Sin cache, cada
+    // transitorio quedaba pegado toda la ventana. Sin cache, cada
     // cambio de schema o de contenido se ve al recargar.
     ...(process.env.NODE_ENV === "development"
       ? { cache: "no-store" as const }
