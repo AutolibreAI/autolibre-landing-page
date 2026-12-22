@@ -25,6 +25,9 @@ const chipOff = "border-control-line bg-card font-medium text-fg hover:border-ac
  *
  * En mobile la fila scrollea de costado (sangrada hasta el borde de la
  * pantalla); desde `lg` hace wrap dentro del contenedor.
+ *
+ * `prefetch={false}`: las categorías son estáticas, así que Next precargaría
+ * cada una ENTERA apenas se ve la fila.
  */
 export function CategoryChips({ categories, active }: CategoryChipsProps) {
   return (
@@ -36,6 +39,7 @@ export function CategoryChips({ categories, active }: CategoryChipsProps) {
         <li>
           <Link
             href={blogHref({})}
+            prefetch={false}
             aria-current={active === "" ? "page" : undefined}
             className={cn(chip, active === "" ? chipOn : chipOff)}
           >
@@ -46,6 +50,7 @@ export function CategoryChips({ categories, active }: CategoryChipsProps) {
           <li key={category.slug}>
             <Link
               href={blogHref({ category: category.slug })}
+              prefetch={false}
               aria-current={active === category.slug ? "page" : undefined}
               className={cn(chip, active === category.slug ? chipOn : chipOff)}
             >
