@@ -171,7 +171,7 @@ export const homeContent = {
          */
         badgeCta: {
           label: "Pedí auxilio",
-          href: "https://wa.me/5491157178239?text=Hola!%20Vengo%20de%20AutoLibre%20y%20necesito%20ayuda",
+          href: "https://wa.me/5491126409403?text=Hola!%20Vengo%20de%20AutoLibre%20y%20necesito%20ayuda",
         },
         headline: "Del auxilio al taller, sin vueltas.",
         description:
