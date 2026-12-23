@@ -720,3 +720,27 @@ posts:
     status: hygraph-draft
     blockedBy: null
     hygraphId: cmxxifsq5iwzi07mt0tis8bhf
+
+  - slug: seguro-auto-siniestro-total-80-por-ciento
+    title: "Seguro del auto: nuevo tope del 80% para declarar un siniestro total"
+    category: seguros
+    tags: [seguro]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 23/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmy09ofianezc07n6eo3zhb11
+
+  - slug: mendoza-licencia-17-anos-multas-2027
+    title: "Mendoza: licencia de conducir a los 17 años y multas leves más caras desde el 1 de enero"
+    category: tramites-y-documentacion
+    tags: [licencia-de-conducir, multas]
+    priority: P2
+    batch: 4
+    origin: external
+    sourceIds: [] # publicar el 23/12/2026
+    status: hygraph-draft
+    blockedBy: null
+    hygraphId: cmy09rmyqo84d07lopijly6lu
