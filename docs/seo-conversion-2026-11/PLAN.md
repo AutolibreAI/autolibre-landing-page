@@ -175,7 +175,7 @@ Mantenimiento: los vitals de campo ya están en verde.
 - [ ] **S** · `useSyncExternalStore` para `matchMedia` en `components/sections/home/allies-carousel.tsx:46-48`.
 - [ ] **S** · Rehacer Lighthouse contra producción, mediana de cinco corridas.
 
-**Cómo se mide:** p75 de LCP e INP por ruta en mobile, en Speed Insights.
+**Cómo se mide:** p75 de LCP e INP por ruta en mobile, en PostHog (evento `$web_vitals`).
 
 ---
 
