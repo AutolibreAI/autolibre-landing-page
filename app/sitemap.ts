@@ -9,6 +9,7 @@ import {
   partnerPath,
 } from "@/lib/proveedores/query";
 import { BLOG_PUBLIC } from "@/lib/blog/visibility";
+import { ADAPTADOR_OBD2_PATH } from "@/lib/content/adaptador-obd2";
 import { FAQ_PATH } from "@/lib/content/faq";
 import { categoryPath } from "@/lib/blog/query";
 import { collectCategories, getPosts, postPath } from "@/lib/hygraph/posts";
@@ -42,8 +43,14 @@ const routes = [
     priority: 0.9,
   },
   {
+    path: ADAPTADOR_OBD2_PATH,
+    lastModified: "2026-12-28",
+    changeFrequency: "weekly",
+    priority: 0.8,
+  },
+  {
     path: FAQ_PATH,
-    lastModified: "2026-11-27",
+    lastModified: "2026-12-28",
     changeFrequency: "monthly",
     priority: 0.7,
   },
