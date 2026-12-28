@@ -162,7 +162,7 @@ const pageLink =
  * - < lg: logo + botón "Menú y cuenta" (links de página, opciones de cuenta
  *   y "Hacé tu pedido" van en el panel).
  * - lg+: logo, Proveedores (con submenú: directorio, alta y precios) ·
- *   Blog · Sobre nosotros, "Sumá tu negocio", botón de cuenta con
+ *   Adaptador OBD2 · Blog · Sobre nosotros (este, desde `xl`), "Sumá tu negocio", botón de cuenta con
  *   desplegable y "Hacé tu pedido". "Sumá tu negocio" está dos veces a
  *   propósito (en el submenú y como enlace propio).
  *
@@ -213,7 +213,13 @@ export function SiteHeader({ cta, currentPath }: SiteHeaderProps) {
                   {link.label}
                 </Link>
               );
-              if (!link.submenu) return <li key={link.href}>{sectionLink}</li>;
+              if (!link.submenu) {
+                return (
+                  <li key={link.href} className={link.wideOnly && "max-xl:hidden"}>
+                    {sectionLink}
+                  </li>
+                );
+              }
 
               return (
                 <li key={link.href}>
