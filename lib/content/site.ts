@@ -6,6 +6,7 @@ import {
   PROVEEDORES_REGISTRO_PATH,
 } from "@/lib/proveedores/query";
 import { siteConfig } from "@/lib/seo/config";
+import { ADAPTADOR_OBD2_PATH } from "@/lib/content/adaptador-obd2";
 import { FAQ_PATH } from "@/lib/content/faq";
 import { providersContent } from "@/lib/content/providers";
 import type {
@@ -255,6 +256,7 @@ export const siteContent = {
         title: "La app",
         links: [
           { label: "Descargar la app", href: "/descarga" },
+          { label: "Adaptador OBD2", href: ADAPTADOR_OBD2_PATH },
           { label: "App Store", href: siteConfig.stores.appStore },
           { label: "Google Play", href: siteConfig.stores.playStore },
         ],
