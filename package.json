@@ -26,6 +26,8 @@
     "typecheck:sign-in-redirect": "tsc -p scripts/sign-in-redirect/tsconfig.json",
     "test:navigation": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"scripts/navigation/**/*.test.ts\"",
     "typecheck:navigation": "tsc -p scripts/navigation/tsconfig.json",
+    "test:compatibility": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"scripts/compatibility/**/*.test.ts\"",
+    "typecheck:compatibility": "tsc -p scripts/compatibility/tsconfig.json",
     "test:attribution": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"scripts/attribution/**/*.test.ts\"",
     "typecheck:attribution": "tsc -p scripts/attribution/tsconfig.json"
   },

@@ -204,7 +204,7 @@ export const faqCategories: readonly FaqCategory[] = [
       {
         id: "faq-autos-compatibles",
         question: "¿Qué autos son compatibles con el adaptador OBD2?",
-        answer: `La mayoría de los autos con conector de diagnóstico debajo del volante. Escribinos a ${siteConfig.contact.email} o por WhatsApp con marca, modelo y año y te confirmamos si el tuyo funciona.`,
+        answer: `La mayoría de los autos con conector de diagnóstico debajo del volante. En autolibre.ai/adaptador-obd2 podés buscar el tuyo por marca, modelo y año y ver si ya lo probamos. Si no aparece, escribinos por WhatsApp o a ${siteConfig.contact.email}.`,
       },
       {
         id: "faq-cualquier-auto",
