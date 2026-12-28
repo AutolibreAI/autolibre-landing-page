@@ -82,6 +82,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      /** Primera ruta de la página del adaptador: se acortó el 2026-12-28. */
+      {
+        source: "/adaptador-obd2",
+        destination: "/obd2",
+        statusCode: 301,
+      },
       {
         source: "/proveedor",
         destination: "/proveedores",

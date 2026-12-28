@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { eyebrowOnDark, sectionTitleLg } from "@/components/marketing/styles";
 import { Section } from "@/components/ui/section";
 import { StoreLinks } from "@/components/ui/store-links";
@@ -28,6 +29,14 @@ export function AppPanelSection() {
               <li key={item.id} className="rounded-xl bg-action-hover px-4.5 py-3.5">
                 <h3 className="font-display text-lg font-semibold">{item.title}</h3>
                 <p className="mt-0.5 text-control text-on-dark">{item.body}</p>
+                {"link" in item ? (
+                  <Link
+                    href={item.link.href}
+                    className="inline-flex min-h-11 items-center text-control font-semibold text-brand-200 underline underline-offset-4 hover:text-white"
+                  >
+                    {item.link.label}
+                  </Link>
+                ) : null}
               </li>
             ))}
           </ul>
