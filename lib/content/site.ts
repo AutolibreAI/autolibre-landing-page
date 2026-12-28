@@ -26,6 +26,8 @@ const quoteLink = { label: "Hacé tu pedido", href: "/pedido" } as const;
 const blogLink = { label: "Blog", href: "/blog" } as const;
 /** Link a `/sobre-nosotros`: en el header, el menú mobile y el footer. */
 const aboutLink = { label: "Sobre nosotros", href: "/sobre-nosotros" } as const;
+/** Compatibilidad del adaptador OBD2: en el header, el menú mobile y el footer. */
+const obd2Link = { label: "Adaptador OBD2", href: ADAPTADOR_OBD2_PATH } as const;
 /** El directorio con su nombre largo: submenú de "Proveedores" y footer. */
 const networkLink = { label: "Proveedores de la red", href: PROVEEDORES_PATH } as const;
 
@@ -89,8 +91,10 @@ export const siteContent = {
      */
     links: [
       directoryLink,
+      obd2Link,
       ...(BLOG_PUBLIC ? [blogLink] : []),
-      aboutLink,
+      // Entre `lg` y `xl` no entra: ahí se llega desde el footer.
+      { ...aboutLink, wideOnly: true },
     ] satisfies readonly NavSectionLink[],
     /** "Hacé tu pedido": la acción principal del header y del menú mobile. */
     quoteLink,
@@ -256,7 +260,7 @@ export const siteContent = {
         title: "La app",
         links: [
           { label: "Descargar la app", href: "/descarga" },
-          { label: "Adaptador OBD2", href: ADAPTADOR_OBD2_PATH },
+          obd2Link,
           { label: "App Store", href: siteConfig.stores.appStore },
           { label: "Google Play", href: siteConfig.stores.playStore },
         ],

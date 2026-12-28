@@ -1,3 +1,4 @@
+import { ADAPTADOR_OBD2_PATH } from "@/lib/content/adaptador-obd2";
 import { MARKETING_PROVIDERS_COUNT } from "@/lib/content/about";
 import { pickPedidoFaqItems } from "@/lib/content/faq";
 import { productFacts } from "@/lib/content/product-facts";
@@ -274,6 +275,7 @@ export const homeContent = {
         id: "app-diagnostico",
         title: "Entendé qué le pasa antes de llegar al taller.",
         body: "La IA te orienta. El diagnóstico final siempre lo hace un mecánico.",
+        link: { label: "Mirá si el adaptador OBD2 funciona con tu auto", href: ADAPTADOR_OBD2_PATH },
       },
     ],
     downloadNote: "Gratis, para iPhone y Android.",

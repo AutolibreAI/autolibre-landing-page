@@ -1,6 +1,7 @@
 import { productFacts } from "@/lib/content/product-facts";
 
-export const ADAPTADOR_OBD2_PATH = "/adaptador-obd2";
+/** Hasta el 2026-12-28 era `/adaptador-obd2` (redirect 301 en `next.config.ts`). */
+export const ADAPTADOR_OBD2_PATH = "/obd2";
 
 /** "1 auto" / "3 autos". */
 const cars = (count: number) => (count === 1 ? "1 auto" : `${count} autos`);

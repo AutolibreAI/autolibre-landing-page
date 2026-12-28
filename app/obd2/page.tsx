@@ -61,7 +61,7 @@ const schema = graph(
 );
 
 /**
- * `/adaptador-obd2` (AUT-97): split con el buscador de compatibilidad y su
+ * `/obd2` (AUT-97): split con el buscador de compatibilidad y su
  * respuesta; abajo, qué hace el adaptador, cómo se conecta, los autos
  * probados y las preguntas.
  *

@@ -26,7 +26,7 @@ import { siteConfig } from "@/lib/seo/config";
 const routes = [
   {
     path: "/",
-    lastModified: "2026-12-15",
+    lastModified: "2026-12-28",
     changeFrequency: "weekly",
     priority: 1,
   },
