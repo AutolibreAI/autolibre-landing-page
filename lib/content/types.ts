@@ -11,11 +11,16 @@ export type NavSubLink = NavLink & {
 };
 
 /**
- * Link de sección del header (Proveedores, Blog, Sobre nosotros). Con
+ * Link de sección del header (Proveedores, Adaptador OBD2, Blog, Sobre nosotros). Con
  * `submenu`, en desktop lleva al lado un botón que abre un panel con esos
  * links y en el menú mobile se listan debajo, indentados.
  */
 export type NavSectionLink = NavLink & {
+  /**
+   * En desktop se ve recién desde `xl`: entre `lg` y `xl` no entran todos los
+   * links. En el menú mobile sale siempre.
+   */
+  readonly wideOnly?: true;
   readonly submenu?: {
     /** Nombre accesible del botón que abre y cierra el panel (desktop). */
     readonly toggleLabel: string;
